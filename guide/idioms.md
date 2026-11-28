@@ -7,6 +7,10 @@ This guide compares a small, common slice of JsMacros with Rosegold. It is not a
 This guide describes the server-independent core. Server libraries, such as the
 [CivMC facade](https://github.com/RosegoldMC/civmc.cr), choose which of these
 operations they expose; check their docs, not this guide, for their rules.
+Recipes that call `block_at`, `world`, `entities` or `estimated_break_ticks`
+do not compile against rosegold-civmc; start at its agent guide
+(`lib/rosegold-civmc/guide/agents.md`, or
+[on GitHub](https://github.com/RosegoldMC/civmc.cr/blob/main/guide/agents.md)).
 Coding agents should start with [Rosegold for coding agents](agents.md).
 
 ## Start with a bot, and always close it
@@ -64,6 +68,12 @@ end
 bot.start_jump
 bot.move_to { |feet| feet.plus(0.0, 0.0, 4.0) }
 ```
+
+`move_to` walks horizontally: it steers toward the target's x/z and finishes when
+the feet are within a small horizontal distance, whatever the target's y. It
+does not climb or descend to a target height; gravity, steps, and jumps decide
+that. The `Vec3i` and `Int` `(x, z)` overloads center x/z at +0.5; the `Float`
+`(x, z)` overload is exact.
 
 Use `Rosegold::Vec3i` for a configured block position and `Rosegold::Vec3d` for an exact point:
 
@@ -135,8 +145,12 @@ dropped, so wait one tick first. A held use retries by itself and needs no tap.
 Do not send FINISH or other dig packets yourself. Holding attack lets
 `Interactions` accumulate break progress and send FINISH at full progress.
 
-`dig(ticks)` performs that many tick waits and then releases; an individual wait
-can time out after one second. Choosing the
+`dig(ticks)` is the same hold for a fixed length, without the `ensure`: it
+performs `ticks` tick waits and then releases. An individual wait can time out
+after one second. A refused hold never starts, and a manual grant or a session
+reset ends it early. It does not release at the break; the held attack moves on
+to whatever is under the crosshair, with the timing described under
+[Confirm a mined block](#confirm-a-mined-block). Choosing the
 number is your job, and a hold that is too short leaves the block unbroken.
 `estimated_break_ticks(name)` helps. Pass the exact bare block name, for
 example `bot.estimated_break_ticks("deepslate")`, with these limits:
@@ -210,9 +224,25 @@ Points to keep when you adapt it:
 - A respawn can replace the world without disconnecting. If the world changes
   while aiming or waiting for a tick, the recipe returns `Unknown`.
 - The target must be in reach and unobstructed under the crosshair. If the aim
-  is blocked, the hold acts on whatever is under the crosshair instead. A hold
-  can also keep going into the next block after a break is predicted, until the
-  release is processed.
+  is blocked, the hold acts on whatever is under the crosshair instead.
+- The hold can continue into the next block. `block_at` reads authoritative
+  state, so the loop sees the break only after the server's update, and the
+  `ensure` release is processed a tick later. Until then the held attack keeps
+  going on whatever is under the crosshair.
+- When a held attack moves on depends on how the block broke. An instant
+  survival break (full damage on the first tick) sets no delay, so it can start
+  on whatever non-air block is under the crosshair on the next eligible tick.
+  After a staged survival break, and between creative breaks, it waits five
+  eligible ticks first: ticks with a non-air block under the crosshair, a game
+  mode that allows mining, and no miss wait, active item use, or piercing
+  weapon.
+- A fresh survival press on air or nothing starts a ten-tick miss wait. The held
+  attack starts only after that wait expires and a non-air block is under the
+  crosshair while the game mode allows mining; re-aiming early does not skip
+  it.
+- Mining uses the main-hand item, so select it first (for example
+  `bot.inventory.pick!`). `place_block_against` also uses the main hand, but
+  `use_hand` and `start_using_hand` with no hand can fall back to the off hand.
 - The `ensure` releases the hold, and the release is processed on the next tick.
   Wait one tick before a following `use_hand`.
 
