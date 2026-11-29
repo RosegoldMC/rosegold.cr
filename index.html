@@ -2742,7 +2742,7 @@ server running. <code>join_game</code> waits for spawn. Keep the disconnect in <
 it runs even if your script raises. The block form of <code>join_game</code> only
 disconnects on normal return.</p>
 <p>Once that works, try <a href="#movement-and-looking">movement</a> or <a href="#inventory-containers-and-crafting">inventory</a>.
-For mining or using items, see <a href="guide/idioms.md#use-mine-and-place">held input and confirmation</a>.
+For mining or using items, see <a href="guide/idioms.md#use-mine-and-place">held input and confirmation</a>. On rosegold-civmc, see its agent guide instead.
 A tap queues an action. A timed mining hold does not tell you whether the block broke.</p>
 <p>For automatic reconnects, use <code>Bot.run</code>. It waits for spawn and gives the block a
 fresh bot for each session:</p>
@@ -2819,7 +2819,7 @@ the snapshot's <code>type</code> is <code>nil</code>.</p>
 | --- | --- |
 | Connect, inspect state, and chat | <code>Bot.new</code>, <code>join_game</code>, <code>location</code>, <code>health</code>, <code>food</code>, <code>chat</code> |
 | Walk, look, jump | <code>move_to</code>, <code>look_at</code>, <code>look</code>, <code>start_jump</code>, <code>sprint</code>, <code>sneak</code> |
-| Mine, use, place, eat | <code>dig</code>, <code>attack</code>, <code>place_block_against</code>, <code>use_hand</code>, <code>eat!</code>; for held mining with confirmation see the <a href="guide/idioms.md#confirm-a-mined-block">mining recipe</a> |
+| Mine, use, place, eat | <code>dig</code>, <code>attack</code>, <code>place_block_against</code>, <code>use_hand</code>, <code>eat!</code>; for held mining with confirmation see the <a href="guide/idioms.md#confirm-a-mined-block-core-only-not-on-rosegold-civmc">mining recipe</a> |
 | Manage the inventory | <code>inventory.pick!</code>, <code>inventory.count</code>, <code>inventory.throw_all_of</code>, <code>main_hand</code> |
 | Work with containers | <code>open_container_handle</code> |
 | Enchant a selected item | <code>enchant</code> |
@@ -2943,6 +2943,7 @@ bot.wait_for(<span class="t">Rosegold</span><span class="t">::</span><span class
 <span class="k">end</span>
 
 bot.wait_ticks <span class="n">20</span></code></pre>
+<p>Each tick of <code>wait_ticks</code> has its own one-second timeout, so a stalled connection does not raise.</p>
 <p><code>wait_for</code> registers before running its block, so it cannot miss a quick response. Its block is only the trigger. It accepts the next event of that type, including unrelated chat, and a timeout raises without replaying anything; use a content predicate when a specific confirmation matters (see the idiom guide). <code>auto_respawn?</code> is enabled by default; set <code>bot.auto_respawn = false</code> if your own death handler should decide what happens next.</p>
 <h2><a id="spectate-from-a-normal-minecraft-client" class="anchor" href="#spectate-from-a-normal-minecraft-client">
   <svg class="octicon-link" aria-hidden="true">
