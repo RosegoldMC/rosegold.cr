@@ -7,8 +7,12 @@ It points at the central docs instead of repeating them.
 
 If the project depends on `rosegold-civmc` or another server library, follow
 that library's documentation and use only its API. Some core methods in these
-guides may be unavailable there by design, even with a current pin. The rest of
-this page applies to projects that use the core directly.
+guides may be unavailable there by design, even with a current pin. With
+rosegold-civmc, recipes that call `block_at`, `world`, `entities` or
+`estimated_break_ticks` do not compile; start at its agent guide
+(`lib/rosegold-civmc/guide/agents.md`, or
+[on GitHub](https://github.com/RosegoldMC/civmc.cr/blob/main/guide/agents.md)).
+The rest of this page applies to projects that use the core directly.
 
 ## Read the pinned source first
 
