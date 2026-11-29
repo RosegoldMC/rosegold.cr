@@ -38,7 +38,7 @@ changing the pin. Do not guess a signature.
 | Connect, disconnect, reconnect | [README lifecycle](../README.md#a-small-bot-with-a-clean-lifecycle) and `Bot.run` in [bot.cr](../src/rosegold/bot.cr) |
 | React to events, tick callbacks | [README events](../README.md#events-and-timing) and [idioms: events](idioms.md#events-should-schedule-work-not-do-it) |
 | Move and look | [README movement](../README.md#movement-and-looking) and [idioms: move](idioms.md#move-and-look-with-intent) |
-| Held attack or use, mining | [idioms: use, mine, and place](idioms.md#use-mine-and-place), `Bot#estimated_break_ticks`, and [idioms: confirm a mined block](idioms.md#confirm-a-mined-block) |
+| Held attack or use, mining | [idioms: use, mine, and place](idioms.md#use-mine-and-place), `Bot#estimated_break_ticks`, and [idioms: confirm a mined block](idioms.md#confirm-a-mined-block-core-only-not-on-rosegold-civmc) |
 | Inventory, containers, crafting | [idioms: inventory](idioms.md#inventory-and-containers) and [crafting](idioms.md#craft-from-the-servers-recipe-data) |
 | Read blocks and entities | [universal API](universal-api.md#query-received-state) |
 | Server-specific rules | [universal API: server libraries](universal-api.md#server-libraries) |
