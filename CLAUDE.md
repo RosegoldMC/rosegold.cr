@@ -207,7 +207,7 @@ cadence and creative tool limits follow the synchronized instabuild ability; a
 game mode change resets it, and PlayerAbilities can override it.
 
 Attack presses run before use presses, and a held attack continues after use
-each tick. A tap (`use_hand`; omitted or `nil` hand means automatic) is queued for the next tick,
+each tick. A tap (`use_hand`; omitted or `nil` hand means automatic) is processed on the next tick,
 coalesces with other taps, and has no hold-repeat cooldown. It is dropped during
 an existing active use or a staged survival break. A held use retries each tick
 and, once idle, repeats every four ticks. `stop_digging` and `stop_using_hand`
@@ -248,7 +248,7 @@ after a datapack reload.
 
 Block placement: `place_block_against(block, face)` → raytrace → PlayerBlockPlacement packet.
 
-Reach: 4.5 blocks (survival), 5.0 (creative). Entity reach: 3.0 / 5.0. Unified raytrace prevents hitting entities through blocks.
+Default reach: 4.5 blocks (survival), 5.0 (creative). Default entity reach: 3.0 / 5.0. Synchronized attributes override these defaults. Unified raytrace prevents hitting entities through blocks.
 
 Block targeting uses vanilla per-state outline shapes, separate from movement
 collision. Version-matched outline tables (`blockOutlines.json`) and the

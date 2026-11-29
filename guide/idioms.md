@@ -40,9 +40,9 @@ end
 | `Player.getPlayer().getPos()` | `bot.location` | Rosegold exposes the bot's feet position as `Rosegold::Vec3d`. |
 | `player.lookAt(x, y, z)` | `bot.look_at(target)` | Use a `Vec3d`; it waits for the look update to be sent. |
 | `KeyBind.pressKeyBind("key.forward")` plus `Client.waitTick()` | `bot.move_to { |feet| ... }`, or `bot.keys.press`/`release` | Prefer an intent and completion over manually holding keys. Directional input is available when a custom movement loop needs it; Rosegold movement is straight-line, not pathfinding. |
-| `Client.waitTick()` or `Client.waitTick(n)` | `bot.wait_tick` or `bot.wait_ticks(n)` | Both express game-tick timing. Rosegold waits for its client tick event. |
+| `Client.waitTick()` or `Client.waitTick(n)` | `bot.wait_tick` or `bot.wait_ticks(n)` | Both express game-tick timing. Rosegold waits for its client tick event. (rosegold-civmc returns `nil` every time.) |
 | `Chat.say(message)` | `bot.chat(message)` | Both send chat or a slash command. `bot.chat` returns whether sending succeeded, not whether the server accepted it. |
-| `player.interact()` / `interactions.interactItem(...)` | `bot.use_hand` | Rosegold queues one tap for the next tick with automatic hand fallback (main first, off hand only when the previous local result permits, both hand attempts are part of the same click and tick) unless you pass `hand: :main_hand` or `:off_hand`; same-tick taps coalesce, and an active use or a staged break drops it. It does not mean the server accepted the action. |
+| `player.interact()` / `interactions.interactItem(...)` | `bot.use_hand` | Rosegold queues one tap for the next tick with automatic hand fallback (main first, off hand only when the previous local result permits, both hand attempts are part of the same click and tick) unless you pass `hand: :main_hand` or `:off_hand`; same-tick taps coalesce, and an active use or a staged break drops it. It does not mean the server accepted the action. (rosegold-civmc defaults to `:main_hand`, no fallback.) |
 | `interactions.interactBlock(x, y, z, face, ...)` | `bot.place_block_against(block, BlockFace::Top)` | Pass a configured `Vec3i` and top-level `BlockFace`; Rosegold aims at that face before use. |
 | `KeyBind.pressKeyBind("key.attack")` and release (or `key.use`) | `bot.start_digging` / `bot.stop_digging` (or `start_using_hand` / `stop_using_hand`) | A held button. Release in `ensure`; the release is processed on the next tick. See [Use, mine, and place](#use-mine-and-place). |
 | `player.attack()` | `bot.attack` | Taps the attack button at the current aim, or a configured `Vec3d`/ `Look`. There is no public entity-target API. |
@@ -150,9 +150,9 @@ performs `ticks` tick waits and then releases. An individual wait can time out
 after one second. A refused hold never starts, and a manual grant or a session
 reset ends it early. It does not release at the break; the held attack moves on
 to whatever is under the crosshair, with the timing described under
-[Confirm a mined block](#confirm-a-mined-block). Choosing the
+[Confirm a mined block](#confirm-a-mined-block-core-only-not-on-rosegold-civmc). Choosing the
 number is your job, and a hold that is too short leaves the block unbroken.
-`estimated_break_ticks(name)` helps. Pass the exact bare block name, for
+`estimated_break_ticks(name)` helps (core only; not on rosegold-civmc). Pass the exact bare block name, for
 example `bot.estimated_break_ticks("deepslate")`, with these limits:
 
 - It computes from the block name you pass, which is an assumption. It uses the
@@ -163,7 +163,9 @@ example `bot.estimated_break_ticks("deepslate")`, with these limits:
   `buffer_ticks` absorbs some of that and some server variance.
 - The server decides when a break completes.
 
-### Confirm a mined block
+### Confirm a mined block (core only; not on rosegold-civmc)
+
+On rosegold-civmc, the held tool's durability drop (`Slot#damage`) is a break signal it may observe after the server's slot update; it does not show which block broke.
 
 An intended result is not a harvest proof. A broken block does not show that a
 drop was collected, and an unchanged block does not show the server refused.
@@ -218,7 +220,7 @@ Points to keep when you adapt it:
 - `Cleared` and `Changed` describe what was received, not what caused it. Another
   player or a server rule can replace the block, and neither result shows that
   an item was collected. Check inventory counts if that matters.
-- `wait_tick` returns `nil` after one second without a tick, so the loop's
+- `wait_tick` returns `nil` after one second without a tick (rosegold-civmc returns `nil` every time), so the loop's
   tick count is a bound on attempts, not a wall-clock guarantee. The recipe
   returns `Unknown` on `nil`.
 - A respawn can replace the world without disconnecting. If the world changes

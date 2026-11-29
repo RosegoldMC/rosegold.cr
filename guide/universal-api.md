@@ -54,7 +54,8 @@ actually changed the block. A block can finish breaking between samples.
 ## Manual control handoff
 
 A script that needs a human to unstick it can hand over gameplay input without
-blocking. `bot.manual_control = true` grants control, `bot.manual_control = false`
+blocking. A grant can be refused (a release still pending, or a bound host without
+manual control), so check `manual_control?`; rosegold-civmc exposes none of this. `bot.manual_control = true` grants control, `bot.manual_control = false`
 revokes it, and `bot.manual_control?` reports whether a grant is held. Granting
 cancels scripted movement, look, attack and use intent and never replays it: a
 waiting `move_to` or look returns early without arriving or raising, so check
@@ -70,12 +71,18 @@ clears only the controller's input.
 `bot.keys` changes) wait up to a second for the neutral release tick, which
 needs running native physics; the packet reader and ticker never wait. Raw
 `bot.client` access, menu clicks and inventory transfers are outside this gate.
-Scripts keep observing, so a loop can revoke once its own stuck predicate clears:
+Scripts keep observing, so a loop can revoke once its own stuck predicate clears.
+A refused grant (a previous release still pending, or a bound host that is
+disabled) only logs a warning, so check `manual_control?` before waiting:
 
 ```crystal
 bot.manual_control = true
-sleep 1.second until !stuck?(bot)
-bot.manual_control = false
+if bot.manual_control?
+  while bot.manual_control? && stuck?(bot)
+    sleep 1.second
+  end
+  bot.manual_control = false
+end
 ```
 
 `bot.manual_debug_until_button_pressed_in_menu` grants control and suspends only

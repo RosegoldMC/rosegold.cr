@@ -95,7 +95,7 @@ it runs even if your script raises. The block form of `join_game` only
 disconnects on normal return.
 
 Once that works, try [movement](#movement-and-looking) or [inventory](#inventory-containers-and-crafting).
-For mining or using items, see [held input and confirmation](guide/idioms.md#use-mine-and-place).
+For mining or using items, see [held input and confirmation](guide/idioms.md#use-mine-and-place). On rosegold-civmc, see its agent guide instead.
 A tap queues an action. A timed mining hold does not tell you whether the block broke.
 
 For automatic reconnects, use `Bot.run`. It waits for spawn and gives the block a
@@ -181,7 +181,7 @@ Use a version-specific entrypoint only when the target server is known. Availabl
 | --- | --- |
 | Connect, inspect state, and chat | `Bot.new`, `join_game`, `location`, `health`, `food`, `chat` |
 | Walk, look, jump | `move_to`, `look_at`, `look`, `start_jump`, `sprint`, `sneak` |
-| Mine, use, place, eat | `dig`, `attack`, `place_block_against`, `use_hand`, `eat!`; for held mining with confirmation see the [mining recipe](guide/idioms.md#confirm-a-mined-block) |
+| Mine, use, place, eat | `dig`, `attack`, `place_block_against`, `use_hand`, `eat!`; for held mining with confirmation see the [mining recipe](guide/idioms.md#confirm-a-mined-block-core-only-not-on-rosegold-civmc) |
 | Manage the inventory | `inventory.pick!`, `inventory.count`, `inventory.throw_all_of`, `main_hand` |
 | Work with containers | `open_container_handle` |
 | Enchant a selected item | `enchant` |
@@ -320,6 +320,8 @@ end
 
 bot.wait_ticks 20
 ```
+
+Each tick of `wait_ticks` has its own one-second timeout, so a stalled connection does not raise.
 
 `wait_for` registers before running its block, so it cannot miss a quick response. Its block is only the trigger. It accepts the next event of that type, including unrelated chat, and a timeout raises without replaying anything; use a content predicate when a specific confirmation matters (see the idiom guide). `auto_respawn?` is enabled by default; set `bot.auto_respawn = false` if your own death handler should decide what happens next.
 
