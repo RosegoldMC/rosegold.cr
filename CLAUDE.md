@@ -248,6 +248,11 @@ after a datapack reload.
 
 Block placement: `place_block_against(block, face)` → raytrace → PlayerBlockPlacement packet.
 
+`pick_block` uses the predicted interaction view and queues a pick only for the
+block under the crosshair. The aim overloads send nothing if the turn is refused
+or interrupted. `pick_item_from_block(pos)` uses a raw position without a
+crosshair check.
+
 Default reach: 4.5 blocks (survival), 5.0 (creative). Default entity reach: 3.0 / 5.0. Synchronized attributes override these defaults. Unified raytrace prevents hitting entities through blocks.
 
 Block targeting uses vanilla per-state outline shapes, separate from movement

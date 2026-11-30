@@ -1024,26 +1024,155 @@ Spectator.describe "native authority" do
     end
   end
 
-  describe "pending look" do
-    def pending_look(client, &action : -> Nil) : Channel(Nil)
+  def pending_look(client, &action : -> Nil) : Channel(Nil)
+    done = Channel(Nil).new(1)
+    spawn do
+      action.call
+      done.send nil
+    end
+    wait_until { client.physics_for_test.look_target }
+    done
+  end
+
+  def finished(done : Channel(Nil)) : Bool
+    select
+    when done.receive
+      true
+    when timeout(1.second)
+      false
+    end
+  end
+
+  describe "pick_block" do
+    let(client) { AuthoritySpecClient.new }
+    let(bot) { Rosegold::Bot.new(client) }
+    let(dimension) { client.dimension_for_test }
+    let(front) { Rosegold::Vec3i.new(0, 0, 2) }
+    let(behind) { Rosegold::Vec3i.new(0, 0, 4) }
+    let(stone) { Rosegold::MCData.default.blocks.find! { |entry| entry.id_str == "stone" }.min_state_id }
+
+    before_each do
+      data = Minecraft::IO::Memory.new
+      (dimension.world_height >> 4).times { Rosegold::Section.empty.write(data) }
+      dimension.load_chunk(Rosegold::Chunk.new(0, 0, Minecraft::IO::Memory.new(data.to_slice), dimension))
+      client.player.entity_id = 100_u64
+      client.player.feet = Rosegold::Vec3d.new(0.5, 0.9 - Rosegold::Player::DEFAULT_EYE_HEIGHT, 0.5)
+      client.player.look = Rosegold::Look::SOUTH
+    end
+
+    def pick_frames
+      pick_id = id(Rosegold::Serverbound::PickItemFromBlock)
+      client.frame_payloads.compact_map do |payload|
+        io = Minecraft::IO::Memory.new(payload)
+        {io.read_bit_location, io.read_bool} if io.read_var_int == pick_id
+      end
+    end
+
+    it "sends the crosshair block's position and sends nothing on air" do
+      bot.pick_block
+      5.times { Fiber.yield }
+      expect(client.frame_ids).to be_empty
+
+      dimension.set_block_state(front, stone)
+      bot.pick_block(include_data: true)
+      wait_until { !pick_frames.empty? }
+      expect(pick_frames).to eq([{front, true}])
+    end
+
+    it "aims at the expected block but sends the nearer block's position" do
+      dimension.set_block_state(front, stone)
+      dimension.set_block_state(behind, stone)
+      client.player.look = Rosegold::Look::EAST
+      client.physics_for_test.unpause_for_spawn_chunk
+      done = pending_look(client) { bot.pick_block(behind) }
+      client.physics_for_test.tick
+      expect(finished(done)).to be_true
+      wait_until { !pick_frames.empty? }
+      expect(pick_frames).to eq([{front, false}])
+    end
+
+    it "sends no pick when an entity is in front of the expected block" do
+      dimension.set_block_state(behind, stone)
+      type = Rosegold::Entity.metadata_for_protocol.find! { |entry| entry.name == "zombie" }.id.to_u32
+      dimension.entities[1_u64] = Rosegold::Entity.new(1_u32, UUID.random, type, Rosegold::Vec3d.new(0.5, 0.0, 1.5),
+        0_f32, 0_f32, 0_f32, Rosegold::Vec3d::ORIGIN)
+      client.player.look = Rosegold::Look::EAST
+      client.physics_for_test.unpause_for_spawn_chunk
+      done = pending_look(client) { bot.pick_block(behind) }
+      client.physics_for_test.tick
+      expect(finished(done)).to be_true
+      expect(client.player.look.yaw).to eq(0_f32)
+      5.times { Fiber.yield }
+      expect(pick_frames).to be_empty
+    end
+
+    it "sends no pick from the old aim when paused physics refuses the turn" do
+      dimension.set_block_state(front, stone)
+      client.physics_for_test.pause
+      bot.pick_block(Rosegold::Look::NORTH)
+      expect(client.player.look).to eq(Rosegold::Look::SOUTH)
+      5.times { Fiber.yield }
+      expect(pick_frames).to be_empty
+    end
+
+    it "sends no pick from the old aim when another look replaces the turn" do
+      dimension.set_block_state(front, stone)
+      client.physics_for_test.unpause_for_spawn_chunk
+      done = pending_look(client) { bot.pick_block(Rosegold::Look::NORTH) }
+      replaced = pending_look(client) { bot.look = Rosegold::Look::WEST; nil }
+      expect(finished(done)).to be_true
+      client.physics_for_test.tick
+      expect(finished(replaced)).to be_true
+      expect(client.player.look).to eq(Rosegold::Look::WEST)
+      5.times { Fiber.yield }
+      expect(pick_frames).to be_empty
+    end
+
+    it "sends no pick when a manual grant cancels the pending turn" do
+      dimension.set_block_state(front, stone)
+      client.physics_for_test.unpause_for_spawn_chunk
+      done = pending_look(client) { bot.pick_block(180, 0.0) }
+      client.manual_control.grant || fail("grant refused")
+      client.manual_control.revoke
+      client.release_tick
+      expect(finished(done)).to be_true
+      expect(client.player.look).to eq(Rosegold::Look::SOUTH)
+      5.times { Fiber.yield }
+      expect(pick_frames).to be_empty
+    end
+
+    it "resolves the crosshair after the manual release" do
+      east = Rosegold::Vec3i.new(2, 0, 0)
+      dimension.set_block_state(front, stone)
+      dimension.set_block_state(east, stone)
+      client.physics_for_test.unpause_for_spawn_chunk
+      releasing client
       done = Channel(Nil).new(1)
       spawn do
-        action.call
+        bot.pick_block
         done.send nil
       end
-      wait_until { client.physics_for_test.look_target }
-      done
+      Fiber.yield
+      client.player.look = Rosegold::Look::EAST
+      client.release_tick
+      expect(finished(done)).to be_true
+      wait_until { !pick_frames.empty? }
+      expect(pick_frames).to eq([{east, false}])
     end
 
-    def finished(done : Channel(Nil)) : Bool
-      select
-      when done.receive
-        true
-      when timeout(1.second)
-        false
-      end
+    it "drops the queued pick if the crosshair moves before the write" do
+      dimension.set_block_state(front, stone)
+      gate = gate_writer(client)
+      bot.pick_block
+      5.times { Fiber.yield }
+      client.player.look = Rosegold::Look::NORTH
+      gate.send nil
+      5.times { Fiber.yield }
+      expect(pick_frames).to be_empty
     end
+  end
 
+  describe "pending look" do
     it "wakes the waiter without applying the look when a reset happens with no grant" do
       client = AuthoritySpecClient.new
       client.physics_for_test.unpause_for_spawn_chunk

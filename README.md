@@ -181,7 +181,7 @@ Use a version-specific entrypoint only when the target server is known. Availabl
 | --- | --- |
 | Connect, inspect state, and chat | `Bot.new`, `join_game`, `location`, `health`, `food`, `chat` |
 | Walk, look, jump | `move_to`, `look_at`, `look`, `start_jump`, `sprint`, `sneak` |
-| Mine, use, place, eat | `dig`, `attack`, `place_block_against`, `use_hand`, `eat!`; for held mining with confirmation see the [mining recipe](guide/idioms.md#confirm-a-mined-block-core-only-not-on-rosegold-civmc) |
+| Mine, use, place, eat | `dig`, `attack`, `place_block_against`, `use_hand`, `pick_block`, `eat!`; for held mining with confirmation see the [mining recipe](guide/idioms.md#confirm-a-mined-block-core-only-not-on-rosegold-civmc) |
 | Manage the inventory | `inventory.pick!`, `inventory.count`, `inventory.throw_all_of`, `main_hand` |
 | Work with containers | `open_container_handle` |
 | Enchant a selected item | `enchant` |
@@ -221,6 +221,10 @@ bot.start_jump
 ```crystal
 bot.place_block_against(Rosegold::Vec3i.new(100, 63, 200), BlockFace::Top)
 ```
+
+`bot.pick_block` picks only the block under the crosshair. Pass a `Look`, yaw
+and pitch, or a `Vec3i` to aim first. If aiming at a thin block's center misses
+its outline, the pick can hit the block behind it.
 
 ## Eating
 
