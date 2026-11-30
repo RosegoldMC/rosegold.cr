@@ -62,11 +62,12 @@ waiting `move_to` or look returns early without arriving or raising, so check
 the position afterwards. While the grant is live, scripted movement, look,
 attack, use, sneak, sprint, jump, hotbar, item drop, pick-block and hand-swap
 writes are ignored with a warning. Only these listed writes are gated; other
-actions such as `leave_bed` are not. A drop or pick-block call may wait for a
-pending release, then queues its packet without waiting for delivery; the
-queued write is dropped if a grant starts or the PLAY session changes before it
-is written. A hand swap is likewise abandoned before any further write. Revoking
-clears only the controller's input.
+actions such as `leave_bed` are not. Drops, `pick_block`, and the raw-position
+`pick_item_from_block` may wait for a pending release, then queue their packets
+without waiting for delivery. `pick_block` checks the crosshair after the
+release and drops the pick if the block is no longer under it at write time.
+A new grant or PLAY session change drops queued writes. A hand swap is likewise
+abandoned before any further write. Revoking clears only the controller's input.
 `manual_control?` turns false at once, but scripted writes (including
 `bot.keys` changes) wait up to a second for the neutral release tick, which
 needs running native physics; the packet reader and ticker never wait. Raw

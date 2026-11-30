@@ -631,6 +631,13 @@ class Rosegold::Interactions
     @block_damage_progress = 0_f32
   end
 
+  # The block under the crosshair in the predicted interaction view used by
+  # attack and use. Includes the local prediction overlay, which can differ
+  # from server-confirmed world reads. Nil on air, an entity, or out of reach.
+  def crosshair_block : Vec3i?
+    reach_block_or_entity.as?(ReachedBlock).try(&.block)
+  end
+
   private def reach_block_or_entity : ReachedBlock | ReachedEntity | Nil
     player = client.player
     eyes = player.eyes

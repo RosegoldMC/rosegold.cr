@@ -96,20 +96,38 @@ Spectator.describe "Shared interaction targeting" do
     end
   end
 
-  it "uses the predicted foreground for use and attack until a rejected break is acknowledged" do
+  it "uses the predicted foreground for use, attack, and pick until a rejected break is acknowledged" do
     entity = entity_at(3.0)
     dimension.set_block_state(foreground, stone)
     expect(use_targets).to eq([foreground])
     expect(attack_targets).to eq([foreground])
+    expect(interactions.crosshair_block).to eq(foreground)
 
     expect(dimension.predict_block_break(foreground, 100)).to be_true
     expect(dimension.block_state(foreground)).to eq(stone)
     expect(use_targets).to eq([entity.entity_id.to_u64])
     expect(attack_targets).to eq([entity.entity_id.to_u64])
+    expect(interactions.crosshair_block).to be_nil
 
     Rosegold::Clientbound::AcknowledgeBlockChange.new(100).callback(bot_client)
     expect(use_targets).to eq([foreground])
     expect(attack_targets).to eq([foreground])
+    expect(interactions.crosshair_block).to eq(foreground)
+  end
+
+  it "picks only the block the crosshair hits" do
+    expect(interactions.crosshair_block).to be_nil
+    dimension.set_block_state(foreground, stone)
+    expect(interactions.crosshair_block).to eq(foreground)
+
+    entity_at(1.5)
+    expect(interactions.crosshair_block).to be_nil
+  end
+
+  it "has no crosshair block beyond the synced block range" do
+    set_ranges(block: 1.0, entity: 1.0)
+    dimension.set_block_state(foreground, stone)
+    expect(interactions.crosshair_block).to be_nil
   end
 
   it "traces from the eyes out to a longer synced entity range" do

@@ -752,7 +752,7 @@ class Rosegold::Bot < Rosegold::EventEmitter
     queue_hand_mutation "drop_hand_full", Serverbound::PlayerAction.new(:drop_hand_full), drop_swing
   end
 
-  # Pick the item at the given block position (middle-click on a block).
+  # Picks the item at a raw block position without checking the crosshair.
   # The server finds the matching item in the player's inventory,
   # moves it to the hotbar, and sends the appropriate slot update packets.
   # Queues the packet without waiting for delivery; it may first wait for a
@@ -760,6 +760,51 @@ class Rosegold::Bot < Rosegold::EventEmitter
   # grant or PLAY session change before the queued write drops it.
   def pick_item_from_block(pos : Vec3i, include_data : Bool = false)
     queue_hand_mutation "pick_item_from_block", Serverbound::PickItemFromBlock.new(pos, include_data)
+  end
+
+  # Picks only the block under the crosshair. Sends nothing on air, an entity,
+  # or a hit out of reach. The hit uses the same predicted interaction view,
+  # reach, and occlusion as attack and use.
+  # Queues the packet without waiting for delivery; see `#pick_item_from_block`
+  # for the manual-control rules. If the crosshair leaves the block before the
+  # queued write, the pick is dropped.
+  def pick_block(include_data : Bool = false) : Nil
+    queue_crosshair_pick include_data
+  end
+
+  # Turns to *look*, waiting as `#look=` does, then picks the crosshair block.
+  # Sends nothing if the turn is refused or interrupted.
+  def pick_block(look : Look, include_data : Bool = false) : Nil
+    queue_crosshair_pick include_data, look
+  end
+
+  # Turns to *yaw* and *pitch* in degrees, then picks the crosshair block.
+  def pick_block(yaw : Number, pitch : Number, include_data : Bool = false) : Nil
+    pick_block Look.new(yaw.to_f32, pitch.to_f32), include_data
+  end
+
+  # Aims at the center of *expected*, then picks the block the crosshair
+  # actually hits. Aiming at a thin block's center can hit the block behind it.
+  def pick_block(expected : Vec3i, include_data : Bool = false) : Nil
+    queue_crosshair_pick include_data, Vec3d.new(expected.x + 0.5, expected.y + 0.5, expected.z + 0.5)
+  end
+
+  private def queue_crosshair_pick(include_data : Bool, target : Vec3d | Look | Nil = nil) : Nil
+    return unless session = client.play_session?
+    return unless authority = client.manual_control.script_authority("pick_block")
+    return unless client.current_play_session?(session)
+
+    requested = target.is_a?(Vec3d) ? Look.from_vec(target - eyes) : target
+    if requested
+      return unless client.physics.running?
+      self.look = requested
+      return unless client.physics.running? && look == requested
+    end
+
+    return unless client.current_play_session?(session) && client.manual_control.script_authority?(authority)
+    return unless pos = client.interactions.crosshair_block
+    guard = -> { (!requested || look == requested) && client.interactions.crosshair_block == pos }
+    queue_authorized_hand_mutation "pick_block", session, authority, Serverbound::PickItemFromBlock.new(pos, include_data), guard: guard
   end
 
   private def drop_swing : Serverbound::SwingArm?
@@ -776,11 +821,19 @@ class Rosegold::Bot < Rosegold::EventEmitter
       Log.warn { "Not in the original PLAY session, not sending #{operation}" }
       return
     end
+    queue_authorized_hand_mutation operation, session, authority, *packets
+  end
+
+  private def queue_authorized_hand_mutation(operation : String, session : Client::PlaySession, authority : UInt64,
+                                             *packets : Client::GuardedPacket?, guard : (-> Bool)? = nil) : Nil
     spawn do
       Fiber.yield
       packets.each do |packet|
         next unless packet
-        break unless client.send_packet_if!(packet, session) { client.manual_control.script_authority?(authority) }
+        sent = client.send_packet_if!(packet, session) do
+          client.manual_control.script_authority?(authority) && (!guard || guard.call)
+        end
+        break unless sent
       end
     rescue Client::NotConnected
       Log.warn { "Not connected, not sending queued #{operation}" }
