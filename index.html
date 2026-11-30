@@ -2819,7 +2819,7 @@ the snapshot's <code>type</code> is <code>nil</code>.</p>
 | --- | --- |
 | Connect, inspect state, and chat | <code>Bot.new</code>, <code>join_game</code>, <code>location</code>, <code>health</code>, <code>food</code>, <code>chat</code> |
 | Walk, look, jump | <code>move_to</code>, <code>look_at</code>, <code>look</code>, <code>start_jump</code>, <code>sprint</code>, <code>sneak</code> |
-| Mine, use, place, eat | <code>dig</code>, <code>attack</code>, <code>place_block_against</code>, <code>use_hand</code>, <code>eat!</code>; for held mining with confirmation see the <a href="guide/idioms.md#confirm-a-mined-block-core-only-not-on-rosegold-civmc">mining recipe</a> |
+| Mine, use, place, eat | <code>dig</code>, <code>attack</code>, <code>place_block_against</code>, <code>use_hand</code>, <code>pick_block</code>, <code>eat!</code>; for held mining with confirmation see the <a href="guide/idioms.md#confirm-a-mined-block-core-only-not-on-rosegold-civmc">mining recipe</a> |
 | Manage the inventory | <code>inventory.pick!</code>, <code>inventory.count</code>, <code>inventory.throw_all_of</code>, <code>main_hand</code> |
 | Work with containers | <code>open_container_handle</code> |
 | Enchant a selected item | <code>enchant</code> |
@@ -2852,6 +2852,9 @@ bot.start_jump</code></pre>
 <p><code>move_to</code> is straight-line movement, not pathfinding. It steps up short ledges but cannot route around walls, and raises <code><a href="Rosegold/Physics/MovementStuck.html">Rosegold::Physics::MovementStuck</a></code> when it stops making progress. Use <code>stop_moving</code> to cancel a move from another event handler.</p>
 <p><code><a href="Rosegold/Vec3d.html">Rosegold::Vec3d</a></code> is for exact world positions. <code><a href="Rosegold/Vec3i.html">Rosegold::Vec3i</a></code> is for block coordinates. The vector types live under <code><a href="Rosegold.html">Rosegold</a></code>; <code><a href="BlockFace.html">BlockFace</a></code> is a top-level enum, so placement looks like this:</p>
 <pre><code class="language-crystal">bot.place_block_against(<span class="t">Rosegold</span><span class="t">::</span><span class="t">Vec3i</span>.new(<span class="n">100</span>, <span class="n">63</span>, <span class="n">200</span>), <span class="t">BlockFace</span><span class="t">::</span><span class="t">Top</span>)</code></pre>
+<p><code>bot.pick_block</code> picks only the block under the crosshair. Pass a <code>Look</code>, yaw
+and pitch, or a <code>Vec3i</code> to aim first. If aiming at a thin block's center misses
+its outline, the pick can hit the block behind it.</p>
 <h2><a id="eating" class="anchor" href="#eating">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
