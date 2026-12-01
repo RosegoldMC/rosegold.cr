@@ -223,6 +223,10 @@ struct Rosegold::Vec3i
   def block
     self
   end
+
+  def ==(other : Vec3i) : Bool
+    x == other.x && y == other.y && z == other.z
+  end
 end
 
 struct Rosegold::Vec3f
