@@ -1,0 +1,9 @@
+{
+  "minecraft:synthetic_block": {
+    "properties": {"facing": ["north", "south"]},
+    "states": [
+      {"properties": {"facing": "north"}, "id": 0, "default": true},
+      {"properties": {"facing": "south"}, "id": 1}
+    ]
+  }
+}

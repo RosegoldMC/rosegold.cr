@@ -1,0 +1,22 @@
+{
+  "handshake": {"serverbound": {"minecraft:synthetic_handshake": {"protocol_id": 0}}},
+  "status": {
+    "clientbound": {"minecraft:synthetic_status": {"protocol_id": 0}},
+    "serverbound": {"minecraft:synthetic_status": {"protocol_id": 0}}
+  },
+  "login": {
+    "clientbound": {"minecraft:synthetic_login": {"protocol_id": 0}},
+    "serverbound": {"minecraft:synthetic_login": {"protocol_id": 0}}
+  },
+  "configuration": {
+    "clientbound": {"minecraft:synthetic_configuration": {"protocol_id": 0}},
+    "serverbound": {"minecraft:synthetic_configuration": {"protocol_id": 0}}
+  },
+  "play": {
+    "clientbound": {
+      "minecraft:synthetic_keep": {"protocol_id": 0},
+      "minecraft:synthetic_remove": {"protocol_id": 1}
+    },
+    "serverbound": {"minecraft:synthetic_action": {"protocol_id": 0}}
+  }
+}

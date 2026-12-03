@@ -1,0 +1,6 @@
+{
+  "components": {
+    "minecraft:synthetic_component": {"speed": 1, "rules": ["first", "second"]},
+    "minecraft:synthetic_other": true
+  }
+}

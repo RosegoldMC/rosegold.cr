@@ -284,6 +284,7 @@ or public interface without an authenticated access boundary.
 ## Development Guidelines
 
 ### Protocol Work
+- Start version updates with the [offline version audit](guide/version-updates.md).
 - **Never change packet IDs without explicit user approval.**
 - **Never guess or casually renumber packet IDs.** Verify every affected state,
   ID, field layout, data component, and entity ID against target-version
@@ -307,6 +308,8 @@ or public interface without an authenticated access boundary.
 4. Events are auto-required via glob; no manual require needed
 
 ### Testing
+- Offline workflows: [tick simulation](guide/testing/tick-simulation.md) and
+  [parser corpus](guide/testing/parser-corpus.md).
 - **Unit specs** (`spec/models/`, `spec/packets/`): test data classes and packet parsing, no server needed
 - **Integration specs** (`spec/integration/`): connect to a real server, use `AdminBot` for test setup
 - Test server: `docker compose -f spec/docker-compose.yml up` (itzg/minecraft-server, offline mode, flat world)
