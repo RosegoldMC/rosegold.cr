@@ -8,6 +8,7 @@ module Rosegold::Spectate::PlaySession
   end
 
   private def start_spectating_session(bot : Rosegold::Client, boss_bar_session : UInt64)
+    send_post_effects(bot)
     send_set_time(bot)
     send_default_spawn_position(bot)
     send_player_abilities
@@ -34,6 +35,12 @@ module Rosegold::Spectate::PlaySession
     send_cached_commands
     @spectate_server.replay_ui_state(self, boss_bar_session)
     start_keep_alive_sender
+  end
+
+  private def send_post_effects(bot : Rosegold::Client)
+    return unless protocol_version == 777_u32
+
+    send_packet(Rosegold::Clientbound::PostEffects.new(bot.post_effects))
   end
 
   private def send_cached_commands

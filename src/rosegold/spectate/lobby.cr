@@ -1,5 +1,10 @@
 module Rosegold::Spectate::Lobby
   private def enter_initial_state
+    unless @client.same?(@spectate_server.client)
+      close
+      return
+    end
+
     if world_ready?
       @spectate_state = State::SPECTATING
       send_spectating_packets
