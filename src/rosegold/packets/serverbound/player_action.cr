@@ -36,6 +36,8 @@ class Rosegold::Serverbound::PlayerAction < Rosegold::Serverbound::Packet
       wire_status = if status.change_destroy_direction?
                       raise ArgumentError.new("ChangeDestroyDirection requires protocol 777 or later") if Client.protocol_version < 777_u32
                       1
+                    elsif Client.protocol_version == 1073742175_u32 && status.swap_hands?
+                      8 # CancelUseItem precedes SwapHands on this protocol.
                     elsif Client.protocol_version >= 777_u32 && !status.start?
                       status.value + 1
                     else

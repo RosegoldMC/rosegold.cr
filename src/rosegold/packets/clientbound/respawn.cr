@@ -36,10 +36,11 @@ class Rosegold::Clientbound::Respawn < Rosegold::Clientbound::Packet
   def self.read(packet)
     dimension_type = packet.read_var_int
     dimension_name = packet.read_var_string
-    hashed_seed = packet.read_long
-    gamemode = packet.read_byte
-    previous_gamemode = packet.read_signed_byte
-    is_debug = packet.read_bool
+    hashed_seed, gamemode, previous_gamemode, is_debug = if Client.protocol_version == 1073742175_u32
+                                                           {0_i64, packet.read_var_int.to_u8, (packet.read_var_int.to_i64 - 1).to_i8, false}
+                                                         else
+                                                           {packet.read_long, packet.read_byte, packet.read_signed_byte, packet.read_bool}
+                                                         end
     is_flat = packet.read_bool
     has_death_location = packet.read_bool
 
@@ -72,10 +73,15 @@ class Rosegold::Clientbound::Respawn < Rosegold::Clientbound::Packet
       buffer.write self.class.packet_id_for_protocol(Client.protocol_version)
       buffer.write dimension_type
       buffer.write dimension_name
-      buffer.write_full hashed_seed
-      buffer.write gamemode
-      buffer.write previous_gamemode
-      buffer.write is_debug?
+      if Client.protocol_version == 1073742175_u32
+        buffer.write gamemode.to_u32
+        buffer.write(previous_gamemode.to_i32 + 1)
+      else
+        buffer.write_full hashed_seed
+        buffer.write gamemode
+        buffer.write previous_gamemode
+        buffer.write is_debug?
+      end
       buffer.write is_flat?
       buffer.write has_death_location?
 

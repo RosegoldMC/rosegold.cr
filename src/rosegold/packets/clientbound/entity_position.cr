@@ -37,7 +37,8 @@ class Rosegold::Clientbound::EntityPosition < Rosegold::Clientbound::Packet
     entity_id = packet.read_var_int.to_u64
     if Client.protocol_version >= 777_u32
       properties = packet.read_var_int
-      return self.new(entity_id, Minecraft::EntityMovement::VecDelta.read(packet, properties >> 1), (properties & 1) != 0)
+      delta = Minecraft::EntityMovement::VecDelta.read(packet, properties >> 1, includes_start_immediately: Client.protocol_version == 1073742175_u32)
+      return self.new(entity_id, delta, (properties & 1) != 0)
     end
 
     delta_x = packet.read_short
@@ -55,7 +56,7 @@ class Rosegold::Clientbound::EntityPosition < Rosegold::Clientbound::Packet
       if Client.protocol_version >= 777_u32
         delta = position_delta || Minecraft::EntityMovement::VecDelta.new(delta_x, delta_y, delta_z)
         buffer.write (delta.step_count << 1) | (on_ground? ? 1_u32 : 0_u32)
-        delta.write(buffer)
+        delta.write(buffer, includes_start_immediately: Client.protocol_version == 1073742175_u32)
         next
       end
       buffer.write delta_x

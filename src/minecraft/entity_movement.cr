@@ -76,41 +76,45 @@ module Minecraft::EntityMovement
     getter delta_y : Int16
     getter delta_z : Int16
     getter steps : Array(DeltaStep)
+    getter? start_immediately : Bool = false
 
     def initialize(@delta_x : Int16, @delta_y : Int16, @delta_z : Int16)
       @steps = [] of DeltaStep
     end
 
-    def initialize(@steps : Array(DeltaStep))
+    def initialize(@steps : Array(DeltaStep), @start_immediately = false)
       @delta_x = 0_i16
       @delta_y = 0_i16
       @delta_z = 0_i16
     end
 
-    def self.read(io : Minecraft::IO, step_count : UInt32) : self
+    def self.read(io : Minecraft::IO, step_count : UInt32, *, includes_start_immediately : Bool = false) : self
       return self.new(io.read_short, io.read_short, io.read_short) if step_count == 0
 
+      start_immediately = includes_start_immediately && io.read_bool
       max_steps = io.size - io.pos
       if step_count > max_steps // 7
         raise ArgumentError.new("VecDelta with size #{step_count} is bigger than allowed #{max_steps // 7}")
       end
 
-      self.new(Array(DeltaStep).new(step_count) do
+      steps = Array(DeltaStep).new(step_count) do
         ticks = io.read_var_int
         DeltaStep.new(io.read_short, io.read_short, io.read_short, ticks)
-      end)
+      end
+      self.new(steps, start_immediately)
     end
 
     def step_count : UInt32
       steps.size.to_u32
     end
 
-    def write(io : Minecraft::IO) : Nil
+    def write(io : Minecraft::IO, *, includes_start_immediately : Bool = false) : Nil
       if steps.empty?
         io.write_full delta_x
         io.write_full delta_y
         io.write_full delta_z
       else
+        io.write start_immediately? if includes_start_immediately
         steps.each do |step|
           io.write step.ticks
           io.write_full step.delta_x
