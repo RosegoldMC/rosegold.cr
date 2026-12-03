@@ -132,6 +132,46 @@
       
     </li>
   
+  <li class="parent " data-id="rosegold/Rosegold/Auth" data-name="rosegold::auth">
+      <a href="../Rosegold/Auth.html">Auth</a>
+      
+        <ul>
+  
+  <li class="parent " data-id="rosegold/Rosegold/Auth/SessionKeyExchange" data-name="rosegold::auth::sessionkeyexchange">
+      <a href="../Rosegold/Auth/SessionKeyExchange.html">SessionKeyExchange</a>
+      
+        <ul>
+  
+  <li class=" " data-id="rosegold/Rosegold/Auth/SessionKeyExchange/Error" data-name="rosegold::auth::sessionkeyexchange::error">
+      <a href="../Rosegold/Auth/SessionKeyExchange/Error.html">Error</a>
+      
+    </li>
+  
+  <li class=" " data-id="rosegold/Rosegold/Auth/SessionKeyExchange/KeyPair" data-name="rosegold::auth::sessionkeyexchange::keypair">
+      <a href="../Rosegold/Auth/SessionKeyExchange/KeyPair.html">KeyPair</a>
+      
+    </li>
+  
+  <li class=" " data-id="rosegold/Rosegold/Auth/SessionKeyExchange/Side" data-name="rosegold::auth::sessionkeyexchange::side">
+      <a href="../Rosegold/Auth/SessionKeyExchange/Side.html">Side</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+  <li class=" " data-id="rosegold/Rosegold/Auth/SessionKeys" data-name="rosegold::auth::sessionkeys">
+      <a href="../Rosegold/Auth/SessionKeys.html">SessionKeys</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
   <li class=" " data-id="rosegold/Rosegold/Block" data-name="rosegold::block">
       <a href="../Rosegold/Block.html">Block</a>
       
@@ -302,8 +342,18 @@
       
     </li>
   
+  <li class=" " data-id="rosegold/Rosegold/Clientbound/AddEntityMotion" data-name="rosegold::clientbound::addentitymotion">
+      <a href="../Rosegold/Clientbound/AddEntityMotion.html">AddEntityMotion</a>
+      
+    </li>
+  
   <li class=" " data-id="rosegold/Rosegold/Clientbound/AddTransientBlock" data-name="rosegold::clientbound::addtransientblock">
       <a href="../Rosegold/Clientbound/AddTransientBlock.html">AddTransientBlock</a>
+      
+    </li>
+  
+  <li class=" " data-id="rosegold/Rosegold/Clientbound/ApplyLoginOptions" data-name="rosegold::clientbound::applyloginoptions">
+      <a href="../Rosegold/Clientbound/ApplyLoginOptions.html">ApplyLoginOptions</a>
       
     </li>
   
@@ -374,6 +424,11 @@
   
 </ul>
 
+      
+    </li>
+  
+  <li class=" " data-id="rosegold/Rosegold/Clientbound/ConfigurationCommands" data-name="rosegold::clientbound::configurationcommands">
+      <a href="../Rosegold/Clientbound/ConfigurationCommands.html">ConfigurationCommands</a>
       
     </li>
   
@@ -829,6 +884,11 @@
   
   <li class=" " data-id="rosegold/Rosegold/Clientbound/Transfer" data-name="rosegold::clientbound::transfer">
       <a href="../Rosegold/Clientbound/Transfer.html">Transfer</a>
+      
+    </li>
+  
+  <li class=" " data-id="rosegold/Rosegold/Clientbound/TransferProperties" data-name="rosegold::clientbound::transferproperties">
+      <a href="../Rosegold/Clientbound/TransferProperties.html">TransferProperties</a>
       
     </li>
   
@@ -2242,6 +2302,11 @@
       
     </li>
   
+  <li class=" " data-id="rosegold/Rosegold/Serverbound/LoginOptionsApplied" data-name="rosegold::serverbound::loginoptionsapplied">
+      <a href="../Rosegold/Serverbound/LoginOptionsApplied.html">LoginOptionsApplied</a>
+      
+    </li>
+  
   <li class=" " data-id="rosegold/Rosegold/Serverbound/LoginPluginResponse" data-name="rosegold::serverbound::loginpluginresponse">
       <a href="../Rosegold/Serverbound/LoginPluginResponse.html">LoginPluginResponse</a>
       
@@ -2704,14 +2769,14 @@
   </h2>
   
     
-      <a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L16" target="_blank">
+      <a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L16" target="_blank">
         rosegold/client.cr
       </a>
     
     <br/>
   
     
-      <a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/spectate/server.cr#L9" target="_blank">
+      <a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/spectate/server.cr#L9" target="_blank">
         rosegold/spectate/server.cr
       </a>
     
@@ -2733,12 +2798,11 @@
   <dl>
     
       <dt class="entry-const" id="LATEST_PROTOCOL">
-        <strong>LATEST_PROTOCOL</strong> = <code><span class="o">{%</span> <span class="k">if</span> <span class="n">true</span> <span class="o">%}</span><span class="o">{{</span> <span class="t">Rosegold</span><span class="t">::</span><span class="t">ENABLED_PROTOCOLS</span>.keys.sort.last }}_u32<span class="o">{%</span> <span class="k">end</span> <span class="o">%}</span></code>
+        <strong>LATEST_PROTOCOL</strong> = <code><span class="o">{%</span> <span class="k">if</span> <span class="n">true</span> <span class="o">%}</span>
+    <span class="o">{%</span> stable <span class="o">=</span> <span class="t">Rosegold</span><span class="t">::</span><span class="t">ENABLED_PROTOCOLS</span>.keys.<span class="k">select</span> <span class="k">do</span> <span class="o">|</span>protocol<span class="o">|</span> protocol <span class="o">&lt;</span> <span class="n">1073741824</span> <span class="k">end</span> <span class="o">%}</span>
+    <span class="o">{{</span> (stable.empty? ? <span class="t">Rosegold</span><span class="t">::</span><span class="t">ENABLED_PROTOCOLS</span>.keys : stable).sort.last }}_u32
+  <span class="o">{%</span> <span class="k">end</span> <span class="o">%}</span></code>
       </dt>
-      
-      <dd class="entry-const-doc">
-        <p>ArrayLiteral has no #max, so sort and take the last (highest) enabled protocol.</p>
-      </dd>
       
     
       <dt class="entry-const" id="SUPPORTED_PROTOCOLS">
@@ -2854,6 +2918,11 @@
       </li>
     
       <li class="entry-summary">
+        <a href="#apply_login_options%28options%3AUInt8%2Cacknowledgement%3AServerbound%3A%3APacket%29-instance-method" class="signature"><strong>#apply_login_options</strong>(options : UInt8, acknowledgement : Serverbound::Packet)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
         <a href="#authentication_cache_reused%3F%3ABool-instance-method" class="signature"><strong>#authentication_cache_reused?</strong> : Bool</a>
         
       </li>
@@ -2915,6 +2984,16 @@
     
       <li class="entry-summary">
         <a href="#clear_cookies-instance-method" class="signature"><strong>#clear_cookies</strong></a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#configuration_commands_payload%3ABytes%7CNil-instance-method" class="signature"><strong>#configuration_commands_payload</strong> : Bytes | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#configuration_commands_payload%3D%28configuration_commands_payload%3ABytes%7CNil%29-instance-method" class="signature"><strong>#configuration_commands_payload=</strong>(configuration_commands_payload : Bytes | Nil)</a>
         
       </li>
     
@@ -3075,6 +3154,26 @@
     
       <li class="entry-summary">
         <a href="#pending_block_operations%3D%28pending_block_operations%3AHash%28Int32%2CBlockOperation%29%29-instance-method" class="signature"><strong>#pending_block_operations=</strong>(pending_block_operations : Hash(Int32, BlockOperation))</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pending_login_compression%3AUInt32%7CNil-instance-method" class="signature"><strong>#pending_login_compression</strong> : UInt32 | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pending_login_compression%3D%28pending_login_compression%3AUInt32%7CNil%29-instance-method" class="signature"><strong>#pending_login_compression=</strong>(pending_login_compression : UInt32 | Nil)</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pending_login_encryption%3ATuple%28Bytes%2CBytes%2CBytes%2CBytes%29%7CNil-instance-method" class="signature"><strong>#pending_login_encryption</strong> : Tuple(Bytes, Bytes, Bytes, Bytes) | Nil</a>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#pending_login_encryption%3D%28pending_login_encryption%3ATuple%28Bytes%2CBytes%2CBytes%2CBytes%29%7CNil%29-instance-method" class="signature"><strong>#pending_login_encryption=</strong>(pending_login_encryption : Tuple(Bytes, Bytes, Bytes, Bytes) | Nil)</a>
         
       </li>
     
@@ -3447,7 +3546,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L221" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L244" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3475,7 +3574,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L27" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L29" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3491,7 +3590,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L30" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L32" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3507,7 +3606,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L28" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L30" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3523,7 +3622,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L42" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L44" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3539,7 +3638,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L579" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L608" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3569,7 +3668,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3585,7 +3684,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3601,7 +3700,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L149" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L172" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3617,7 +3716,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L153" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L176" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3638,7 +3737,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L175" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L198" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3654,7 +3753,23 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L312" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L338" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="apply_login_options(options:UInt8,acknowledgement:Serverbound::Packet)-instance-method">
+      <div class="signature">
+        
+        def <strong>apply_login_options</strong>(options : UInt8, acknowledgement : <a href="../Rosegold/Serverbound/Packet.html">Serverbound::Packet</a>)
+
+        <a class="method-permalink" href="#apply_login_options%28options%3AUInt8%2Cacknowledgement%3AServerbound%3A%3APacket%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L59" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3670,7 +3785,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L51" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L53" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3686,7 +3801,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L50" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L52" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3702,7 +3817,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L214" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L237" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3718,7 +3833,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L327" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L353" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3734,7 +3849,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L331" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L357" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3750,7 +3865,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3766,7 +3881,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3782,7 +3897,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3798,7 +3913,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3814,7 +3929,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3830,7 +3945,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3846,7 +3961,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L335" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L361" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3862,7 +3977,39 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L191" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L214" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="configuration_commands_payload:Bytes|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>configuration_commands_payload</strong> : Bytes | Nil
+
+        <a class="method-permalink" href="#configuration_commands_payload%3ABytes%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L55" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="configuration_commands_payload=(configuration_commands_payload:Bytes|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>configuration_commands_payload=</strong>(configuration_commands_payload : Bytes | Nil)
+
+        <a class="method-permalink" href="#configuration_commands_payload%3D%28configuration_commands_payload%3ABytes%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L55" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3878,7 +4025,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L454" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L480" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3894,7 +4041,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L265" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L291" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3915,7 +4062,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L258" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L284" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3931,7 +4078,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L254" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L280" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3947,7 +4094,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3963,7 +4110,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3979,7 +4126,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -3995,7 +4142,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4011,7 +4158,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L642" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L671" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4027,7 +4174,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L48" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L50" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4043,7 +4190,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L48" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L50" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4059,7 +4206,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L54" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L76" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4075,7 +4222,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L54" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L76" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4091,7 +4238,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L187" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L210" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4107,7 +4254,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L47" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L49" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4123,7 +4270,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L47" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L49" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4144,7 +4291,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L67" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L89" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4160,7 +4307,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4176,7 +4323,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4197,7 +4344,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L344" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L370" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4213,7 +4360,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L370" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L396" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4229,7 +4376,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4245,7 +4392,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4266,7 +4413,7 @@
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L65" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L87" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4288,7 +4435,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L115" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L137" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4304,7 +4451,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L109" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L131" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4320,7 +4467,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4336,7 +4483,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4352,7 +4499,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4368,7 +4515,71 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pending_login_compression:UInt32|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>pending_login_compression</strong> : UInt32 | Nil
+
+        <a class="method-permalink" href="#pending_login_compression%3AUInt32%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L56" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pending_login_compression=(pending_login_compression:UInt32|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>pending_login_compression=</strong>(pending_login_compression : UInt32 | Nil)
+
+        <a class="method-permalink" href="#pending_login_compression%3D%28pending_login_compression%3AUInt32%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L56" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pending_login_encryption:Tuple(Bytes,Bytes,Bytes,Bytes)|Nil-instance-method">
+      <div class="signature">
+        
+        def <strong>pending_login_encryption</strong> : Tuple(Bytes, Bytes, Bytes, Bytes) | Nil
+
+        <a class="method-permalink" href="#pending_login_encryption%3ATuple%28Bytes%2CBytes%2CBytes%2CBytes%29%7CNil-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L57" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="pending_login_encryption=(pending_login_encryption:Tuple(Bytes,Bytes,Bytes,Bytes)|Nil)-instance-method">
+      <div class="signature">
+        
+        def <strong>pending_login_encryption=</strong>(pending_login_encryption : Tuple(Bytes, Bytes, Bytes, Bytes) | Nil)
+
+        <a class="method-permalink" href="#pending_login_encryption%3D%28pending_login_encryption%3ATuple%28Bytes%2CBytes%2CBytes%2CBytes%29%7CNil%29-instance-method">#</a>
+      </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L57" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4384,7 +4595,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4400,7 +4611,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4421,7 +4632,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L636" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L665" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4437,7 +4648,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4453,7 +4664,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4469,7 +4680,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4485,7 +4696,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4501,7 +4712,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4517,7 +4728,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4533,7 +4744,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L47" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L49" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4549,7 +4760,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L47" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L49" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4565,7 +4776,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4581,7 +4792,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4597,7 +4808,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L105" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L127" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4618,7 +4829,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L607" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L636" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4634,7 +4845,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4650,7 +4861,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4666,7 +4877,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L137" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L160" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4682,7 +4893,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4698,7 +4909,7 @@ updates apply. Enchantment names are registry names without &quot;minecraft:&quo
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4720,7 +4931,7 @@ sequence counter keeps increasing so stale acknowledgements cannot match.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L125" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L147" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4742,7 +4953,7 @@ deliberately opts into the compatibility-only :loaded acknowledgement.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L97" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L119" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4764,7 +4975,7 @@ deliberately opts into the compatibility-only :loaded acknowledgement.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L97" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L119" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4787,7 +4998,7 @@ a EncryptionResponse has been sent.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L619" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L648" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4813,7 +5024,7 @@ the write.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L659" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L688" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4829,7 +5040,7 @@ the write.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4845,7 +5056,7 @@ the write.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4867,7 +5078,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L688" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L717" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4883,7 +5094,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L275" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L301" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4899,7 +5110,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L339" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L365" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4915,7 +5126,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L379" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L405" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4936,7 +5147,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L270" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L296" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4952,7 +5163,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L575" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L604" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4968,7 +5179,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L182" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L205" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -4984,7 +5195,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L52" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L54" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5000,7 +5211,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L145" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L168" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5016,7 +5227,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5032,7 +5243,7 @@ for gameplay state that only the ticker can advance.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5054,7 +5265,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L208" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L231" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5070,7 +5281,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5086,7 +5297,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5102,7 +5313,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5118,7 +5329,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5134,7 +5345,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5150,7 +5361,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L71" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L93" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5166,7 +5377,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L494" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L523" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5187,7 +5398,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L164" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L187" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5203,7 +5414,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L202" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L225" target="_blank">View source</a>]
         
       </div>
     </div>
@@ -5219,7 +5430,7 @@ Vanilla client never ticks faster than 20 TPS (Minecraft.java:getTickTargetMilli
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/72db83059e54bc4ea8aa642f03ff129395480530/src/rosegold/client.cr#L196" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/ec77a4bb49cdf60f3b2c93f2dca039dd00db374a/src/rosegold/client.cr#L219" target="_blank">View source</a>]
         
       </div>
     </div>
