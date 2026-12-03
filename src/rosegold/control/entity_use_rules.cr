@@ -15,7 +15,8 @@ module Rosegold::EntityUseRules
 
   def self.evaluate(player : Player, entity : Entity, held : Slot) : Result
     protocol = Client.protocol_version
-    return Result::Unknown unless SOURCE_BACKED.includes?(protocol)
+    prerelease = protocol == 1073742175_u32
+    return Result::Unknown unless prerelease || SOURCE_BACKED.includes?(protocol)
     return Result::Pass if player.gamemode == 3
     return Result::Unknown unless {0, 1, 2}.includes?(player.gamemode)
     return Result::Unknown unless name = entity.metadata.try(&.name)
@@ -24,6 +25,13 @@ module Rosegold::EntityUseRules
     item = mc.items.bsearch { |candidate| candidate.id >= held.item_id_int } unless held.empty?
     return Result::Unknown if !held.empty? && (!item || item.id != held.item_id_int || item.name == "air")
     item_name = item.try(&.name)
+
+    if prerelease
+      return Result::Pass if name == "minecart" && player.sneaking?
+      return Result::Unknown unless name == "player"
+      return Result::Pass if held.empty? || (item_name == "apple" && !patched?(held))
+      return Result::Unknown
+    end
 
     case name
     when "minecart"

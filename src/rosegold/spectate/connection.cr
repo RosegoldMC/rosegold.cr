@@ -83,7 +83,11 @@ class Rosegold::Spectate::Connection
   }{% end %}
 
   def protocol_version : UInt32
-    @client.try(&.protocol_version) || Client.protocol_version
+    @handshake_protocol.zero? ? Client.protocol_version : @handshake_protocol
+  end
+
+  private def negotiated_protocol_current? : Bool
+    @handshake_protocol.zero? || @handshake_protocol == Client.protocol_version
   end
 
   private def protocol_version_name : String
@@ -96,6 +100,7 @@ class Rosegold::Spectate::Connection
     loop do
       break unless @connected
       packet_data = read_raw_packet
+      return close unless negotiated_protocol_current?
       packet = Rosegold::Connection.decode_serverbound_packet(packet_data, @protocol_state, protocol_version)
       Log.trace { "Received packet: #{packet.class.name} in state: #{@protocol_state}" }
 
@@ -157,6 +162,7 @@ class Rosegold::Spectate::Connection
 
     @packet_send_mutex.synchronize do
       return unless @connected
+      return close unless negotiated_protocol_current?
       data = packet.write
       Log.debug { "SEND pkt=#{packet.class.name.split("::").last} len=#{data.size} first_bytes=#{data[0, Math.min(16, data.size)].hexstring}" }
       socket.write(data.size)

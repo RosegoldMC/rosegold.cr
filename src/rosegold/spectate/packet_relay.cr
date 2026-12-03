@@ -7,14 +7,17 @@ module Rosegold::Spectate::PacketRelay
     ids = Set(UInt32).new
     # Raw packets
     {
-      {772_u32 => 0x5C_u32, 774_u32 => 0x61_u32, 775_u32 => 0x63_u32, 777_u32 => 0x65_u32}, # set_entity_data
-      {772_u32 => 0x5E_u32, 774_u32 => 0x63_u32, 775_u32 => 0x65_u32, 777_u32 => 0x67_u32}, # set_entity_motion
-      {772_u32 => 0x7C_u32, 774_u32 => 0x81_u32, 775_u32 => 0x83_u32, 777_u32 => 0x86_u32}, # update_attributes
+      {772_u32 => 0x5C_u32, 774_u32 => 0x61_u32, 775_u32 => 0x63_u32, 777_u32 => 0x65_u32, 1073742175_u32 => 0x66_u32}, # set_entity_data
+      {772_u32 => 0x5E_u32, 774_u32 => 0x63_u32, 775_u32 => 0x65_u32, 777_u32 => 0x67_u32, 1073742175_u32 => 0x68_u32}, # set_entity_motion
+      {772_u32 => 0x7C_u32, 774_u32 => 0x81_u32, 775_u32 => 0x83_u32, 777_u32 => 0x86_u32, 1073742175_u32 => 0x87_u32}, # update_attributes
     }.each do |id_map|
       id_map.merge({773_u32 => id_map[774_u32], 776_u32 => id_map[775_u32]})[protocol]?.try { |id| ids << id }
     end
     # Crystal-class packets also forwarded as raw. EntityEffect/RemoveEntityEffect
     # carry entity_id as a VarInt in every supported protocol, so always remap.
+    if Rosegold::Clientbound::AddEntityMotion.supports_protocol?(protocol)
+      ids << Rosegold::Clientbound::AddEntityMotion[protocol]
+    end
     ids << Rosegold::Clientbound::EntityEffect[protocol]
     ids << Rosegold::Clientbound::RemoveEntityEffect[protocol]
     if Rosegold::Clientbound::SwingAnimation.supports_protocol?(protocol)
@@ -35,6 +38,7 @@ module Rosegold::Spectate::PacketRelay
       next unless raw_bytes.size > 0
       next unless @connected
       next unless @spectate_state.spectating?
+      next unless bot.current_protocol_state == ProtocolState::PLAY
 
       pkt_id = Connection.decode_varint(raw_bytes)
       next unless pkt_id

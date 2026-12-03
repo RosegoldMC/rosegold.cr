@@ -358,15 +358,21 @@ class Minecraft::EncryptedTCPSocket < IO
   getter read_cipher : OpenSSL::Cipher
   getter write_cipher : OpenSSL::Cipher
 
-  def initialize(@io : IO, cipher_method : String, iv : Bytes, key : Bytes)
+  property? outbound_encryption_enabled : Bool = true
+
+  def initialize(io : IO, cipher_method : String, iv : Bytes, key : Bytes)
+    initialize(io, cipher_method, key, iv, key, iv)
+  end
+
+  def initialize(@io : IO, cipher_method : String, inbound_key : Bytes, inbound_iv : Bytes, outbound_key : Bytes, outbound_iv : Bytes, @outbound_encryption_enabled : Bool = true)
     @read_cipher = OpenSSL::Cipher.new cipher_method
     @read_cipher.decrypt
-    @read_cipher.key = key
-    @read_cipher.iv = iv
+    @read_cipher.key = inbound_key
+    @read_cipher.iv = inbound_iv
     @write_cipher = OpenSSL::Cipher.new cipher_method
     @write_cipher.encrypt
-    @write_cipher.key = key
-    @write_cipher.iv = iv
+    @write_cipher.key = outbound_key
+    @write_cipher.iv = outbound_iv
   end
 
   delegate close, closed?, flush, to: @io
@@ -380,6 +386,6 @@ class Minecraft::EncryptedTCPSocket < IO
   end
 
   def write(slice : Bytes) : Nil
-    @io.write @write_cipher.update(slice)
+    @io.write(outbound_encryption_enabled? ? @write_cipher.update(slice) : slice)
   end
 end

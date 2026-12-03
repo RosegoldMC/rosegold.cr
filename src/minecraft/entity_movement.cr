@@ -10,31 +10,33 @@ module Minecraft::EntityMovement
     getter end_position : Rosegold::Vec3d
     getter steps : Array(PositionStep)
     getter? stepped : Bool
+    getter? start_immediately : Bool = false
 
     def initialize(@end_position : Rosegold::Vec3d)
       @steps = [] of PositionStep
       @stepped = false
     end
 
-    def initialize(@steps : Array(PositionStep))
+    def initialize(@steps : Array(PositionStep), @start_immediately = false)
       raise ArgumentError.new("Stepped position paths require at least one step") if @steps.empty?
       @end_position = @steps.last.position
       @stepped = true
     end
 
-    def self.read(io : Minecraft::IO) : self
+    def self.read(io : Minecraft::IO, *, includes_start_immediately : Bool = false) : self
       case io.read_var_int
       when 1_u32
         count = io.read_var_int
-        self.new(Array(PositionStep).new(count) do
+        steps = Array(PositionStep).new(count) do
           PositionStep.new(read_vec3(io), io.read_var_int)
-        end)
+        end
+        self.new(steps, includes_start_immediately && io.read_bool)
       else
         self.new(read_vec3(io))
       end
     end
 
-    def write(io : Minecraft::IO) : Nil
+    def write(io : Minecraft::IO, *, includes_start_immediately : Bool = false) : Nil
       if stepped?
         io.write 1_u32
         io.write steps.size.to_u32
@@ -42,6 +44,7 @@ module Minecraft::EntityMovement
           write_vec3(io, step.position)
           io.write step.tick_offset
         end
+        io.write start_immediately? if includes_start_immediately
       else
         io.write 0_u32
         write_vec3(io, end_position)
@@ -73,41 +76,45 @@ module Minecraft::EntityMovement
     getter delta_y : Int16
     getter delta_z : Int16
     getter steps : Array(DeltaStep)
+    getter? start_immediately : Bool = false
 
     def initialize(@delta_x : Int16, @delta_y : Int16, @delta_z : Int16)
       @steps = [] of DeltaStep
     end
 
-    def initialize(@steps : Array(DeltaStep))
+    def initialize(@steps : Array(DeltaStep), @start_immediately = false)
       @delta_x = 0_i16
       @delta_y = 0_i16
       @delta_z = 0_i16
     end
 
-    def self.read(io : Minecraft::IO, step_count : UInt32) : self
+    def self.read(io : Minecraft::IO, step_count : UInt32, *, includes_start_immediately : Bool = false) : self
       return self.new(io.read_short, io.read_short, io.read_short) if step_count == 0
 
+      start_immediately = includes_start_immediately && io.read_bool
       max_steps = io.size - io.pos
       if step_count > max_steps // 7
         raise ArgumentError.new("VecDelta with size #{step_count} is bigger than allowed #{max_steps // 7}")
       end
 
-      self.new(Array(DeltaStep).new(step_count) do
+      steps = Array(DeltaStep).new(step_count) do
         ticks = io.read_var_int
         DeltaStep.new(io.read_short, io.read_short, io.read_short, ticks)
-      end)
+      end
+      self.new(steps, start_immediately)
     end
 
     def step_count : UInt32
       steps.size.to_u32
     end
 
-    def write(io : Minecraft::IO) : Nil
+    def write(io : Minecraft::IO, *, includes_start_immediately : Bool = false) : Nil
       if steps.empty?
         io.write_full delta_x
         io.write_full delta_y
         io.write_full delta_z
       else
+        io.write start_immediately? if includes_start_immediately
         steps.each do |step|
           io.write step.ticks
           io.write_full step.delta_x

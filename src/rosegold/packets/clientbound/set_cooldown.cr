@@ -1,12 +1,13 @@
 class Rosegold::Clientbound::SetCooldown < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-    772_u32 => 0x16_u32, # MC 1.21.8
-    773_u32 => 0x16_u32, # MC 1.21.9
-    774_u32 => 0x16_u32, # MC 1.21.11
-    775_u32 => 0x16_u32, # MC 26.1
-    776_u32 => 0x16_u32, # MC 26.2
-    777_u32 => 0x16_u32, # MC 26.3
+           772_u32 => 0x16_u32, # MC 1.21.8
+           773_u32 => 0x16_u32, # MC 1.21.9
+           774_u32 => 0x16_u32, # MC 1.21.11
+           775_u32 => 0x16_u32, # MC 26.1
+           776_u32 => 0x16_u32, # MC 26.2
+           777_u32 => 0x16_u32, # MC 26.3,
+    1073742175_u32 => 0x17_u32,
   })
   class_getter state = ProtocolState::PLAY
 

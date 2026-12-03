@@ -5,7 +5,12 @@ module Rosegold::MenuFactory
   # Create the correct Menu subclass from OpenScreen packet type_id.
   # IDs from MenuType.java declaration order (MC 1.21.8+).
   def self.create(client : Client, container_id : UInt8, title : Chat, type_id : UInt32) : Menu
-    # Menu type IDs are identical for protocols 772 and 774. Verify when adding new versions.
+    if Client.protocol_version == 1073742175_u32
+      # Jukebox was inserted before anvil in the menu registry.
+      return ChestMenu.new(client, container_id, title, rows: 3) if type_id == 8_u32
+      type_id -= 1_u32 if type_id > 8_u32
+    end
+
     case type_id
     when  0 then ChestMenu.new(client, container_id, title, rows: 1)              # GENERIC_9x1
     when  1 then ChestMenu.new(client, container_id, title, rows: 2)              # GENERIC_9x2

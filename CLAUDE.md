@@ -117,8 +117,14 @@ HANDSHAKING → LOGIN → CONFIGURATION → PLAY (→ re-CONFIGURATION → PLAY)
 Protocol version auto-detected via STATUS ping (among the versions compiled in). The
 authoritative protocol/version map is `Rosegold::ENABLED_PROTOCOLS` in
 `src/rosegold/versions.cr`; update it, the exact-version entrypoints, README,
-CI matrix, and slim-build coverage as one change. Compression is enabled during
-LOGIN via SetCompression. `Client.protocol_version` is class-wide state, so one
+CI matrix, and slim-build coverage as one change. Prereleases use their exact
+version ID, without a speculative release alias. Multi-version builds keep the
+latest enabled stable protocol as their default and unsupported-server fallback;
+a prerelease-only build uses its selected protocol. Compression is enabled during
+LOGIN via SetCompression on stable protocols. On 26.4-pre-3 it stages a threshold;
+LoginSuccess or ApplyLoginOptions activates inbound options, acknowledges with
+the old outbound framing, then activates outbound options. Encryption uses
+X25519 and directional keys on that prerelease; stable protocols retain RSA. `Client.protocol_version` is class-wide state, so one
 process cannot safely connect to different protocol versions concurrently.
 
 `Bot.run` owns a reconnecting session loop, yielding a fresh Bot/Client after
@@ -190,6 +196,10 @@ result rather than a local click assumption.
 Crafting supports: recipe lookup, can_craft? check, auto-craft by name, craft_all, manual grid patterns.
 
 ### Interactions
+
+On 26.4-pre-3, entity-use fallback recognizes vanilla spectator use and passing
+player interactions with an empty hand or an unmodified apple. Other prerelease
+entity-use results stay unknown until verified.
 
 Block breaking follows vanilla's held-attack cadence. A press starts the target;
 each held tick adds `Block#break_damage` to `block_damage_progress`, sending FINISH

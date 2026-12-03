@@ -314,6 +314,132 @@ module Rosegold::DataComponentTypes
     121_u32 => "cushion/color",
   }
 
+  PROTOCOL_1073742175 = {
+      0_u32 => "custom_data",
+      1_u32 => "max_stack_size",
+      2_u32 => "max_damage",
+      3_u32 => "damage",
+      4_u32 => "unbreakable",
+      5_u32 => "use_effects",
+      6_u32 => "custom_name",
+      7_u32 => "minimum_attack_charge",
+      8_u32 => "damage_type",
+      9_u32 => "item_name",
+     10_u32 => "item_model",
+     11_u32 => "lore",
+     12_u32 => "rarity",
+     13_u32 => "enchantments",
+     14_u32 => "can_place_on",
+     15_u32 => "can_break",
+     16_u32 => "attribute_modifiers",
+     17_u32 => "custom_model_data",
+     18_u32 => "tooltip_display",
+     19_u32 => "repair_cost",
+     20_u32 => "creative_slot_lock",
+     21_u32 => "enchantment_glint_override",
+     22_u32 => "intangible_projectile",
+     23_u32 => "food",
+     24_u32 => "consumable",
+     25_u32 => "use_remainder",
+     26_u32 => "use_cooldown",
+     27_u32 => "damage_resistant",
+     28_u32 => "tool",
+     29_u32 => "weapon",
+     30_u32 => "attack_range",
+     31_u32 => "enchantable",
+     32_u32 => "equippable",
+     33_u32 => "repairable",
+     34_u32 => "glider",
+     35_u32 => "tooltip_style",
+     36_u32 => "death_protection",
+     37_u32 => "blocks_attacks",
+     38_u32 => "piercing_weapon",
+     39_u32 => "kinetic_weapon",
+     40_u32 => "attack_animation",
+     41_u32 => "interact_animation",
+     42_u32 => "additional_trade_cost",
+     43_u32 => "block_transformer",
+     44_u32 => "villager_food",
+     45_u32 => "dispense_behavior",
+     46_u32 => "stored_enchantments",
+     47_u32 => "dye",
+     48_u32 => "dyed_color",
+     49_u32 => "map_id",
+     50_u32 => "map_decorations",
+     51_u32 => "map_post_processing",
+     52_u32 => "charged_projectiles",
+     53_u32 => "bundle_contents",
+     54_u32 => "potion_contents",
+     55_u32 => "potion_duration_scale",
+     56_u32 => "suspicious_stew_effects",
+     57_u32 => "writable_book_content",
+     58_u32 => "written_book_content",
+     59_u32 => "trim",
+     60_u32 => "debug_stick_state",
+     61_u32 => "entity_data",
+     62_u32 => "bucket_entity_data",
+     63_u32 => "block_entity_data",
+     64_u32 => "instrument",
+     65_u32 => "provides_trim_material",
+     66_u32 => "ominous_bottle_amplifier",
+     67_u32 => "jukebox_playable",
+     68_u32 => "provides_banner_patterns",
+     69_u32 => "recipes",
+     70_u32 => "lodestone_tracker",
+     71_u32 => "firework_explosion",
+     72_u32 => "fireworks",
+     73_u32 => "profile",
+     74_u32 => "note_block_sound",
+     75_u32 => "banner_patterns",
+     76_u32 => "base_color",
+     77_u32 => "pot_decorations",
+     78_u32 => "container",
+     79_u32 => "block_state",
+     80_u32 => "bees",
+     81_u32 => "sulfur_cube_content",
+     82_u32 => "lock",
+     83_u32 => "container_loot",
+     84_u32 => "break_sound",
+     85_u32 => "compostable",
+     86_u32 => "cooking_fuel",
+     87_u32 => "brewing_fuel",
+     88_u32 => "mob_visibility",
+     89_u32 => "villager/variant",
+     90_u32 => "wolf/variant",
+     91_u32 => "wolf/sound_variant",
+     92_u32 => "wolf/collar",
+     93_u32 => "fox/variant",
+     94_u32 => "salmon/size",
+     95_u32 => "parrot/variant",
+     96_u32 => "tropical_fish/pattern",
+     97_u32 => "tropical_fish/base_color",
+     98_u32 => "tropical_fish/pattern_color",
+     99_u32 => "mooshroom/variant",
+    100_u32 => "rabbit/variant",
+    101_u32 => "pig/variant",
+    102_u32 => "pig/sound_variant",
+    103_u32 => "cow/variant",
+    104_u32 => "cow/sound_variant",
+    105_u32 => "chicken/variant",
+    106_u32 => "chicken/sound_variant",
+    107_u32 => "zombie_nautilus/variant",
+    108_u32 => "frog/variant",
+    109_u32 => "horse/variant",
+    110_u32 => "painting/variant",
+    111_u32 => "llama/variant",
+    112_u32 => "axolotl/variant",
+    113_u32 => "cat/variant",
+    114_u32 => "cat/sound_variant",
+    115_u32 => "cat/collar",
+    116_u32 => "sheep/color",
+    117_u32 => "shulker/color",
+    118_u32 => "provides_pottery_pattern",
+    119_u32 => "sign_text_front",
+    120_u32 => "sign_text_back",
+    121_u32 => "waxed",
+    122_u32 => "cushion/color",
+  }
+
   # The PROTOCOL_* tables above are pure literals (no read_file) so they stay
   # defined unconditionally; only the map is filtered to enabled protocols.
   PROTOCOL_MAP = {% begin %}{
@@ -354,29 +480,29 @@ abstract class Rosegold::DataComponent
 
   def self.create_component_by_name(name : String?, component_type : UInt32, io) : DataComponent
     case name
-    when "custom_data"                then DataComponents::CustomData.read(io)
-    when "max_stack_size"             then DataComponents::MaxStackSize.read(io)
-    when "max_damage"                 then DataComponents::MaxDamage.read(io)
-    when "damage"                     then DataComponents::Damage.read(io)
-    when "unbreakable"                then DataComponents::Unbreakable.read(io)
-    when "custom_name"                then DataComponents::CustomName.read(io)
-    when "item_name"                  then DataComponents::ItemName.read(io)
-    when "item_model"                 then DataComponents::ItemModel.read(io)
-    when "lore"                       then DataComponents::Lore.read(io)
-    when "rarity"                     then DataComponents::Rarity.read(io)
-    when "enchantments"               then DataComponents::Enchantments.read(io)
-    when "attribute_modifiers"        then DataComponents::AttributeModifiers.read(io)
-    when "tooltip_display"            then DataComponents::TooltipDisplay.read(io)
-    when "repair_cost"                then DataComponents::RepairCost.read(io)
-    when "enchantable"                then DataComponents::Enchantable.read(io)
-    when "creative_slot_lock"         then DataComponents::CreativeSlotLock.read(io)
-    when "enchantment_glint_override" then DataComponents::EnchantmentGlintOverride.read(io)
-    when "dyed_color"                 then DataComponents::DyedColor.read(io)
-    when "map_color"                  then DataComponents::MapColor.read(io)
-    when "map_id"                     then DataComponents::MapId.read(io)
-    when "map_post_processing"        then DataComponents::MapPostProcessing.read(io)
-    when "potion_contents"            then DataComponents::PotionContents.read(io)
-    when "trim"                       then DataComponents::Trim.read(io)
+    when "custom_data", "dispense_behavior" then DataComponents::CustomData.read(io)
+    when "max_stack_size"                   then DataComponents::MaxStackSize.read(io)
+    when "max_damage"                       then DataComponents::MaxDamage.read(io)
+    when "damage"                           then DataComponents::Damage.read(io)
+    when "unbreakable"                      then DataComponents::Unbreakable.read(io)
+    when "custom_name"                      then DataComponents::CustomName.read(io)
+    when "item_name"                        then DataComponents::ItemName.read(io)
+    when "item_model"                       then DataComponents::ItemModel.read(io)
+    when "lore"                             then DataComponents::Lore.read(io)
+    when "rarity"                           then DataComponents::Rarity.read(io)
+    when "enchantments"                     then DataComponents::Enchantments.read(io)
+    when "attribute_modifiers"              then DataComponents::AttributeModifiers.read(io)
+    when "tooltip_display"                  then DataComponents::TooltipDisplay.read(io)
+    when "repair_cost"                      then DataComponents::RepairCost.read(io)
+    when "enchantable"                      then DataComponents::Enchantable.read(io)
+    when "creative_slot_lock"               then DataComponents::CreativeSlotLock.read(io)
+    when "enchantment_glint_override"       then DataComponents::EnchantmentGlintOverride.read(io)
+    when "dyed_color"                       then DataComponents::DyedColor.read(io)
+    when "map_color"                        then DataComponents::MapColor.read(io)
+    when "map_id"                           then DataComponents::MapId.read(io)
+    when "map_post_processing"              then DataComponents::MapPostProcessing.read(io)
+    when "potion_contents"                  then DataComponents::PotionContents.read(io)
+    when "trim"                             then DataComponents::Trim.read(io)
     when "entity_data"
       Client.protocol_version >= 773_u32 ? DataComponents::TypedEntityData.read(io) : DataComponents::EntityData.read(io)
     when "banner_patterns"         then DataComponents::BannerPatterns.read(io)

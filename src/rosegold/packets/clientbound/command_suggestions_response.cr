@@ -5,12 +5,13 @@ class Rosegold::Clientbound::CommandSuggestionsResponse < Rosegold::Clientbound:
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-    772_u32 => 0x0F_u32,
-    774_u32 => 0x0F_u32,
-    773_u32 => 0x0F_u32, # MC 1.21.9
-    775_u32 => 0x0F_u32,
-    776_u32 => 0x0F_u32, # MC 26.2
-    777_u32 => 0x0F_u32,
+           772_u32 => 0x0F_u32,
+           774_u32 => 0x0F_u32,
+           773_u32 => 0x0F_u32, # MC 1.21.9
+           775_u32 => 0x0F_u32,
+           776_u32 => 0x0F_u32, # MC 26.2
+           777_u32 => 0x0F_u32,
+    1073742175_u32 => 0x10_u32,
   })
 
   record Match, text : String, tooltip : Rosegold::TextComponent? = nil
