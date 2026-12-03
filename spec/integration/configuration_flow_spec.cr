@@ -22,6 +22,10 @@ class MockClient
     @sent_packets << packet
   end
 
+  def apply_login_options(_options : UInt8, acknowledgement : Rosegold::Serverbound::Packet)
+    send_packet!(acknowledgement)
+  end
+
   def transfer_to(new_host : String, new_port : UInt32)
     # Mock implementation for testing - just log the transfer attempt
     # In real tests, we don't want to actually connect to servers
