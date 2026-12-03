@@ -1,7 +1,9 @@
-require "../spec_helper"
+require "../support/protocol_selection"
 
 Spectator.describe Rosegold::Particle do
-  after_each { Rosegold::Client.reset_protocol_version! }
+  around_each do |example|
+    SpecSupport::ProtocolSelection.with_protocol { example.run }
+  end
 
   private def write_particle(io, particle, source = nil) : Nil
     io.write particle.id
@@ -34,75 +36,95 @@ Spectator.describe Rosegold::Particle do
       when "entity_id_offset"
         io.write 42_u32
         io.write_full 1.5_f32
+      else
+        raise "No particle fixture for position source #{source.codec}"
       end
       io.write 20_u32
     when "item_stack"
-      item = Rosegold::Slot.new(
-        2_u32, 1_u32,
-        {"unbreakable" => Rosegold::DataComponents::Unbreakable.new.as(Rosegold::DataComponent)} of String => Rosegold::DataComponent,
-        Set{"custom_data"},
-      )
       if Rosegold::Client.protocol_version >= 775_u32
-        item.write_item_stack_template(io)
+        io.write 1_u32
+        io.write 2_u32
       else
-        item.write(io)
+        io.write 2_u32
+        io.write 1_u32
       end
+      io.write 1_u32
+      io.write 1_u32
+      io.write(Rosegold::DataComponentTypes.id_for("unbreakable", Rosegold::Client.protocol_version) || raise "Missing unbreakable")
+      io.write(Rosegold::DataComponentTypes.id_for("custom_data", Rosegold::Client.protocol_version) || raise "Missing custom_data")
     else
       raise "No particle fixture for #{particle.codec}"
     end
   end
 
-  private def expect_particle_capture(expected : Bytes) : Nil
+  private def expect_particle_capture(expected : Bytes, context : String) : Nil
     reader = Minecraft::IO::Memory.new
     reader.write expected
     reader.write_byte 0xA5_u8
     reader.pos = 0
 
-    expect(Rosegold::Particle.read(reader).hexstring).to eq(expected.hexstring)
-    expect(reader.read_byte).to eq(0xA5_u8)
+    expect(Rosegold::Particle.read(reader)).to eq(expected), context
+    expect(reader.pos).to eq(expected.size), context
+    expect(reader.read_byte).to eq(0xA5_u8), context
   end
 
-  it "captures every registered particle codec for every supported protocol" do
-    [772_u32, 773_u32, 774_u32, 775_u32, 776_u32].each do |protocol|
+  sample(Rosegold::Client::SUPPORTED_PROTOCOLS) do |protocol|
+    it "captures every generated particle ID and list entry for protocol #{protocol}" do
       Rosegold::Client.protocol_version = protocol
+      registry = Rosegold::Particle.registry
+      expect(registry.schema).to eq(1_u32)
+      expect(registry.particles).not_to be_empty
+      list = Minecraft::IO::Memory.new
+      list.write registry.particles.size.to_u32
 
-      Rosegold::Particle.registry.particles.each do |particle|
+      registry.particles.each_with_index do |particle, index|
+        context = "protocol=#{protocol} particle=#{particle.name} id=#{particle.id} codec=#{particle.codec}"
+        expect(particle.id).to eq(index.to_u32), context
         io = Minecraft::IO::Memory.new
         write_particle(io, particle)
         expected = io.to_slice.dup
-
-        expect_particle_capture(expected)
+        expect_particle_capture(expected, context)
+        list.write expected
       end
+
+      expected_list = list.to_slice.dup
+      list.write_byte 0xA5_u8
+      list.pos = 0
+      expect(Rosegold::Particle.read_list(list)).to eq(expected_list)
+      expect(list.pos).to eq(expected_list.size)
+      expect(list.read_byte).to eq(0xA5_u8)
     end
-  end
 
-  it "captures both vibration position-source codecs" do
-    [772_u32, 776_u32].each do |protocol|
+    it "captures every generated vibration source for protocol #{protocol}" do
       Rosegold::Client.protocol_version = protocol
-      vibration = Rosegold::Particle.registry.particles.find { |particle| particle.codec == "vibration" } || raise "Missing vibration particle"
+      registry = Rosegold::Particle.registry
+      expect(registry.position_sources).not_to be_empty
+      vibration = registry.particles.find { |particle| particle.codec == "vibration" } || raise "Missing vibration particle"
 
-      Rosegold::Particle.registry.position_sources.each do |source|
+      registry.position_sources.each_with_index do |source, index|
+        context = "protocol=#{protocol} vibration source=#{source.name} id=#{source.id} codec=#{source.codec}"
+        expect(source.id).to eq(index.to_u32), context
         io = Minecraft::IO::Memory.new
         write_particle(io, vibration, source)
-        expected = io.to_slice.dup
-
-        expect_particle_capture(expected)
+        expect_particle_capture(io.to_slice.dup, context)
       end
     end
   end
 
-  it "rejects truncated payloads for every non-simple codec family" do
-    Rosegold::Client.protocol_version = 776_u32
+  sample(Rosegold::Client::SUPPORTED_PROTOCOLS) do |protocol|
+    it "rejects truncated payloads for every non-simple codec family on protocol #{protocol}" do
+      Rosegold::Client.protocol_version = protocol
 
-    Rosegold::Particle.registry.particles.group_by(&.codec).each do |codec, particles|
-      next if codec == "simple"
+      Rosegold::Particle.registry.particles.group_by(&.codec).each do |codec, particles|
+        next if codec == "simple"
 
-      io = Minecraft::IO::Memory.new
-      write_particle(io, particles.first)
-      payload = io.to_slice
+        io = Minecraft::IO::Memory.new
+        write_particle(io, particles.first)
+        payload = io.to_slice
 
-      expect { Rosegold::Particle.read(Minecraft::IO::Memory.new(payload[0, payload.size - 1])) }
-        .to raise_error
+        expect { Rosegold::Particle.read(Minecraft::IO::Memory.new(payload[0, payload.size - 1])) }
+          .to raise_error(IO::EOFError), "protocol=#{protocol} codec=#{codec}"
+      end
     end
   end
 

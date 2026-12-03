@@ -1,0 +1,29 @@
+{
+  "minecraft:block": {
+    "protocol_id": 0,
+    "default": "minecraft:synthetic_block",
+    "entries": {"minecraft:synthetic_block": {"protocol_id": 0}}
+  },
+  "minecraft:item": {
+    "protocol_id": 1,
+    "default": "minecraft:synthetic_item",
+    "entries": {
+      "minecraft:synthetic_item": {"protocol_id": 0},
+      "minecraft:synthetic_unreported": {"protocol_id": 1}
+    }
+  },
+  "minecraft:data_component_type": {
+    "protocol_id": 2,
+    "entries": {
+      "minecraft:synthetic_component": {"protocol_id": 0},
+      "minecraft:synthetic_other": {"protocol_id": 1}
+    }
+  },
+  "minecraft:synthetic_registry": {
+    "protocol_id": 3,
+    "entries": {
+      "minecraft:synthetic_keep": {"protocol_id": 0},
+      "minecraft:synthetic_remove": {"protocol_id": 1}
+    }
+  }
+}
