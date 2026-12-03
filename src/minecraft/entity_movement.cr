@@ -10,31 +10,33 @@ module Minecraft::EntityMovement
     getter end_position : Rosegold::Vec3d
     getter steps : Array(PositionStep)
     getter? stepped : Bool
+    getter? start_immediately : Bool = false
 
     def initialize(@end_position : Rosegold::Vec3d)
       @steps = [] of PositionStep
       @stepped = false
     end
 
-    def initialize(@steps : Array(PositionStep))
+    def initialize(@steps : Array(PositionStep), @start_immediately = false)
       raise ArgumentError.new("Stepped position paths require at least one step") if @steps.empty?
       @end_position = @steps.last.position
       @stepped = true
     end
 
-    def self.read(io : Minecraft::IO) : self
+    def self.read(io : Minecraft::IO, *, includes_start_immediately : Bool = false) : self
       case io.read_var_int
       when 1_u32
         count = io.read_var_int
-        self.new(Array(PositionStep).new(count) do
+        steps = Array(PositionStep).new(count) do
           PositionStep.new(read_vec3(io), io.read_var_int)
-        end)
+        end
+        self.new(steps, includes_start_immediately && io.read_bool)
       else
         self.new(read_vec3(io))
       end
     end
 
-    def write(io : Minecraft::IO) : Nil
+    def write(io : Minecraft::IO, *, includes_start_immediately : Bool = false) : Nil
       if stepped?
         io.write 1_u32
         io.write steps.size.to_u32
@@ -42,6 +44,7 @@ module Minecraft::EntityMovement
           write_vec3(io, step.position)
           io.write step.tick_offset
         end
+        io.write start_immediately? if includes_start_immediately
       else
         io.write 0_u32
         write_vec3(io, end_position)

@@ -13,7 +13,7 @@ dependencies:
     github: luckyframework/habitat
   minecraft-data:
     github: rosegoldmc/minecraft-data.cr
-    commit: e4fda1fb3edd7c3f416aefe64972d4eebb7664f3
+    commit: 27900cc0ded25f1056d439b3bf5e41676dc0b66f
   openssl_ext:
     github: spider-gazelle/openssl_ext
     version: ~> 2.0

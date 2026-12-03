@@ -4,12 +4,13 @@ module Rosegold::Spectate::SneakCamera
 
   # minecraft:scale registry index per protocol, from Attributes.java registration order (shifted in 26.2).
   SCALE_ATTRIBUTE_IDS = {
-    772_u32 => 25_u32,
-    773_u32 => 25_u32,
-    774_u32 => 25_u32,
-    775_u32 => 25_u32,
-    776_u32 => 30_u32,
-    777_u32 => 30_u32,
+           772_u32 => 25_u32,
+           773_u32 => 25_u32,
+           774_u32 => 25_u32,
+           775_u32 => 25_u32,
+           776_u32 => 30_u32,
+           777_u32 => 30_u32,
+    1073742175_u32 => 30_u32,
   }
 
   private def setup_sneak_listener

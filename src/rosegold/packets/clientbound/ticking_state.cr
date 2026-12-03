@@ -6,12 +6,13 @@ class Rosegold::Clientbound::TickingState < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-    772_u32 => 0x78_u32, # MC 1.21.8
-    774_u32 => 0x7D_u32, # MC 1.21.11
-    773_u32 => 0x7D_u32, # MC 1.21.9
-    775_u32 => 0x7F_u32, # MC 26.1
-    776_u32 => 0x7F_u32, # MC 26.2
-    777_u32 => 0x82_u32,
+           772_u32 => 0x78_u32, # MC 1.21.8
+           774_u32 => 0x7D_u32, # MC 1.21.11
+           773_u32 => 0x7D_u32, # MC 1.21.9
+           775_u32 => 0x7F_u32, # MC 26.1
+           776_u32 => 0x7F_u32, # MC 26.2
+           777_u32 => 0x82_u32,
+    1073742175_u32 => 0x83_u32,
   })
 
   property \

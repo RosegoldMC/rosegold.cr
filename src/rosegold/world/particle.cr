@@ -53,7 +53,7 @@ module Rosegold::Particle
       io.read_var_int
     when "color", "geyser"
       io.read_int
-    when "sculk_charge", "power"
+    when "sculk_charge", "power", "bubble_column_up", "water_current_down"
       io.read_float
     when "dust", "spell", "geyser_base"
       io.read_int

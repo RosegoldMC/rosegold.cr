@@ -1,6 +1,6 @@
 module Rosegold::Spectate::Lobby
   private def enter_initial_state
-    unless @client.same?(@spectate_server.client)
+    unless @client.same?(@spectate_server.client) && negotiated_protocol_current?
       close
       return
     end
@@ -77,6 +77,10 @@ module Rosegold::Spectate::Lobby
       return unless @spectate_state.lobby?
       return unless world_ready?
       return unless bot = @spectate_server.client
+      unless negotiated_protocol_current?
+        close
+        return
+      end
 
       Log.info { "Transitioning #{@username} from lobby to spectating" }
 

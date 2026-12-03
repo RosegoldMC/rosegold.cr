@@ -4,7 +4,7 @@ Spectator.describe "Minecraft 26.3 protocol registration" do
   after_each { Rosegold::Client.reset_protocol_version! }
 
   it "keeps every existing protocol enabled alongside 777" do
-    expect(Rosegold::Client::SUPPORTED_PROTOCOLS.to_a).to eq([772_u32, 773_u32, 774_u32, 775_u32, 776_u32, 777_u32])
+    expect(Rosegold::Client::SUPPORTED_PROTOCOLS.to_a.select { |protocol| protocol <= 777_u32 }).to eq([772_u32, 773_u32, 774_u32, 775_u32, 776_u32, 777_u32])
     expect(Rosegold::Client::LATEST_PROTOCOL).to eq(777_u32)
   end
 

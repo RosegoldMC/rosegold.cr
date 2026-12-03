@@ -27,6 +27,7 @@ module Rosegold::Spectate::PlaySession
     setup_arm_swing_listener
     setup_container_closed_listener
     setup_command_suggestions_listener
+    setup_configuration_commands_listener
     setup_raw_packet_relay
     setup_sneak_listener
     send_current_sneak_scale(bot)
@@ -38,16 +39,33 @@ module Rosegold::Spectate::PlaySession
   end
 
   private def send_post_effects(bot : Rosegold::Client)
-    return unless protocol_version == 777_u32
+    return unless Rosegold::Clientbound::PostEffects.supports_protocol?(protocol_version)
 
     send_packet(Rosegold::Clientbound::PostEffects.new(bot.post_effects))
   end
 
   private def send_cached_commands
     bytes = @spectate_server.cached_commands_bytes
-    return unless bytes
-    Log.debug { "Replaying cached Commands packet (#{bytes.size} bytes) to spectator" }
-    send_packet(Rosegold::Clientbound::RawPacket.new(bytes))
+    if bytes
+      send_packet(Rosegold::Clientbound::RawPacket.new(bytes))
+    elsif payload = @client.try(&.configuration_commands_payload)
+      send_configuration_commands_as_play(payload)
+    end
+  end
+
+  private def setup_configuration_commands_listener
+    track_bot_handler(Rosegold::Clientbound::ConfigurationCommands) do |event|
+      next unless @connected && @spectate_state.spectating?
+      send_configuration_commands_as_play(event.payload)
+    end
+  end
+
+  private def send_configuration_commands_as_play(payload : Bytes)
+    return unless id = Server::UNIMPLEMENTED_FORWARDED["commands"][protocol_version]?
+    buffer = Minecraft::IO::Memory.new
+    buffer.write id
+    buffer.write payload
+    send_packet(Rosegold::Clientbound::RawPacket.new(buffer.to_slice))
   end
 
   private def setup_command_suggestions_listener

@@ -43,6 +43,8 @@ jobs:
   RunSpecs:
     if: github.repository != 'grepsedawk/sharded.cr'
     runs-on: ubuntu-latest
+    env:
+      MC_VERSION: ${{ matrix.minecraft_version }}
 
     strategy:
       fail-fast: true
@@ -57,6 +59,7 @@ jobs:
           - "26.1"
           - "26.2"
           - "26.3"
+          - "26.4-pre-3"
         experimental:
           - false
 

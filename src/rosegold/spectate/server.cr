@@ -21,43 +21,43 @@ class Rosegold::Spectate::Server
   MAX_CONNECTIONS             = 10
 
   UNIMPLEMENTED_FORWARDED = {
-    "set_entity_motion"            => {772_u32 => 0x5E_u32, 774_u32 => 0x63_u32, 775_u32 => 0x65_u32, 777_u32 => 0x67_u32},
-    "set_entity_data"              => {772_u32 => 0x5C_u32, 774_u32 => 0x61_u32, 775_u32 => 0x63_u32, 777_u32 => 0x65_u32},
-    "sound"                        => {772_u32 => 0x6E_u32, 774_u32 => 0x73_u32, 775_u32 => 0x75_u32, 777_u32 => 0x77_u32},
-    "update_attributes"            => {772_u32 => 0x7C_u32, 774_u32 => 0x81_u32, 775_u32 => 0x83_u32, 777_u32 => 0x86_u32},
-    "world_particles"              => {772_u32 => 0x29_u32, 774_u32 => 0x2E_u32, 775_u32 => 0x2F_u32, 777_u32 => 0x30_u32},
-    "explosion"                    => {772_u32 => 0x20_u32, 774_u32 => 0x24_u32, 775_u32 => 0x24_u32, 777_u32 => 0x24_u32},
-    "scoreboard_objective"         => {772_u32 => 0x63_u32, 774_u32 => 0x68_u32, 775_u32 => 0x6A_u32, 777_u32 => 0x6C_u32},
-    "scoreboard_score"             => {772_u32 => 0x67_u32, 774_u32 => 0x6C_u32, 775_u32 => 0x6E_u32, 777_u32 => 0x70_u32},
-    "scoreboard_display_objective" => {772_u32 => 0x5B_u32, 774_u32 => 0x60_u32, 775_u32 => 0x62_u32, 777_u32 => 0x64_u32},
-    "reset_score"                  => {772_u32 => 0x48_u32, 774_u32 => 0x4D_u32, 775_u32 => 0x4F_u32, 777_u32 => 0x50_u32},
-    "teams"                        => {772_u32 => 0x66_u32, 774_u32 => 0x6B_u32, 775_u32 => 0x6D_u32, 777_u32 => 0x6F_u32},
-    "set_title_text"               => {772_u32 => 0x6B_u32, 774_u32 => 0x70_u32, 775_u32 => 0x72_u32, 777_u32 => 0x74_u32},
-    "set_title_subtitle"           => {772_u32 => 0x69_u32, 774_u32 => 0x6E_u32, 775_u32 => 0x70_u32, 777_u32 => 0x72_u32},
-    "set_title_time"               => {772_u32 => 0x6C_u32, 774_u32 => 0x71_u32, 775_u32 => 0x73_u32, 777_u32 => 0x75_u32},
-    "clear_titles"                 => {772_u32 => 0x0E_u32, 774_u32 => 0x0E_u32, 775_u32 => 0x0E_u32, 777_u32 => 0x0E_u32},
-    "action_bar"                   => {772_u32 => 0x50_u32, 774_u32 => 0x55_u32, 775_u32 => 0x57_u32, 777_u32 => 0x59_u32},
-    "playerlist_header"            => {772_u32 => 0x73_u32, 774_u32 => 0x78_u32, 775_u32 => 0x7A_u32, 777_u32 => 0x7D_u32},
-    "hurt_animation"               => {772_u32 => 0x24_u32, 774_u32 => 0x29_u32, 775_u32 => 0x2A_u32, 777_u32 => 0x2B_u32},
-    "damage_event"                 => {772_u32 => 0x19_u32, 774_u32 => 0x19_u32, 775_u32 => 0x19_u32, 777_u32 => 0x19_u32},
-    "entity_sound_effect"          => {772_u32 => 0x6D_u32, 774_u32 => 0x72_u32, 775_u32 => 0x74_u32, 777_u32 => 0x76_u32},
-    "entity_head_rotation"         => {772_u32 => 0x4C_u32, 774_u32 => 0x51_u32, 775_u32 => 0x53_u32, 777_u32 => 0x55_u32},
-    "entity_status"                => {772_u32 => 0x1E_u32, 774_u32 => 0x22_u32, 775_u32 => 0x22_u32, 777_u32 => 0x22_u32},
-    "initialize_world_border"      => {772_u32 => 0x25_u32, 774_u32 => 0x2A_u32, 775_u32 => 0x2B_u32, 777_u32 => 0x2C_u32},
-    "world_border_center"          => {772_u32 => 0x51_u32, 774_u32 => 0x56_u32, 775_u32 => 0x58_u32, 777_u32 => 0x5A_u32},
-    "world_border_lerp_size"       => {772_u32 => 0x52_u32, 774_u32 => 0x57_u32, 775_u32 => 0x59_u32, 777_u32 => 0x5B_u32},
-    "world_border_size"            => {772_u32 => 0x53_u32, 774_u32 => 0x58_u32, 775_u32 => 0x5A_u32, 777_u32 => 0x5C_u32},
-    "world_border_warning_delay"   => {772_u32 => 0x54_u32, 774_u32 => 0x59_u32, 775_u32 => 0x5B_u32, 777_u32 => 0x5D_u32},
-    "world_border_warning_reach"   => {772_u32 => 0x55_u32, 774_u32 => 0x5A_u32, 775_u32 => 0x5C_u32, 777_u32 => 0x5E_u32},
-    "world_event"                  => {772_u32 => 0x28_u32, 774_u32 => 0x2D_u32, 775_u32 => 0x2E_u32, 777_u32 => 0x2F_u32},
-    "block_action"                 => {772_u32 => 0x07_u32, 774_u32 => 0x07_u32, 775_u32 => 0x07_u32, 777_u32 => 0x07_u32},
-    "tile_entity_data"             => {772_u32 => 0x06_u32, 774_u32 => 0x06_u32, 775_u32 => 0x06_u32, 777_u32 => 0x06_u32},
-    "experience"                   => {772_u32 => 0x60_u32, 774_u32 => 0x65_u32, 775_u32 => 0x67_u32, 777_u32 => 0x69_u32},
-    "set_cooldown"                 => {772_u32 => 0x16_u32, 774_u32 => 0x16_u32, 775_u32 => 0x16_u32, 777_u32 => 0x16_u32},
-    "collect"                      => {772_u32 => 0x75_u32, 774_u32 => 0x7A_u32, 775_u32 => 0x7C_u32, 777_u32 => 0x7F_u32},
-    "attach_entity"                => {772_u32 => 0x5D_u32, 774_u32 => 0x62_u32, 775_u32 => 0x64_u32, 777_u32 => 0x66_u32},
-    "entity_teleport"              => {772_u32 => 0x76_u32, 774_u32 => 0x7B_u32, 775_u32 => 0x7D_u32, 777_u32 => 0x80_u32},
-    "commands"                     => {772_u32 => 0x10_u32, 774_u32 => 0x10_u32, 775_u32 => 0x10_u32, 777_u32 => 0x10_u32},
+    "set_entity_motion"            => {772_u32 => 0x5E_u32, 774_u32 => 0x63_u32, 775_u32 => 0x65_u32, 777_u32 => 0x67_u32, 1073742175_u32 => 0x68_u32},
+    "set_entity_data"              => {772_u32 => 0x5C_u32, 774_u32 => 0x61_u32, 775_u32 => 0x63_u32, 777_u32 => 0x65_u32, 1073742175_u32 => 0x66_u32},
+    "sound"                        => {772_u32 => 0x6E_u32, 774_u32 => 0x73_u32, 775_u32 => 0x75_u32, 777_u32 => 0x77_u32, 1073742175_u32 => 0x78_u32},
+    "update_attributes"            => {772_u32 => 0x7C_u32, 774_u32 => 0x81_u32, 775_u32 => 0x83_u32, 777_u32 => 0x86_u32, 1073742175_u32 => 0x87_u32},
+    "world_particles"              => {772_u32 => 0x29_u32, 774_u32 => 0x2E_u32, 775_u32 => 0x2F_u32, 777_u32 => 0x30_u32, 1073742175_u32 => 0x31_u32},
+    "explosion"                    => {772_u32 => 0x20_u32, 774_u32 => 0x24_u32, 775_u32 => 0x24_u32, 777_u32 => 0x24_u32, 1073742175_u32 => 0x25_u32},
+    "scoreboard_objective"         => {772_u32 => 0x63_u32, 774_u32 => 0x68_u32, 775_u32 => 0x6A_u32, 777_u32 => 0x6C_u32, 1073742175_u32 => 0x6D_u32},
+    "scoreboard_score"             => {772_u32 => 0x67_u32, 774_u32 => 0x6C_u32, 775_u32 => 0x6E_u32, 777_u32 => 0x70_u32, 1073742175_u32 => 0x71_u32},
+    "scoreboard_display_objective" => {772_u32 => 0x5B_u32, 774_u32 => 0x60_u32, 775_u32 => 0x62_u32, 777_u32 => 0x64_u32, 1073742175_u32 => 0x65_u32},
+    "reset_score"                  => {772_u32 => 0x48_u32, 774_u32 => 0x4D_u32, 775_u32 => 0x4F_u32, 777_u32 => 0x50_u32, 1073742175_u32 => 0x51_u32},
+    "teams"                        => {772_u32 => 0x66_u32, 774_u32 => 0x6B_u32, 775_u32 => 0x6D_u32, 777_u32 => 0x6F_u32, 1073742175_u32 => 0x70_u32},
+    "set_title_text"               => {772_u32 => 0x6B_u32, 774_u32 => 0x70_u32, 775_u32 => 0x72_u32, 777_u32 => 0x74_u32, 1073742175_u32 => 0x75_u32},
+    "set_title_subtitle"           => {772_u32 => 0x69_u32, 774_u32 => 0x6E_u32, 775_u32 => 0x70_u32, 777_u32 => 0x72_u32, 1073742175_u32 => 0x73_u32},
+    "set_title_time"               => {772_u32 => 0x6C_u32, 774_u32 => 0x71_u32, 775_u32 => 0x73_u32, 777_u32 => 0x75_u32, 1073742175_u32 => 0x76_u32},
+    "clear_titles"                 => {772_u32 => 0x0E_u32, 774_u32 => 0x0E_u32, 775_u32 => 0x0E_u32, 777_u32 => 0x0E_u32, 1073742175_u32 => 0x0F_u32},
+    "action_bar"                   => {772_u32 => 0x50_u32, 774_u32 => 0x55_u32, 775_u32 => 0x57_u32, 777_u32 => 0x59_u32, 1073742175_u32 => 0x5A_u32},
+    "playerlist_header"            => {772_u32 => 0x73_u32, 774_u32 => 0x78_u32, 775_u32 => 0x7A_u32, 777_u32 => 0x7D_u32, 1073742175_u32 => 0x7E_u32},
+    "hurt_animation"               => {772_u32 => 0x24_u32, 774_u32 => 0x29_u32, 775_u32 => 0x2A_u32, 777_u32 => 0x2B_u32, 1073742175_u32 => 0x2C_u32},
+    "damage_event"                 => {772_u32 => 0x19_u32, 774_u32 => 0x19_u32, 775_u32 => 0x19_u32, 777_u32 => 0x19_u32, 1073742175_u32 => 0x1A_u32},
+    "entity_sound_effect"          => {772_u32 => 0x6D_u32, 774_u32 => 0x72_u32, 775_u32 => 0x74_u32, 777_u32 => 0x76_u32, 1073742175_u32 => 0x77_u32},
+    "entity_head_rotation"         => {772_u32 => 0x4C_u32, 774_u32 => 0x51_u32, 775_u32 => 0x53_u32, 777_u32 => 0x55_u32, 1073742175_u32 => 0x56_u32},
+    "entity_status"                => {772_u32 => 0x1E_u32, 774_u32 => 0x22_u32, 775_u32 => 0x22_u32, 777_u32 => 0x22_u32, 1073742175_u32 => 0x23_u32},
+    "initialize_world_border"      => {772_u32 => 0x25_u32, 774_u32 => 0x2A_u32, 775_u32 => 0x2B_u32, 777_u32 => 0x2C_u32, 1073742175_u32 => 0x2D_u32},
+    "world_border_center"          => {772_u32 => 0x51_u32, 774_u32 => 0x56_u32, 775_u32 => 0x58_u32, 777_u32 => 0x5A_u32, 1073742175_u32 => 0x5B_u32},
+    "world_border_lerp_size"       => {772_u32 => 0x52_u32, 774_u32 => 0x57_u32, 775_u32 => 0x59_u32, 777_u32 => 0x5B_u32, 1073742175_u32 => 0x5C_u32},
+    "world_border_size"            => {772_u32 => 0x53_u32, 774_u32 => 0x58_u32, 775_u32 => 0x5A_u32, 777_u32 => 0x5C_u32, 1073742175_u32 => 0x5D_u32},
+    "world_border_warning_delay"   => {772_u32 => 0x54_u32, 774_u32 => 0x59_u32, 775_u32 => 0x5B_u32, 777_u32 => 0x5D_u32, 1073742175_u32 => 0x5E_u32},
+    "world_border_warning_reach"   => {772_u32 => 0x55_u32, 774_u32 => 0x5A_u32, 775_u32 => 0x5C_u32, 777_u32 => 0x5E_u32, 1073742175_u32 => 0x5F_u32},
+    "world_event"                  => {772_u32 => 0x28_u32, 774_u32 => 0x2D_u32, 775_u32 => 0x2E_u32, 777_u32 => 0x2F_u32, 1073742175_u32 => 0x30_u32},
+    "block_action"                 => {772_u32 => 0x07_u32, 774_u32 => 0x07_u32, 775_u32 => 0x07_u32, 777_u32 => 0x07_u32, 1073742175_u32 => 0x08_u32},
+    "tile_entity_data"             => {772_u32 => 0x06_u32, 774_u32 => 0x06_u32, 775_u32 => 0x06_u32, 777_u32 => 0x06_u32, 1073742175_u32 => 0x07_u32},
+    "experience"                   => {772_u32 => 0x60_u32, 774_u32 => 0x65_u32, 775_u32 => 0x67_u32, 777_u32 => 0x69_u32, 1073742175_u32 => 0x6A_u32},
+    "set_cooldown"                 => {772_u32 => 0x16_u32, 774_u32 => 0x16_u32, 775_u32 => 0x16_u32, 777_u32 => 0x16_u32, 1073742175_u32 => 0x17_u32},
+    "collect"                      => {772_u32 => 0x75_u32, 774_u32 => 0x7A_u32, 775_u32 => 0x7C_u32, 777_u32 => 0x7F_u32, 1073742175_u32 => 0x80_u32},
+    "attach_entity"                => {772_u32 => 0x5D_u32, 774_u32 => 0x62_u32, 775_u32 => 0x64_u32, 777_u32 => 0x66_u32, 1073742175_u32 => 0x67_u32},
+    "entity_teleport"              => {772_u32 => 0x76_u32, 774_u32 => 0x7B_u32, 775_u32 => 0x7D_u32, 777_u32 => 0x80_u32, 1073742175_u32 => 0x81_u32},
+    "commands"                     => {772_u32 => 0x10_u32, 774_u32 => 0x10_u32, 775_u32 => 0x10_u32, 777_u32 => 0x10_u32, 1073742175_u32 => 0x11_u32},
   }.transform_values { |ids| ids.merge({773_u32 => ids[774_u32], 776_u32 => ids[775_u32]}) }
 
   macro build_forwarded_packets_method
@@ -92,6 +92,7 @@ class Rosegold::Spectate::Server
                         Clientbound::SetSlot,
                         Clientbound::PostEffects,
                         Clientbound::AddTransientBlock,
+                        Clientbound::AddEntityMotion,
                         Clientbound::SwingAnimation,
                       ] %}
         if {{klass}}.supports_protocol?(protocol)
@@ -453,12 +454,20 @@ class Rosegold::Spectate::Server
   private def start_caching_commands(client : Rosegold::Client)
     return if @bot_commands_handler_id
 
-    commands_pkt_id = UNIMPLEMENTED_FORWARDED["commands"][client.protocol_version]?
-    return unless commands_pkt_id
-    commands_id_byte = commands_pkt_id.to_u8
-
     @bot_commands_handler_id = client.on(Rosegold::Event::RawPacket) do |event|
-      next unless event.bytes[0]? == commands_id_byte
+      case client.current_protocol_state
+      when Rosegold::ProtocolState::CONFIGURATION
+        if Clientbound::ConfigurationCommands.supports_protocol?(client.protocol_version) &&
+           Connection.decode_varint(event.bytes) == Clientbound::ConfigurationCommands[client.protocol_version]
+          @cached_commands_bytes = nil
+        end
+        next
+      when Rosegold::ProtocolState::PLAY
+        next unless commands_id = UNIMPLEMENTED_FORWARDED["commands"][client.protocol_version]?
+        next unless Connection.decode_varint(event.bytes) == commands_id
+      else
+        next
+      end
       @cached_commands_bytes = event.bytes
       Log.debug { "Cached Commands packet (#{event.bytes.size} bytes)" }
     end

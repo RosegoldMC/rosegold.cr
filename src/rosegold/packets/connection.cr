@@ -35,7 +35,38 @@ class Rosegold::Connection(InboundPacket, OutboundPacket)
   getter protocol_version : UInt32
   property handler : Rosegold::EventEmitter?
 
-  property compression_threshold : UInt32 = 0
+  getter compression_threshold : UInt32 = 0
+  getter inbound_compression_threshold : UInt32?
+  getter outbound_compression_threshold : UInt32?
+
+  def compression_threshold=(threshold : UInt32)
+    @compression_threshold = threshold
+    @inbound_compression_threshold = threshold.positive? ? threshold : nil
+    @outbound_compression_threshold = @inbound_compression_threshold
+  end
+
+  def apply_login_options(acknowledgement : OutboundPacket, compression_threshold : UInt32? = nil, encryption_keys : Tuple(Bytes, Bytes, Bytes, Bytes)? = nil)
+    read_mutex.synchronize do
+      write_mutex.synchronize do
+        raise Rosegold::Client::NotConnected.new unless writable?
+        encrypted_io = if keys = encryption_keys
+                         Minecraft::EncryptedTCPSocket.new(io, "aes-128-cfb8", keys[0], keys[1], keys[2], keys[3], false)
+                       end
+        @io = encrypted_io if encrypted_io
+        @inbound_compression_threshold = compression_threshold unless compression_threshold.nil?
+        write_frame compressed_frame(acknowledgement.write)
+        encrypted_io.outbound_encryption_enabled = true if encrypted_io
+        unless compression_threshold.nil?
+          @compression_threshold = compression_threshold
+          @outbound_compression_threshold = compression_threshold
+        end
+      end
+    end
+  rescue error
+    disconnect "IO Error: #{error.message}"
+    raise error
+  end
+
   property close_reason : TextComponent?
   private getter read_mutex : Mutex = Mutex.new
   private getter write_mutex : Mutex = Mutex.new
@@ -85,10 +116,6 @@ class Rosegold::Connection(InboundPacket, OutboundPacket)
     handler.try &.emit_event Event::Disconnected.new text_component
   end
 
-  private def compress?
-    compression_threshold.positive?
-  end
-
   def read_packet : InboundPacket
     Connection.decode_clientbound_packet(read_raw_packet, protocol_state, protocol_version).as(InboundPacket)
   end
@@ -98,7 +125,7 @@ class Rosegold::Connection(InboundPacket, OutboundPacket)
 
     packet_bytes = Bytes.new 0
     read_mutex.synchronize do
-      if compress?
+      if @inbound_compression_threshold
         frame_len = io.read_var_int
         io.read_fully(frame_bytes = Bytes.new(frame_len))
 
@@ -203,12 +230,11 @@ class Rosegold::Connection(InboundPacket, OutboundPacket)
   def send_packet(packet_bytes : Bytes, ends_play : Bool = false)
     raise Rosegold::Client::NotConnected.new if close_reason
 
-    bytes_compressed = compressed_frame(packet_bytes)
     @writers.add 1
     begin
       write_mutex.synchronize do
         raise Rosegold::Client::NotConnected.new unless writable?
-        write_frame bytes_compressed
+        write_frame compressed_frame(packet_bytes)
         @play_ended = true if ends_play
       end
     ensure
@@ -274,7 +300,7 @@ class Rosegold::Connection(InboundPacket, OutboundPacket)
   def try_send_packet(packet : OutboundPacket, written : (-> Nil)? = nil, & : -> Bool) : SendResult
     raise Rosegold::Client::NotConnected.new if close_reason
 
-    bytes_compressed = compressed_frame(packet.write)
+    packet_bytes = packet.write
     result = SendResult::Busy
     begin
       if @writers.add(1) == 0
@@ -287,7 +313,7 @@ class Rosegold::Connection(InboundPacket, OutboundPacket)
           if !approved
             result = SendResult::Refused
           else
-            write_frame bytes_compressed
+            write_frame compressed_frame(packet_bytes)
             result = SendResult::Sent
             written.try &.call
           end
@@ -320,12 +346,13 @@ class Rosegold::Connection(InboundPacket, OutboundPacket)
   end
 
   private def compressed_frame(packet_bytes : Bytes) : Bytes
-    return packet_bytes unless compress?
+    threshold = @outbound_compression_threshold
+    return packet_bytes unless threshold
 
     Minecraft::IO::Memory.new.tap do |buffer|
       size = packet_bytes.size
 
-      if size > compression_threshold
+      if size >= threshold
         buffer.write size.to_u32
 
         Compress::Zlib::Writer.open(buffer) do |zlib|

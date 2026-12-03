@@ -4,9 +4,10 @@ require "../packet"
 class Rosegold::Clientbound::GameRuleValues < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-    775_u32 => 0x27_u32, # MC 26.1
-    776_u32 => 0x27_u32, # MC 26.2
-    777_u32 => 0x28_u32,
+           775_u32 => 0x27_u32, # MC 26.1
+           776_u32 => 0x27_u32, # MC 26.2
+           777_u32 => 0x28_u32,
+    1073742175_u32 => 0x29_u32,
   })
 
   property rules : Hash(String, String)

@@ -99,6 +99,7 @@ class Rosegold::Physics
   # Vanilla processes packets on the main thread between ticks; we queue and apply at tick start
   # to avoid packet-thread writes racing with physics-thread velocity reads.
   @pending_velocity : Vec3d? = nil
+  @pending_impulse : Vec3d = Vec3d::ORIGIN
   @pending_velocity_mutex : Mutex = Mutex.new
 
   def movement_target
@@ -114,7 +115,14 @@ class Rosegold::Physics
   end
 
   def pending_velocity=(velocity : Vec3d)
-    @pending_velocity_mutex.synchronize { @pending_velocity = velocity }
+    @pending_velocity_mutex.synchronize do
+      @pending_velocity = velocity
+      @pending_impulse = Vec3d::ORIGIN
+    end
+  end
+
+  def add_pending_impulse(impulse : Vec3d)
+    @pending_velocity_mutex.synchronize { @pending_impulse += impulse }
   end
 
   # Applies *target* on a later tick and waits for it. A manual grant or
@@ -161,8 +169,7 @@ class Rosegold::Physics
     player.on_ground = false
     player.fall_distance = 0.0
 
-    # Drop queued knockback so respawn/dimension change doesn't inherit pre-reset velocity
-    @pending_velocity_mutex.synchronize { @pending_velocity = nil }
+    clear_pending_velocity
 
     @last_sent_feet = player.feet
     @last_sent_on_ground = player.on_ground?
@@ -444,19 +451,27 @@ class Rosegold::Physics
     client.dimension
   end
 
+  def synchronize_velocity(& : Vec3d -> Vec3d)
+    @pending_velocity_mutex.synchronize do
+      player.velocity = yield((@pending_velocity || player.velocity) + @pending_impulse)
+      @pending_velocity = nil
+      @pending_impulse = Vec3d::ORIGIN
+    end
+  end
+
+  def clear_pending_velocity : Nil
+    @pending_velocity_mutex.synchronize do
+      @pending_velocity = nil
+      @pending_impulse = Vec3d::ORIGIN
+    end
+  end
+
   def tick
     return if paused? || !client.connected?
 
     client.manual_control.enforce_physics
 
-    if @pending_velocity
-      @pending_velocity_mutex.synchronize do
-        if pv = @pending_velocity
-          player.velocity = pv
-          @pending_velocity = nil
-        end
-      end
-    end
+    synchronize_velocity { |velocity| velocity }
 
     input = convert_movement_goals_to_input
     process_virtual_input(input)

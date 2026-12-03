@@ -80,18 +80,14 @@ Spectator.describe "SynchronizePlayerPosition Serialization" do
   end
 end
 
-class SynchronizePlayerPositionMockPhysics
-  def handle_reset; end
-end
-
-class SynchronizePlayerPositionMockClient
-  getter player = Rosegold::Player.new
-  getter physics = SynchronizePlayerPositionMockPhysics.new
+class SynchronizePlayerPositionMockClient < Rosegold::Client
   getter queued_packets = [] of Rosegold::Serverbound::Packet
+
+  def initialize
+    super("localhost")
+  end
 
   def queue_packet(packet : Rosegold::Serverbound::Packet)
     queued_packets << packet
   end
-
-  def emit_event(event : Rosegold::Event); end
 end

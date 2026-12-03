@@ -9,12 +9,13 @@ class Rosegold::Clientbound::SynchronizePlayerPosition < Rosegold::Clientbound::
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-    772_u32 => 0x41_u32, # MC 1.21.8
-    774_u32 => 0x46_u32, # MC 1.21.11
-    773_u32 => 0x46_u32, # MC 1.21.9
-    775_u32 => 0x48_u32, # MC 26.1
-    776_u32 => 0x48_u32, # MC 26.2
-    777_u32 => 0x49_u32, # MC 26.3
+           772_u32 => 0x41_u32, # MC 1.21.8
+           774_u32 => 0x46_u32, # MC 1.21.11
+           773_u32 => 0x46_u32, # MC 1.21.9
+           775_u32 => 0x48_u32, # MC 26.1
+           776_u32 => 0x48_u32, # MC 26.2
+           777_u32 => 0x49_u32, # MC 26.3,
+    1073742175_u32 => 0x4A_u32,
   })
 
   property \
@@ -109,10 +110,14 @@ class Rosegold::Clientbound::SynchronizePlayerPosition < Rosegold::Clientbound::
       pitch += previous_look.pitch
     end
 
-    Look.new yaw, pitch
+    Look.new yaw, pitch.clamp(-90.0_f32, 90.0_f32)
   end
 
-  def velocity(previous_velocity : Vec3d) : Vec3d
+  def velocity(previous_velocity : Vec3d, previous_look : Look = Look::SOUTH) : Vec3d
+    if relative_flags & 0x100 != 0
+      previous_velocity = rotate_velocity(previous_velocity, previous_look, look(previous_look))
+    end
+
     vx = velocity_x
     vy = velocity_y
     vz = velocity_z
@@ -124,14 +129,27 @@ class Rosegold::Clientbound::SynchronizePlayerPosition < Rosegold::Clientbound::
     Vec3d.new(vx, vy, vz)
   end
 
+  private def rotate_velocity(velocity : Vec3d, previous : Look, resolved : Look) : Vec3d
+    pitch_delta = (previous.pitch - resolved.pitch) * Math::PI / 180.0
+    yaw_delta = (previous.yaw - resolved.yaw) * Math::PI / 180.0
+    pitch_cos = Math.cos(pitch_delta)
+    pitch_sin = Math.sin(pitch_delta)
+    rotated_y = velocity.y * pitch_cos + velocity.z * pitch_sin
+    rotated_z = velocity.z * pitch_cos - velocity.y * pitch_sin
+    yaw_cos = Math.cos(yaw_delta)
+    yaw_sin = Math.sin(yaw_delta)
+    Vec3d.new(velocity.x * yaw_cos + rotated_z * yaw_sin, rotated_y, rotated_z * yaw_cos - velocity.x * yaw_sin)
+  end
+
   def callback(client)
     player = client.player
 
     # Vanilla order: compute all absolute values, apply them, then confirm.
     # See ClientPacketListener.java:741 — setValuesFromPositionPacket before AcceptTeleportation.
+    previous_look = player.look
     player.feet = feet player.feet
-    player.look = look player.look
-    player.velocity = velocity player.velocity
+    player.look = look previous_look
+    client.physics.synchronize_velocity { |previous| velocity(previous, previous_look) }
 
     if Client.protocol_version >= 777_u32
       client.queue_packet Serverbound::TeleportConfirm.new(

@@ -4,12 +4,13 @@ require "../../../minecraft/entity_movement"
 class Rosegold::Clientbound::EntityPositionSync < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-    772_u32 => 0x1F_u32, # MC 1.21.8
-    774_u32 => 0x23_u32, # MC 1.21.11
-    773_u32 => 0x23_u32, # MC 1.21.9
-    775_u32 => 0x23_u32, # MC 26.1
-    776_u32 => 0x23_u32, # MC 26.2
-    777_u32 => 0x23_u32,
+           772_u32 => 0x1F_u32, # MC 1.21.8
+           774_u32 => 0x23_u32, # MC 1.21.11
+           773_u32 => 0x23_u32, # MC 1.21.9
+           775_u32 => 0x23_u32, # MC 26.1
+           776_u32 => 0x23_u32, # MC 26.2
+           777_u32 => 0x23_u32,
+    1073742175_u32 => 0x24_u32,
   })
   class_getter state = ProtocolState::PLAY
 
@@ -25,13 +26,14 @@ class Rosegold::Clientbound::EntityPositionSync < Rosegold::Clientbound::Packet
     pitch : Float32
 
   property? on_ground : Bool
+  property head_yaw : Float32?
   getter position_path : Minecraft::EntityMovement::PositionPath?
 
   def initialize(@entity_id, @x, @y, @z, @velocity_x, @velocity_y, @velocity_z, @yaw, @pitch, @on_ground)
     @position_path = nil
   end
 
-  def initialize(@entity_id, @position_path : Minecraft::EntityMovement::PositionPath, @yaw, @pitch, @on_ground)
+  def initialize(@entity_id, @position_path : Minecraft::EntityMovement::PositionPath, @yaw, @pitch, @on_ground, @head_yaw : Float32? = nil)
     @x = position_path.end_position.x
     @y = position_path.end_position.y
     @z = position_path.end_position.z
@@ -43,11 +45,12 @@ class Rosegold::Clientbound::EntityPositionSync < Rosegold::Clientbound::Packet
   def self.read(packet)
     entity_id = packet.read_var_int.to_u64
     if Client.protocol_version >= 777_u32
-      position_path = Minecraft::EntityMovement::PositionPath.read(packet)
+      position_path = Minecraft::EntityMovement::PositionPath.read(packet, includes_start_immediately: Client.protocol_version == 1073742175_u32)
       yaw = packet.read_float
       pitch = packet.read_float
+      head_yaw = packet.read_float if Client.protocol_version == 1073742175_u32
       on_ground = packet.read_bool
-      return self.new(entity_id, position_path, yaw, pitch, on_ground)
+      return self.new(entity_id, position_path, yaw, pitch, on_ground, head_yaw)
     end
 
     x = packet.read_double
@@ -68,9 +71,11 @@ class Rosegold::Clientbound::EntityPositionSync < Rosegold::Clientbound::Packet
       buffer.write self.class.packet_id_for_protocol(Client.protocol_version)
       buffer.write entity_id.to_u32
       if Client.protocol_version >= 777_u32
-        (position_path || Minecraft::EntityMovement::PositionPath.new(Vec3d.new(x, y, z))).write(buffer)
+        path = position_path || Minecraft::EntityMovement::PositionPath.new(Vec3d.new(x, y, z))
+        path.write(buffer, includes_start_immediately: Client.protocol_version == 1073742175_u32)
         buffer.write_full yaw
         buffer.write_full pitch
+        buffer.write_full(head_yaw || yaw) if Client.protocol_version == 1073742175_u32
         buffer.write on_ground?
         next
       end
@@ -94,6 +99,9 @@ class Rosegold::Clientbound::EntityPositionSync < Rosegold::Clientbound::Packet
       entity.velocity = Vec3d.new(velocity_x, velocity_y, velocity_z) unless Client.protocol_version >= 777_u32
       entity.pitch = pitch
       entity.yaw = yaw
+      if value = head_yaw
+        entity.head_yaw = value
+      end
       entity.on_ground = on_ground? if Client.protocol_version >= 777_u32
       entity.update_passengers(client, previous_position)
     end

@@ -3,7 +3,6 @@ module Rosegold::Spectate::Handshake
     Log.debug { "Handshake: protocol=#{packet.protocol_version}, next_state=#{packet.next_state}" }
 
     @connected = true
-    @handshake_protocol = packet.protocol_version
 
     case packet.next_state
     when 1 # Status
@@ -14,6 +13,7 @@ module Rosegold::Spectate::Handshake
         send_disconnect("Protocol version mismatch: server is #{protocol_version_name} (protocol #{protocol_version}), client sent #{packet.protocol_version}")
         return
       end
+      @handshake_protocol = packet.protocol_version
       @protocol_state = ProtocolState::LOGIN
     end
   end

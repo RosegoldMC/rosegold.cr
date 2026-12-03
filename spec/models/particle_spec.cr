@@ -14,7 +14,7 @@ Spectator.describe Rosegold::Particle do
       io.write 1_u32
     when "color", "geyser"
       io.write_full 0x11223344_u32
-    when "sculk_charge", "power"
+    when "sculk_charge", "power", "bubble_column_up", "water_current_down"
       io.write_full 1.5_f32
     when "dust", "spell", "geyser_base"
       io.write_full 0x11223344_u32
@@ -93,6 +93,8 @@ Spectator.describe Rosegold::Particle do
       expect(Rosegold::Particle.read_list(list)).to eq(expected_list)
       expect(list.pos).to eq(expected_list.size)
       expect(list.read_byte).to eq(0xA5_u8)
+
+      expect_prerelease_water_particles(registry) if protocol == 1073742175_u32
     end
 
     it "captures every generated vibration source for protocol #{protocol}" do
@@ -126,6 +128,16 @@ Spectator.describe Rosegold::Particle do
           .to raise_error(IO::EOFError), "protocol=#{protocol} codec=#{codec}"
       end
     end
+  end
+
+  private def expect_prerelease_water_particles(registry) : Nil
+    expect(registry.particles[83].name).to eq("minecraft:current_down")
+    expect(registry.particles[83].codec).to eq("water_current_down")
+    expect_particle_capture(Bytes[0x53, 0xc0, 0x10, 0x00, 0x00], "current_down -2.25")
+
+    expect(registry.particles[84].name).to eq("minecraft:bubble_column_up")
+    expect(registry.particles[84].codec).to eq("bubble_column_up")
+    expect_particle_capture(Bytes[0x54, 0x3f, 0xc0, 0x00, 0x00], "bubble_column_up 1.5")
   end
 
   it "captures a particle list and rejects malformed particle identifiers and lengths" do

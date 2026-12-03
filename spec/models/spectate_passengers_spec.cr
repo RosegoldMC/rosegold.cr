@@ -46,6 +46,7 @@ Spectator.describe "Spectator passenger sync" do
 
       before_each do
         Rosegold::Client.protocol_version = {{protocol}}_u32
+        bot.current_protocol_state = Rosegold::ProtocolState::PLAY
         bot.player.entity_id = 300_u64
       end
 

@@ -22,7 +22,16 @@ Spectator.describe Rosegold::BlockUseRules do
   end
 
   def state(name : String) : UInt16
-    mc.block_state_names.index!(name).to_u16
+    names = mc.block_state_names
+    if index = names.index(name)
+      return index.to_u16
+    end
+    block, _, fields = name.partition('[')
+    properties = fields.rstrip(']').split(", ").sort!
+    names.index! do |candidate|
+      candidate_block, _, candidate_fields = candidate.partition('[')
+      candidate_block == block && candidate_fields.rstrip(']').split(", ").sort! == properties
+    end.to_u16
   end
 
   def put(name : String, position = clicked)

@@ -15,8 +15,10 @@ require "./chat_manager"
 # Can be reconnected.
 class Rosegold::Client < Rosegold::EventEmitter
   SUPPORTED_PROTOCOLS = {% begin %}{ {% for p in Rosegold::ENABLED_PROTOCOLS.keys.sort %}{{p}}_u32,{% end %} }{% end %}
-  # ArrayLiteral has no #max, so sort and take the last (highest) enabled protocol.
-  LATEST_PROTOCOL = {% begin %}{{ Rosegold::ENABLED_PROTOCOLS.keys.sort.last }}_u32{% end %}
+  LATEST_PROTOCOL     = {% begin %}
+    {% stable = Rosegold::ENABLED_PROTOCOLS.keys.select { |protocol| protocol < 1073741824 } %}
+    {{ (stable.empty? ? Rosegold::ENABLED_PROTOCOLS.keys : stable).sort.last }}_u32
+  {% end %}
 
   # TODO: @@protocol_version is global state shared across all Client instances.
   # This prevents connecting to servers with different protocol versions concurrently.
@@ -50,6 +52,26 @@ class Rosegold::Client < Rosegold::EventEmitter
   getter authentication_failure : Minecraft::AuthenticationError?
   getter? authentication_cache_reused = false
   getter successful_auth_phases = [] of String
+  property configuration_commands_payload : Bytes? = nil
+  property pending_login_compression : UInt32?
+  property pending_login_encryption : Tuple(Bytes, Bytes, Bytes, Bytes)?
+
+  def apply_login_options(options : UInt8, acknowledgement : Serverbound::Packet)
+    session = connection
+    raise IO::Error.new("Unknown login connection options #{options}") unless options & ~3_u8 == 0
+    compression = if options & 2_u8 != 0
+                    pending_login_compression || raise IO::Error.new("Login compression threshold was not provided")
+                  end
+    encryption = if options & 1_u8 != 0
+                   pending_login_encryption || raise IO::Error.new("Login encryption keys were not provided")
+                 end
+    session.apply_login_options(acknowledgement, compression, encryption)
+    @pending_login_compression = nil if compression
+    @pending_login_encryption = nil if encryption
+  rescue error : IO::Error
+    session.try &.disconnect(error.message || "Login connection options failed")
+    raise error
+  end
 
   delegate disconnect, to: connection
 
@@ -123,6 +145,7 @@ class Rosegold::Client < Rosegold::EventEmitter
   # Drops predicted mining state tied to the current world or connection. The
   # sequence counter keeps increasing so stale acknowledgements cannot match.
   def reset_mining_session
+    physics.clear_pending_velocity
     dimension.clear_mining_predictions
     pending_block_operations.clear
     manual_control.reset
@@ -244,6 +267,9 @@ class Rosegold::Client < Rosegold::EventEmitter
     on Event::Disconnected do |_event|
       # Shared emitter: a late event from a replaced connection must not reset the live one.
       next unless @connection.try(&.closed?)
+      @configuration_commands_payload = nil
+      @pending_login_compression = nil
+      @pending_login_encryption = nil
       clear_boss_bars
       retired = end_play_session
       physics.handle_disconnect
@@ -461,6 +487,9 @@ class Rosegold::Client < Rosegold::EventEmitter
     @authentication_failure = nil
     @authentication_cache_reused = false
     @successful_auth_phases.clear
+    @configuration_commands_payload = nil
+    @pending_login_compression = nil
+    @pending_login_encryption = nil
 
     # Probe before authenticating, but do not hold a socket during device login.
     probe = TCPSocket.new(host, port, connect_timeout: 5.seconds)

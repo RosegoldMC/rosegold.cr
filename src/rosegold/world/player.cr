@@ -5,12 +5,13 @@ require "./attribute_snapshot"
 class Rosegold::Player
   # 26.2 adds four attributes before movement_speed, shifting its registry id.
   MOVEMENT_SPEED_ATTRIBUTE_IDS = {
-    772_u32 => 22_u32,
-    773_u32 => 22_u32,
-    774_u32 => 22_u32,
-    775_u32 => 22_u32,
-    776_u32 => 26_u32,
-    777_u32 => 26_u32,
+           772_u32 => 22_u32,
+           773_u32 => 22_u32,
+           774_u32 => 22_u32,
+           775_u32 => 22_u32,
+           776_u32 => 26_u32,
+           777_u32 => 26_u32,
+    1073742175_u32 => 26_u32,
   }
   SPRINT_EXCLUDED_MODIFIER_IDS = Set{Rosegold::AttributeSnapshot::SPRINTING_MODIFIER_ID}
 
@@ -158,9 +159,9 @@ class Rosegold::Player
 
   private def player_attribute_value(legacy_id : UInt32, current_id : UInt32, max : Float64) : Float64?
     id = case Client.protocol_version
-         when 772, 773, 774, 775 then legacy_id
-         when 776, 777           then current_id
-         else                         return
+         when 772, 773, 774, 775   then legacy_id
+         when 776, 777, 1073742175 then current_id
+         else                           return
          end
     if attribute = attributes[id]?
       value = attribute.effective_value

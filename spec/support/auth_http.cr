@@ -7,6 +7,7 @@ module AuthSpec
   class_property directory : String?
   class_property transport : Proc(String, String, HTTP::Client::Response)?
   class_property requests = [] of String
+  class_property last_body : String?
 
   def self.request(method : String, url : String)
     requests << url
@@ -18,6 +19,7 @@ module AuthSpec
     self.instant = nil
     self.directory = nil
     self.transport = nil
+    self.last_body = nil
     requests.clear
     Minecraft::Auth.clear_cache
   end
@@ -57,7 +59,10 @@ end
 
 class HTTP::Client
   def self.exec(method : String, url : String | URI, headers : HTTP::Headers? = nil, body : BodyType = nil, tls : TLSContext = nil) : HTTP::Client::Response
-    return AuthSpec.request(method, url.to_s) if AuthSpec.transport
+    if AuthSpec.transport
+      AuthSpec.last_body = body.as?(String)
+      return AuthSpec.request(method, url.to_s)
+    end
     previous_def
   end
 
