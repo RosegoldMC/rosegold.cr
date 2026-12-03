@@ -27,6 +27,7 @@ module Rosegold::EntityUseRules
     item_name = item.try(&.name)
 
     if prerelease
+      return Result::Pass if name == "minecart" && player.sneaking?
       return Result::Unknown unless name == "player"
       return Result::Pass if held.empty? || (item_name == "apple" && !patched?(held))
       return Result::Unknown

@@ -105,6 +105,18 @@ Spectator.describe Rosegold::EntityUseRules do
     end
   end
 
+  it "passes both hands through a plain minecart while sneaking on 26.4-pre-3" do
+    Rosegold::Client.protocol_version = 1073742175_u32
+    cart = entity("minecart")
+    shield = item("shield")
+
+    expect(evaluate(cart, shield)).to eq(Result::Unknown)
+    player.sneaking = true
+    expect(evaluate(cart)).to eq(Result::Pass)
+    expect(evaluate(cart, shield)).to eq(Result::Pass)
+    expect(evaluate(entity("furnace_minecart"), shield)).to eq(Result::Unknown)
+  end
+
   it "succeeds on a furnace minecart even when sneaking, except while holding fuel" do
     each_backed do
       cart = entity("furnace_minecart")
