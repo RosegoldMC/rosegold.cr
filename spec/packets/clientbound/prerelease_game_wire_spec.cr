@@ -51,8 +51,8 @@ Spectator.describe "26.4-pre-3 gameplay wire changes" do
     end
   end
 
-  it "retains the seed, signed previous mode and debug flag on stable Respawn" do
-    SpecSupport::ProtocolSelection.with_protocol(777_u32) do
+  it "retains the seed, signed previous mode and debug flag on 26.2 Respawn" do
+    SpecSupport::ProtocolSelection.with_protocol(776_u32) do
       payload = "01146d696e6563726166743a7468655f6e6574686572000000000000002a03ff010000003f01".hexbytes
       io = Minecraft::IO::Memory.new(payload + Bytes[0x7E])
       packet = Rosegold::Clientbound::Respawn.read(io)
@@ -60,7 +60,7 @@ Spectator.describe "26.4-pre-3 gameplay wire changes" do
       expect(packet.previous_gamemode).to eq(-1_i8)
       expect(packet.is_debug?).to be_true
       expect(io.read_byte).to eq(0x7E_u8)
-      expect(packet.write).to eq(Bytes[0x54] + payload)
+      expect(packet.write).to eq(Bytes[0x52] + payload)
     end
   end
 
