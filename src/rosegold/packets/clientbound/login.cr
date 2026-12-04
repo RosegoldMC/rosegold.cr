@@ -61,11 +61,13 @@ class Rosegold::Clientbound::Login < Rosegold::Clientbound::Packet
     do_limited_crafting = io.read_bool
     dimension_type = io.read_var_int
     dimension_name = io.read_var_string
-    hashed_seed, gamemode, previous_gamemode, is_debug = if Client.protocol_version == 1073742175_u32
-                                                           {0_i64, io.read_var_int.to_u8, (io.read_var_int.to_i64 - 1).to_i8, false}
-                                                         else
-                                                           {io.read_long, io.read_byte, io.read_signed_byte, io.read_bool}
-                                                         end
+    hashed_seed = Client.protocol_version == 1073742175_u32 ? 0_i64 : io.read_long
+    gamemode, previous_gamemode = if Client.protocol_version >= 777_u32
+                                    {io.read_var_int.to_u8, (io.read_var_int.to_i64 - 1).to_i8}
+                                  else
+                                    {io.read_byte, io.read_signed_byte}
+                                  end
+    is_debug = Client.protocol_version == 1073742175_u32 ? false : io.read_bool
     is_flat = io.read_bool
     has_death_location = io.read_bool
 
@@ -123,15 +125,15 @@ class Rosegold::Clientbound::Login < Rosegold::Clientbound::Packet
       buffer.write do_limited_crafting?
       buffer.write dimension_type
       buffer.write dimension_name
-      if Client.protocol_version == 1073742175_u32
+      buffer.write_full hashed_seed unless Client.protocol_version == 1073742175_u32
+      if Client.protocol_version >= 777_u32
         buffer.write gamemode.to_u32
         buffer.write(previous_gamemode.to_i32 + 1)
       else
-        buffer.write_full hashed_seed
         buffer.write gamemode
         buffer.write previous_gamemode
-        buffer.write is_debug?
       end
+      buffer.write is_debug? unless Client.protocol_version == 1073742175_u32
       buffer.write is_flat?
       buffer.write has_death_location?
       if has_death_location?
