@@ -47,6 +47,25 @@ from the core API.
 
 </details>
 
+### Dependency build errors
+
+If a build reports an incompatible `minecraft-data` shard or an undefined
+`Minecraft::Data::BlockOutlines`, run `shards install` from your bot project's
+root, then retry `shards build`. Rosegold pins the data revision it needs in
+its `shard.yml`; the released `minecraft-data` 0.2.0 predates block outlines.
+
+If the error persists, check your project's `shard.override.yml` (or the file
+selected by `SHARDS_OVERRIDE`). A `minecraft-data` override replaces Rosegold's
+pin. Remove that override unless you need it, or update it to a compatible
+revision with outline models and assets for your selected Minecraft versions.
+Then run `shards update minecraft-data` and retry the build. Keep your other
+overrides and dependencies intact.
+
+`shards build` checks and may install dependencies before compiling its targets;
+`crystal run` compiles the requested source with the files already installed.
+When comparing them, use the same project directory and source file listed in
+`targets` in your bot's `shard.yml`.
+
 ## Try an example
 
 From a checkout of this repository, with a local Minecraft test server running:
