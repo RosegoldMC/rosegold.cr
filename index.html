@@ -2765,6 +2765,25 @@ current rules before running a bot.</p>
 for that tag. See <a href="guide/universal-api.md">server libraries</a> for how they differ
 from the core API.</p>
 </details>
+<h3><a id="dependency-build-errors" class="anchor" href="#dependency-build-errors">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Dependency build errors</h3>
+<p>If a build reports an incompatible <code>minecraft-data</code> shard or an undefined
+<code>Minecraft::Data::BlockOutlines</code>, run <code>shards install</code> from your bot project's
+root, then retry <code>shards build</code>. Rosegold pins the data revision it needs in
+its <code>shard.yml</code>; the released <code>minecraft-data</code> 0.2.0 predates block outlines.</p>
+<p>If the error persists, check your project's <code>shard.override.yml</code> (or the file
+selected by <code>SHARDS_OVERRIDE</code>). A <code>minecraft-data</code> override replaces Rosegold's
+pin. Remove that override unless you need it, or update it to a compatible
+revision with outline models and assets for your selected Minecraft versions.
+Then run <code>shards update minecraft-data</code> and retry the build. Keep your other
+overrides and dependencies intact.</p>
+<p><code>shards build</code> checks and may install dependencies before compiling its targets;
+<code>crystal run</code> compiles the requested source with the files already installed.
+When comparing them, use the same project directory and source file listed in
+<code>targets</code> in your bot's <code>shard.yml</code>.</p>
 <h2><a id="try-an-example" class="anchor" href="#try-an-example">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
