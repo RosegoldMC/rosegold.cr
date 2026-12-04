@@ -1,6 +1,11 @@
 require "../versions"
 require "json"
 require "minecraft-data"
+
+{% unless Minecraft::Data.has_constant?("BlockOutlines") %}
+  {% raise "Incompatible minecraft-data shard: Rosegold requires BlockOutlines and version-matched blockOutlines.json assets. Run `shards install` in your bot project's root to install Rosegold's pinned dependency. If it persists, check shard.override.yml (or SHARDS_OVERRIDE) for a minecraft-data override and remove or update it to a compatible revision. See Rosegold's README, Dependency build errors." %}
+{% end %}
+
 require "./aabb"
 require "../models/block"
 
