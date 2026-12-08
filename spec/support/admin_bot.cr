@@ -1,5 +1,6 @@
 class AdminBot
   TEST_PLAYER = "rosegoldtest"
+  USERNAME    = "rosegoldadmin"
 
   @@instance : AdminBot? = nil
 
@@ -24,6 +25,7 @@ class AdminBot
   def connect
     @client.join_game
     setup_disconnect_handler
+    park
     self
   end
 
@@ -118,7 +120,7 @@ class AdminBot
   private def create_client
     Rosegold::Client.new(@host, @port, offline: {
       uuid:     "ac05f26e-c3db-3f24-898e-263087468b84",
-      username: "rosegoldadmin",
+      username: USERNAME,
     })
   end
 
@@ -132,6 +134,12 @@ class AdminBot
     @bot = Rosegold::Bot.new(@client)
     @client.join_game
     setup_disconnect_handler
+    park
+  end
+
+  # Spawn fuzz can place the admin on a test's ray; it must stay near enough to keep the arena loaded.
+  private def park
+    @bot.chat "/tp #{USERNAME} -24.5 -60 -24.5"
   end
 
   private def setup_disconnect_handler
