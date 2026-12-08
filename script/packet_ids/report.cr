@@ -58,6 +58,10 @@ module PacketIds
   def self.check(mappings : Array(Mapping), reports : Array(Report), output : IO) : Bool
     valid = true
     mappings.sort_by(&.name).each do |mapping|
+      unless reports.any? { |report| mapping.ids.has_key?(report.protocol) }
+        output.puts "Not covered #{mapping.name}: no mapping for supplied protocols; resource-name coverage unverified."
+        next
+      end
       names = [] of {UInt32, String}
       reports.each do |report|
         next unless id = mapping.ids[report.protocol]?

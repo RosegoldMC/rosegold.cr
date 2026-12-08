@@ -72,6 +72,16 @@ Spectator.describe PacketIds do
     expect(output.to_s).to contain("Version-only Added: 777 has no play/clientbound/minecraft:added.")
   end
 
+  it "reports classes with no mapping in any supplied protocol as unverified" do
+    legacy = keep.copy_with(name: "Legacy", ids: {776_u32 => 0_u32})
+    unmapped = keep.copy_with(name: "Unmapped", ids: {} of UInt32 => UInt32)
+    args = ["--check", "777", "--reports", before, "--check", "778", "--reports", after]
+    expect(PacketIds.run(args.dup, [keep, legacy, unmapped], [777_u32, 778_u32], output, errors)).to eq(0)
+    ["Legacy", "Unmapped"].each do |name|
+      expect(output.to_s).to contain("Not covered #{name}: no mapping for supplied protocols; resource-name coverage unverified.")
+    end
+  end
+
   it "uses reviewed rename boundaries when checking missing mappings" do
     from = File.expand_path("../fixtures/packet_ids/rename_before", __DIR__)
     to = File.expand_path("../fixtures/packet_ids/rename_after", __DIR__)
