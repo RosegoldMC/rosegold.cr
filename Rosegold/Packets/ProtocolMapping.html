@@ -122,6 +122,21 @@
       
     </li>
   
+  <li class="parent " data-id="rosegold/Rosegold/AttributeIds" data-name="rosegold::attributeids">
+      <a href="../../Rosegold/AttributeIds.html">AttributeIds</a>
+      
+        <ul>
+  
+  <li class=" " data-id="rosegold/Rosegold/AttributeIds/Ids" data-name="rosegold::attributeids::ids">
+      <a href="../../Rosegold/AttributeIds/Ids.html">Ids</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
   <li class=" " data-id="rosegold/Rosegold/AttributeModifier" data-name="rosegold::attributemodifier">
       <a href="../../Rosegold/AttributeModifier.html">AttributeModifier</a>
       
@@ -3042,7 +3057,7 @@
   </h2>
   
     
-      <a href="https://github.com/RosegoldMC/rosegold.cr/blob/059adb650bf1328de4bb946f439678b3624257cb/src/rosegold/packets/protocol_mapping.cr#L6" target="_blank">
+      <a href="https://github.com/RosegoldMC/rosegold.cr/blob/2aff4c5f3974d591cd91589b24fa964fe926aad0/src/rosegold/packets/protocol_mapping.cr#L6" target="_blank">
         rosegold/packets/protocol_mapping.cr
       </a>
     
@@ -3071,7 +3086,7 @@
       <li class="entry-summary">
         <a href="#packet_ids%28mappings%29-macro" class="signature"><strong>packet_ids</strong>(mappings)</a>
         
-          <div class="summary"><p>Macro to define protocol-specific packet IDs for a packet class Usage: packet_ids({758 =&gt; 0x00, 767 =&gt; 0x01, 771 =&gt; 0x01})</p></div>
+          <div class="summary"><p>Macro to define protocol-specific packet IDs for a packet class Usage: packet_ids({758 =&gt; 0x00, 767 =&gt; 0x01, 771 =&gt; 0x01}) Handshake and status packets, whose IDs never change, may pass one ID for every enabled protocol: packet_ids(0x00_u32)</p></div>
         
       </li>
     
@@ -3110,7 +3125,9 @@
         <div class="doc">
           
           <p>Macro to define protocol-specific packet IDs for a packet class
-Usage: packet_ids({758 =&gt; 0x00, 767 =&gt; 0x01, 771 =&gt; 0x01})</p>
+Usage: packet_ids({758 =&gt; 0x00, 767 =&gt; 0x01, 771 =&gt; 0x01})
+Handshake and status packets, whose IDs never change, may pass one ID for
+every enabled protocol: packet_ids(0x00_u32)</p>
 <p>Only ENABLED protocols (see versions.cr) are kept in PROTOCOL_PACKET_IDS,
 so disabled versions never get registered.</p>
         </div>
@@ -3118,7 +3135,7 @@ so disabled versions never get registered.</p>
       <br/>
       <div>
         
-          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/059adb650bf1328de4bb946f439678b3624257cb/src/rosegold/packets/protocol_mapping.cr#L12" target="_blank">View source</a>]
+          [<a href="https://github.com/RosegoldMC/rosegold.cr/blob/2aff4c5f3974d591cd91589b24fa964fe926aad0/src/rosegold/packets/protocol_mapping.cr#L14" target="_blank">View source</a>]
         
       </div>
     </div>

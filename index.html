@@ -122,6 +122,21 @@
       
     </li>
   
+  <li class="parent " data-id="rosegold/Rosegold/AttributeIds" data-name="rosegold::attributeids">
+      <a href="Rosegold/AttributeIds.html">AttributeIds</a>
+      
+        <ul>
+  
+  <li class=" " data-id="rosegold/Rosegold/AttributeIds/Ids" data-name="rosegold::attributeids::ids">
+      <a href="Rosegold/AttributeIds/Ids.html">Ids</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
   <li class=" " data-id="rosegold/Rosegold/AttributeModifier" data-name="rosegold::attributemodifier">
       <a href="Rosegold/AttributeModifier.html">AttributeModifier</a>
       
@@ -2893,8 +2908,8 @@ the snapshot's <code>type</code> is <code>nil</code>.</p>
 <p>The default entrypoint compiles every supported protocol and detects the server with a status ping.</p>
 <pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;rosegold&quot;</span>       <span class="c"># all supported versions, auto-detect</span>
 <span class="k">require</span> <span class="s">&quot;rosegold/26.3&quot;</span>  <span class="c"># one protocol, smaller binary, no status ping</span></code></pre>
-<p>Use a version-specific entrypoint only when the target server is known. Available entrypoints are <code>1.21.8</code>, <code>1.21.9</code>, <code>1.21.11</code>, <code>26.1</code>, <code>26.2</code>, <code>26.3</code>, and <code>26.4-pre-3</code>.</p>
-<p>Prerelease support is pinned to <code>26.4-pre-3</code> (protocol <code>1073742175</code>). Use <code>require &quot;rosegold/26.4-pre-3&quot;</code> for that version; there is no <code>26.4</code> alias. The default build detects this prerelease, but keeps the latest supported stable protocol as its fallback.</p>
+<p>Use a version-specific entrypoint only when the target server is known. Available entrypoints are <code>1.21.8</code>, <code>1.21.9</code>, <code>1.21.11</code>, <code>26.1</code>, <code>26.2</code>, <code>26.3</code>, and <code>26.4</code>.</p>
+<p>When the server protocol is unsupported, the default build falls back to the latest enabled stable version.</p>
 <h2><a id="what-you-can-build" class="anchor" href="#what-you-can-build">
   <svg class="octicon-link" aria-hidden="true">
     <use href="#octicon-link"/>
