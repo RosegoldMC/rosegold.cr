@@ -33,7 +33,8 @@ Spectator.describe "SpectateServer bot disconnect" do
       lobby_messages += 1 if e.message.to_s.includes?("disconnected")
     end
 
-    current_bot = bot1
+    # The ensure block uses this if the test fails before bot2 is attached.
+    current_bot = bot1 # ameba:disable Lint/UselessAssign
     begin
       spectator.connect
       fail("spectator never started spectating") unless wait_until(15.seconds) { spectator.dimension_for_test.chunks.size > 1 }
