@@ -33,6 +33,26 @@ Spectator.describe Rosegold::Spectate::Server do
     client.emit_event(event)
   end
 
+  it "maps every raw-forwarded packet to a distinct ID in each protocol" do
+    tables = Rosegold::Spectate::Server::UNIMPLEMENTED_FORWARDED
+    names = tables.values.first.keys.sort!
+    Rosegold::Client::SUPPORTED_PROTOCOLS.each do |protocol|
+      expect(tables.has_key?(protocol)).to be_true, "no raw-forwarded table for protocol #{protocol}"
+      packets = tables[protocol]
+      expect(packets.keys.sort!).to eq(names)
+      expect(packets.values.uniq!.size).to eq(packets.size)
+    end
+  end
+
+  it "never maps a raw-forwarded ID onto a class-forwarded packet" do
+    Rosegold::Client::SUPPORTED_PROTOCOLS.each do |protocol|
+      raw = Rosegold::Spectate::Server::UNIMPLEMENTED_FORWARDED[protocol]
+      classes = Rosegold::Spectate::Server.class_forwarded_packets(protocol)
+      expect(raw.values.select { |id| classes.has_key?(id) }).to be_empty
+      expect(Rosegold::Spectate::Server.forwarded_packets(protocol).size).to eq(classes.size + raw.size)
+    end
+  end
+
   it "does not raw-forward boss_event on any protocol" do
     Rosegold::Client::SUPPORTED_PROTOCOLS.each do |protocol|
       forwarded = Rosegold::Spectate::Server.forwarded_packets(protocol)

@@ -61,7 +61,7 @@ module Rosegold::Spectate::PlaySession
   end
 
   private def send_configuration_commands_as_play(payload : Bytes)
-    return unless id = Server::UNIMPLEMENTED_FORWARDED["commands"][protocol_version]?
+    return unless id = Server.raw_packet_id("commands", protocol_version)
     buffer = Minecraft::IO::Memory.new
     buffer.write id
     buffer.write payload
