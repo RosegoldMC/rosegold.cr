@@ -4,13 +4,13 @@ require "../../../minecraft/entity_movement"
 class Rosegold::Clientbound::EntityPositionSync < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-           772_u32 => 0x1F_u32, # MC 1.21.8
-           774_u32 => 0x23_u32, # MC 1.21.11
-           773_u32 => 0x23_u32, # MC 1.21.9
-           775_u32 => 0x23_u32, # MC 26.1
-           776_u32 => 0x23_u32, # MC 26.2
-           777_u32 => 0x23_u32,
-    1073742175_u32 => 0x24_u32,
+    772_u32 => 0x1F_u32, # MC 1.21.8
+    774_u32 => 0x23_u32, # MC 1.21.11
+    773_u32 => 0x23_u32, # MC 1.21.9
+    775_u32 => 0x23_u32, # MC 26.1
+    776_u32 => 0x23_u32, # MC 26.2
+    777_u32 => 0x23_u32,
+    778_u32 => 0x24_u32,
   })
   class_getter state = ProtocolState::PLAY
 
@@ -45,10 +45,10 @@ class Rosegold::Clientbound::EntityPositionSync < Rosegold::Clientbound::Packet
   def self.read(packet)
     entity_id = packet.read_var_int.to_u64
     if Client.protocol_version >= 777_u32
-      position_path = Minecraft::EntityMovement::PositionPath.read(packet, includes_start_immediately: Client.protocol_version == 1073742175_u32)
+      position_path = Minecraft::EntityMovement::PositionPath.read(packet, includes_start_immediately: Client.protocol_version >= 778_u32)
       yaw = packet.read_float
       pitch = packet.read_float
-      head_yaw = packet.read_float if Client.protocol_version == 1073742175_u32
+      head_yaw = packet.read_float if Client.protocol_version >= 778_u32
       on_ground = packet.read_bool
       return self.new(entity_id, position_path, yaw, pitch, on_ground, head_yaw)
     end
@@ -72,10 +72,10 @@ class Rosegold::Clientbound::EntityPositionSync < Rosegold::Clientbound::Packet
       buffer.write entity_id.to_u32
       if Client.protocol_version >= 777_u32
         path = position_path || Minecraft::EntityMovement::PositionPath.new(Vec3d.new(x, y, z))
-        path.write(buffer, includes_start_immediately: Client.protocol_version == 1073742175_u32)
+        path.write(buffer, includes_start_immediately: Client.protocol_version >= 778_u32)
         buffer.write_full yaw
         buffer.write_full pitch
-        buffer.write_full(head_yaw || yaw) if Client.protocol_version == 1073742175_u32
+        buffer.write_full(head_yaw || yaw) if Client.protocol_version >= 778_u32
         buffer.write on_ground?
         next
       end

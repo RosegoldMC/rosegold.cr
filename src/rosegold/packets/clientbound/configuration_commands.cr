@@ -2,7 +2,7 @@ require "../packet"
 
 class Rosegold::Clientbound::ConfigurationCommands < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
-  packet_ids({1073742175_u32 => 0x15_u32})
+  packet_ids({778_u32 => 0x15_u32})
   class_getter state = ProtocolState::CONFIGURATION
 
   getter payload : Bytes

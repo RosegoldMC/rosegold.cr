@@ -4,13 +4,13 @@ class Rosegold::Clientbound::SetPlayerInventory < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-           772_u32 => 0x65_u32,
-           773_u32 => 0x6A_u32,
-           774_u32 => 0x6A_u32,
-           775_u32 => 0x6C_u32,
-           776_u32 => 0x6C_u32,
-           777_u32 => 0x6E_u32,
-    1073742175_u32 => 0x6F_u32,
+    772_u32 => 0x65_u32,
+    773_u32 => 0x6A_u32,
+    774_u32 => 0x6A_u32,
+    775_u32 => 0x6C_u32,
+    776_u32 => 0x6C_u32,
+    777_u32 => 0x6E_u32,
+    778_u32 => 0x6F_u32,
   })
 
   property \

@@ -10,7 +10,7 @@ The contract is schema 1, with `particles` and `position_sources` arrays whose e
 
 For every generated particle ID, the spec composes a binary payload from the codec's field layout and checks the captured bytes and reader position, with an untouched sentinel after the payload. A list containing all generated particles gets the same checks. Every vibration position source gets its own fixture. New codec names fail fixture construction until somebody supplies a body, including new position-source codecs. No registry entries are skipped.
 
-At minecraft-data revision `e4fda1fb3edd7c3f416aefe64972d4eebb7664f3`, this exercises 714 particle entries across 6 enabled versions and 12 position-source entries. Those are observations at that pin, not expected counts in the tests. The specs follow the enabled versions, including 26.3; they add no 26.4 pre-release fixtures.
+The specs follow every enabled version's generated registry, including 26.4's water-particle payloads. Counts come from the pinned shard, not fixed expectations.
 
 One fixture per non-simple codec family also loses its final byte and must raise `IO::EOFError`. Unknown particle and position-source IDs have separate error checks. Item particles exercise the legacy slot order and the 775+ item-stack-template order with a component addition and removal.
 

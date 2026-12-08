@@ -2,7 +2,7 @@ require "../packet"
 
 class Rosegold::Clientbound::AddEntityMotion < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
-  packet_ids({1073742175_u32 => 0x02_u32})
+  packet_ids({778_u32 => 0x02_u32})
 
   property entity_id : UInt64
   property impulse : Vec3d

@@ -18,7 +18,7 @@ class Rosegold::Clientbound::ConfigurationPostEffects < Rosegold::Clientbound::P
   include Rosegold::Packets::ProtocolMapping
 
   class_getter state = ProtocolState::CONFIGURATION
-  packet_ids({777_u32 => 0x0A_u32, 1073742175_u32 => 0x0A_u32})
+  packet_ids({777_u32 => 0x0A_u32, 778_u32 => 0x0A_u32})
 
   property post_effects : Array(String)
 
@@ -41,7 +41,7 @@ class Rosegold::Clientbound::PostEffects < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   class_getter state = ProtocolState::PLAY
-  packet_ids({777_u32 => 0x53_u32, 1073742175_u32 => 0x54_u32})
+  packet_ids({777_u32 => 0x53_u32, 778_u32 => 0x54_u32})
 
   property post_effects : Array(String)
 

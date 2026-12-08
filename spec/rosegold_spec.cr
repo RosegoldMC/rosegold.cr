@@ -1,8 +1,10 @@
 require "./spec_helper"
+require "yaml"
 
 Spectator.describe Rosegold do
-  it "should have a version" do
-    expect(Rosegold::VERSION).to be_a(String)
+  it "matches the shard version" do
+    shard = YAML.parse(File.read(Path[__DIR__, "..", "shard.yml"]))
+    expect(Rosegold::VERSION).to eq(shard["version"].as_s)
   end
 
   it "should have a valid default protocol version" do

@@ -4,8 +4,8 @@ require "../packet"
 class Rosegold::Clientbound::SwingAnimation < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-           777_u32 => 0x7B_u32,
-    1073742175_u32 => 0x7C_u32,
+    777_u32 => 0x7B_u32,
+    778_u32 => 0x7C_u32,
   })
 
   property entity_id : Int32, hand : Hand, animation : DataComponents::SwingAnimation

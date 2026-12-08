@@ -4,13 +4,13 @@ require "../../auth/session_key_exchange"
 class Rosegold::Clientbound::EncryptionRequest < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-           772_u32 => 0x01_u32, # MC 1.21.8
-           774_u32 => 0x01_u32, # MC 1.21.11
-           773_u32 => 0x01_u32, # MC 1.21.9
-           775_u32 => 0x01_u32, # MC 26.1
-           776_u32 => 0x01_u32, # MC 26.2
-           777_u32 => 0x01_u32,
-    1073742175_u32 => 0x01_u32,
+    772_u32 => 0x01_u32, # MC 1.21.8
+    774_u32 => 0x01_u32, # MC 1.21.11
+    773_u32 => 0x01_u32, # MC 1.21.9
+    775_u32 => 0x01_u32, # MC 26.1
+    776_u32 => 0x01_u32, # MC 26.2
+    777_u32 => 0x01_u32,
+    778_u32 => 0x01_u32,
   })
   class_getter state = Rosegold::ProtocolState::LOGIN
 
@@ -25,7 +25,7 @@ class Rosegold::Clientbound::EncryptionRequest < Rosegold::Clientbound::Packet
   def initialize(@server_id, @public_key, @verify_token, @should_authenticate = false, @salt = 0_i64); end
 
   def self.read(packet)
-    if Client.protocol_version == 1073742175_u32
+    if Client.protocol_version >= 778_u32
       salt = packet.read_long
       server_id_length = packet.read_var_int
       raise "Server ID exceeds 60 UTF-8 bytes" if server_id_length > 60
@@ -50,7 +50,7 @@ class Rosegold::Clientbound::EncryptionRequest < Rosegold::Clientbound::Packet
   end
 
   def callback(client)
-    if Client.protocol_version == 1073742175_u32
+    if Client.protocol_version >= 778_u32
       raise Auth::SessionKeyExchange::Error.new("Login encryption keys are already pending") if client.pending_login_encryption
       username = client.player.username || raise Auth::SessionKeyExchange::Error.new("Missing login username")
       exchange = Auth::SessionKeyExchange.new(username, Client.protocol_version.to_i32, salt, !!should_authenticate)

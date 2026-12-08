@@ -2,17 +2,6 @@ module Rosegold::Spectate::SneakCamera
   # Client eye height is 1.62 * scale, so this lands the camera at the bot's 1.27 sneaking eye.
   SNEAK_EYE_SCALE = 1.27 / 1.62
 
-  # minecraft:scale registry index per protocol, from Attributes.java registration order (shifted in 26.2).
-  SCALE_ATTRIBUTE_IDS = {
-           772_u32 => 25_u32,
-           773_u32 => 25_u32,
-           774_u32 => 25_u32,
-           775_u32 => 25_u32,
-           776_u32 => 30_u32,
-           777_u32 => 30_u32,
-    1073742175_u32 => 30_u32,
-  }
-
   private def setup_sneak_listener
     track_bot_handler(Rosegold::Event::SneakChanged) do |event|
       next unless @connected
@@ -27,7 +16,7 @@ module Rosegold::Spectate::SneakCamera
 
   private def send_spectator_scale(scale : Float64)
     pkt_id = Server::UNIMPLEMENTED_FORWARDED["update_attributes"][protocol_version]?
-    attribute_id = SCALE_ATTRIBUTE_IDS[protocol_version]?
+    attribute_id = Rosegold::AttributeIds.for(protocol_version).try(&.scale)
     unless pkt_id && attribute_id
       Log.debug { "Sneak camera scale unsupported for protocol #{protocol_version}" }
       return

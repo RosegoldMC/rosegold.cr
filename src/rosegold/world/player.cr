@@ -1,18 +1,9 @@
 require "./look"
 require "./vec3"
 require "./attribute_snapshot"
+require "./attribute_ids"
 
 class Rosegold::Player
-  # 26.2 adds four attributes before movement_speed, shifting its registry id.
-  MOVEMENT_SPEED_ATTRIBUTE_IDS = {
-           772_u32 => 22_u32,
-           773_u32 => 22_u32,
-           774_u32 => 22_u32,
-           775_u32 => 22_u32,
-           776_u32 => 26_u32,
-           777_u32 => 26_u32,
-    1073742175_u32 => 26_u32,
-  }
   SPRINT_EXCLUDED_MODIFIER_IDS = Set{Rosegold::AttributeSnapshot::SPRINTING_MODIFIER_ID}
 
   DEFAULT_AABB  = AABBf.new -0.3, 0.0, -0.3, 0.3, 1.8, 0.3
@@ -133,37 +124,32 @@ class Rosegold::Player
   end
 
   def movement_speed_attribute : AttributeSnapshot?
-    id = MOVEMENT_SPEED_ATTRIBUTE_IDS[Rosegold::Client.protocol_version]?
-    id ? attributes[id]? : nil
+    AttributeIds.for(Client.protocol_version).try { |ids| attributes[ids.movement_speed]? }
   end
 
   def mining_efficiency : Float32?
-    player_attribute_value(20_u32, 24_u32, 1024.0).try(&.to_f32)
+    player_attribute_value(1024.0, &.mining_efficiency).try(&.to_f32)
   end
 
   def block_break_speed : Float32
-    player_attribute_value(5_u32, 7_u32, 1024.0).try(&.to_f32) || 1.0_f32
+    player_attribute_value(1024.0, &.block_break_speed).try(&.to_f32) || 1.0_f32
   end
 
   def submerged_mining_speed(aqua_affinity : Bool) : Float32
-    player_attribute_value(29_u32, 34_u32, 20.0).try(&.to_f32) || (aqua_affinity ? 1.0_f32 : 0.2_f32)
+    player_attribute_value(20.0, &.submerged_mining_speed).try(&.to_f32) || (aqua_affinity ? 1.0_f32 : 0.2_f32)
   end
 
   def block_interaction_range : Float64
-    player_attribute_value(6_u32, 8_u32, 64.0) || (gamemode == 1 ? 5.0 : 4.5)
+    player_attribute_value(64.0, &.block_interaction_range) || (gamemode == 1 ? 5.0 : 4.5)
   end
 
   def entity_interaction_range : Float64
-    player_attribute_value(10_u32, 13_u32, 64.0) || (gamemode == 1 ? 5.0 : 3.0)
+    player_attribute_value(64.0, &.entity_interaction_range) || (gamemode == 1 ? 5.0 : 3.0)
   end
 
-  private def player_attribute_value(legacy_id : UInt32, current_id : UInt32, max : Float64) : Float64?
-    id = case Client.protocol_version
-         when 772, 773, 774, 775   then legacy_id
-         when 776, 777, 1073742175 then current_id
-         else                           return
-         end
-    if attribute = attributes[id]?
+  private def player_attribute_value(max : Float64, & : AttributeIds::Ids -> UInt32) : Float64?
+    return unless ids = AttributeIds.for(Client.protocol_version)
+    if attribute = attributes[yield ids]?
       value = attribute.effective_value
       value.nan? ? 0.0 : value.clamp(0.0, max)
     end

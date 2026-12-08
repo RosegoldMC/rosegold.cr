@@ -3,9 +3,10 @@ require "./block_use_rules"
 module Rosegold::EntityUseRules
   alias Result = BlockUseRules::Result
 
-  # Client sources read for all six protocols: 772 (1.21.8), 774 (1.21.11), 775 (26.1), 776 (26.2),
-  # 777 (26.3, git HEAD of the extract) and 773 (1.21.9, mapped jar).
-  private SOURCE_BACKED = {772_u32, 773_u32, 774_u32, 775_u32, 776_u32, 777_u32}
+  # Client sources read for 772 (1.21.8), 774 (1.21.11), 775 (26.1), 776 (26.2), 777 (26.3, git HEAD
+  # of the extract), 773 (1.21.9, mapped jar) and 778 (26.4); later protocols stay unknown until reviewed.
+  private SOURCE_BACKED  = {772_u32, 773_u32, 774_u32, 775_u32, 776_u32, 777_u32, 778_u32}
+  private RESTRICTED_USE = 778_u32
 
   # Plain Items (or BlockItems) without an interactLivingEntity override or equip-on-interact default.
   private INERT_ITEMS                   = {"stick", "apple", "bread", "shield", "stone", "cobblestone", "oak_planks"}
@@ -13,12 +14,13 @@ module Rosegold::EntityUseRules
   private ARMOR_STAND_MARKER_DATA_INDEX =   15_u8
   private ARMOR_STAND_MARKER_FLAG       = 0x10_u8
 
-  def self.evaluate(player : Player, entity : Entity, held : Slot) : Result
+  def self.evaluate(player : Player, entity : Entity, held : Slot, *, cooled : Bool = false) : Result
     protocol = Client.protocol_version
-    prerelease = protocol == 1073742175_u32
-    return Result::Unknown unless prerelease || SOURCE_BACKED.includes?(protocol)
+    return Result::Unknown unless SOURCE_BACKED.includes?(protocol)
+    restricted = protocol == RESTRICTED_USE
     return Result::Pass if player.gamemode == 3
     return Result::Unknown unless {0, 1, 2}.includes?(player.gamemode)
+    return Result::Pass if restricted && cooled
     return Result::Unknown unless name = entity.metadata.try(&.name)
 
     mc = MCData.default
@@ -26,7 +28,7 @@ module Rosegold::EntityUseRules
     return Result::Unknown if !held.empty? && (!item || item.id != held.item_id_int || item.name == "air")
     item_name = item.try(&.name)
 
-    if prerelease
+    if restricted
       return Result::Pass if name == "minecart" && player.sneaking?
       return Result::Unknown unless name == "player"
       return Result::Pass if held.empty? || (item_name == "apple" && !patched?(held))

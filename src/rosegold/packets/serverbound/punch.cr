@@ -4,8 +4,8 @@ require "../packet"
 class Rosegold::Serverbound::Punch < Rosegold::Serverbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-           777_u32 => 0x2E_u32,
-    1073742175_u32 => 0x2E_u32,
+    777_u32 => 0x2E_u32,
+    778_u32 => 0x2E_u32,
   })
 
   def write : Bytes

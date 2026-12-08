@@ -314,7 +314,7 @@ module Rosegold::DataComponentTypes
     121_u32 => "cushion/color",
   }
 
-  PROTOCOL_1073742175 = {
+  PROTOCOL_778 = {
       0_u32 => "custom_data",
       1_u32 => "max_stack_size",
       2_u32 => "max_damage",

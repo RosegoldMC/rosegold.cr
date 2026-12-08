@@ -7,13 +7,13 @@ class Rosegold::Clientbound::Login < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-           772_u32 => 0x2B_u32, # MC 1.21.8
-           774_u32 => 0x30_u32, # MC 1.21.11
-           773_u32 => 0x30_u32, # MC 1.21.9
-           775_u32 => 0x31_u32, # MC 26.1
-           776_u32 => 0x31_u32, # MC 26.2
-           777_u32 => 0x32_u32,
-    1073742175_u32 => 0x33_u32,
+    772_u32 => 0x2B_u32, # MC 1.21.8
+    774_u32 => 0x30_u32, # MC 1.21.11
+    773_u32 => 0x30_u32, # MC 1.21.9
+    775_u32 => 0x31_u32, # MC 26.1
+    776_u32 => 0x31_u32, # MC 26.2
+    777_u32 => 0x32_u32,
+    778_u32 => 0x33_u32,
   })
 
   property entity_id : Int32
@@ -61,13 +61,13 @@ class Rosegold::Clientbound::Login < Rosegold::Clientbound::Packet
     do_limited_crafting = io.read_bool
     dimension_type = io.read_var_int
     dimension_name = io.read_var_string
-    hashed_seed = Client.protocol_version == 1073742175_u32 ? 0_i64 : io.read_long
+    hashed_seed = Client.protocol_version >= 778_u32 ? 0_i64 : io.read_long
     gamemode, previous_gamemode = if Client.protocol_version >= 777_u32
                                     {io.read_var_int.to_u8, (io.read_var_int.to_i64 - 1).to_i8}
                                   else
                                     {io.read_byte, io.read_signed_byte}
                                   end
-    is_debug = Client.protocol_version == 1073742175_u32 ? false : io.read_bool
+    is_debug = Client.protocol_version >= 778_u32 ? false : io.read_bool
     is_flat = io.read_bool
     has_death_location = io.read_bool
 
@@ -125,7 +125,7 @@ class Rosegold::Clientbound::Login < Rosegold::Clientbound::Packet
       buffer.write do_limited_crafting?
       buffer.write dimension_type
       buffer.write dimension_name
-      buffer.write_full hashed_seed unless Client.protocol_version == 1073742175_u32
+      buffer.write_full hashed_seed unless Client.protocol_version >= 778_u32
       if Client.protocol_version >= 777_u32
         buffer.write gamemode.to_u32
         buffer.write(previous_gamemode.to_i32 + 1)
@@ -133,7 +133,7 @@ class Rosegold::Clientbound::Login < Rosegold::Clientbound::Packet
         buffer.write gamemode
         buffer.write previous_gamemode
       end
-      buffer.write is_debug? unless Client.protocol_version == 1073742175_u32
+      buffer.write is_debug? unless Client.protocol_version >= 778_u32
       buffer.write is_flat?
       buffer.write has_death_location?
       if has_death_location?

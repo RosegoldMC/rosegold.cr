@@ -33,11 +33,11 @@ private class LoginOptionsClient < Rosegold::Client
     read_packet
   end
 
-  def self.with_prerelease(&)
+  def self.with_release(&)
     previous = Rosegold::Client.protocol_version
     explicit = Rosegold::Client.protocol_version_explicit?
     begin
-      Rosegold::Client.protocol_version = 1073742175_u32
+      Rosegold::Client.protocol_version = 778_u32
       yield
     ensure
       Rosegold::Client.reset_protocol_version!
@@ -71,9 +71,9 @@ private def login_compressed_frame(payload)
 end
 
 Spectator.describe "Login connection options" do
-  it "posts the prerelease authentication digest to the session fixture" do
+  it "posts the 26.4 authentication digest to the session fixture" do
     request = Rosegold::Clientbound::EncryptionRequest.new("server", "public-key", Bytes.empty, true)
-    response = Rosegold::Serverbound::EncryptionResponse.new(request, "synthetic-profile", "synthetic-token", authentication_digest: "independent-prerelease-digest")
+    response = Rosegold::Serverbound::EncryptionResponse.new(request, "synthetic-profile", "synthetic-token", authentication_digest: "independent-release-digest")
     AuthSpec.transport = ->(method : String, url : String) do
       expect(method).to eq("POST")
       expect(url).to eq("https://sessionserver.mojang.com/session/minecraft/join")
@@ -83,7 +83,7 @@ Spectator.describe "Login connection options" do
     response.send_join_request!
 
     body = JSON.parse(AuthSpec.last_body || raise "No session join request body")
-    expect(body["serverId"].as_s).to eq("independent-prerelease-digest")
+    expect(body["serverId"].as_s).to eq("independent-release-digest")
     expect(body["selectedProfile"].as_s).to eq("synthetic-profile")
     expect(body["accessToken"].as_s).to eq("synthetic-token")
   ensure
@@ -103,7 +103,7 @@ Spectator.describe "Login connection options" do
   it "acknowledges using old framing before enabling compression, including threshold zero" do
     [0_u32, 256_u32].each do |threshold|
       io = LoginOptionsIO.new
-      connection = Rosegold::Connection::Client.new(io, Rosegold::ProtocolState::LOGIN, 1073742175_u32)
+      connection = Rosegold::Connection::Client.new(io, Rosegold::ProtocolState::LOGIN, 778_u32)
       connection.apply_login_options(Rosegold::Serverbound::RawPacket.new(Bytes[5]), threshold)
       expect(io.output.to_slice).to eq(Bytes[1, 5])
       expect(connection.inbound_compression_threshold).to eq(threshold)
@@ -130,7 +130,7 @@ Spectator.describe "Login connection options" do
     outbound_key = Bytes.new(16, 0x33_u8)
     outbound_iv = Bytes.new(16, 0x44_u8)
     io = LoginOptionsIO.new
-    connection = Rosegold::Connection::Client.new(io, Rosegold::ProtocolState::LOGIN, 1073742175_u32)
+    connection = Rosegold::Connection::Client.new(io, Rosegold::ProtocolState::LOGIN, 778_u32)
     connection.apply_login_options(Rosegold::Serverbound::RawPacket.new(Bytes[5]), nil, {inbound_key, inbound_iv, outbound_key, outbound_iv})
     expect(io.output.to_slice).to eq(Bytes[1, 5])
     connection.send_packet(Rosegold::Serverbound::RawPacket.new(Bytes[7, 8]))
@@ -145,7 +145,7 @@ Spectator.describe "Login connection options" do
     key = Bytes.new(16, 0x55_u8)
     iv = Bytes.new(16, 0x66_u8)
     io = LoginOptionsIO.new
-    connection = Rosegold::Connection::Client.new(io, Rosegold::ProtocolState::LOGIN, 1073742175_u32)
+    connection = Rosegold::Connection::Client.new(io, Rosegold::ProtocolState::LOGIN, 778_u32)
     connection.apply_login_options(Rosegold::Serverbound::RawPacket.new(Bytes[5]), nil, {key, iv, key, iv})
     connection.apply_login_options(Rosegold::Serverbound::RawPacket.new(Bytes[3]), 0_u32)
     connection.send_packet(Rosegold::Serverbound::RawPacket.new(Bytes[7, 8]))
@@ -157,13 +157,13 @@ Spectator.describe "Login connection options" do
     expect(connection.read_raw_packet).to eq(Bytes[9, 10])
   end
 
-  it "keeps the all-version default on 26.3" do
-    expect(Rosegold::Client::SUPPORTED_PROTOCOLS).to contain(1073742175_u32)
-    expect(Rosegold::Client::LATEST_PROTOCOL).to eq(777_u32)
+  it "keeps the all-version default on 26.4" do
+    expect(Rosegold::Client::SUPPORTED_PROTOCOLS).to contain(778_u32)
+    expect(Rosegold::Client::LATEST_PROTOCOL).to eq(778_u32)
   end
 
-  it "negotiates prerelease keys and compression across coalesced frames" do
-    LoginOptionsClient.with_prerelease do
+  it "negotiates 26.4 keys and compression across coalesced frames" do
+    LoginOptionsClient.with_release do
       io = LoginOptionsIO.new
       version = Rosegold::Client.protocol_version
       client = LoginOptionsClient.new(io, version)
@@ -224,7 +224,7 @@ Spectator.describe "Login connection options" do
   end
 
   it "rejects option activation without a staged compression threshold" do
-    LoginOptionsClient.with_prerelease do
+    LoginOptionsClient.with_release do
       io = LoginOptionsIO.new
       client = LoginOptionsClient.new(io, Rosegold::Client.protocol_version)
       io.input.write(Bytes[2, 6, 2])

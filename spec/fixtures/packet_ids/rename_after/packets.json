@@ -1,0 +1,7 @@
+{
+  "handshake": {"serverbound": {}},
+  "status": {"clientbound": {}, "serverbound": {}},
+  "login": {"clientbound": {"minecraft:key": {"protocol_id": 1}, "minecraft:setup_compression": {"protocol_id": 3}, "minecraft:unreviewed": {"protocol_id": 0}}, "serverbound": {}},
+  "configuration": {"clientbound": {}, "serverbound": {}},
+  "play": {"clientbound": {}, "serverbound": {}}
+}

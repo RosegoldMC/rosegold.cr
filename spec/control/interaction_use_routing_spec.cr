@@ -109,6 +109,27 @@ Spectator.describe "Interaction use routing" do
     packets.first.as(Rosegold::Serverbound::PlayerBlockPlacement)
   end
 
+  sample [777_u32, 778_u32] do |protocol|
+    it "falls through cooled entity interactions only from 26.4 onward" do
+      Rosegold::Client.protocol_version = protocol
+      hold("apple", main)
+      hold("shield", off)
+      cool("apple")
+      cool("shield")
+      spawn_target("cow")
+      swings.clear
+
+      tap(nil)
+
+      expected = protocol >= 778_u32 ? [main, off] : [main]
+      expect(packets.select(Rosegold::Serverbound::InteractEntity).map(&.hand)).to eq(expected)
+      expected_uses = protocol >= 778_u32 ? [main, off] : [] of Rosegold::Hand
+      expect(packets.select(Rosegold::Serverbound::UseItem).map(&.hand)).to eq(expected_uses)
+      expect(input.use_release_pending?).to be_false
+      expect(swings.empty?).to eq(protocol >= 778_u32)
+    end
+  end
+
   sample Rosegold::Client::SUPPORTED_PROTOCOLS do |protocol|
     it "predicts button success before sending use and swings only once" do
       Rosegold::Client.protocol_version = protocol

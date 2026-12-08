@@ -28,11 +28,11 @@ From the Rosegold repository, replacing the paths and labels with the actual ext
 
 ```sh
 crystal run script/version_audit.cr -- \
-  --from-version 26.3 --to-version 26.4-pre-1 \
+  --from-version 26.3 --to-version 26.4 \
   /path/to/baseline/reports /path/to/target/reports > audit.md
 
 crystal run script/version_audit.cr -- \
-  --from-version 26.3 --to-version 26.4-pre-1 --format json \
+  --from-version 26.3 --to-version 26.4 --format json \
   /path/to/baseline/reports /path/to/target/reports > audit.json
 ```
 
@@ -67,7 +67,40 @@ Use the report to organize the remaining work:
 4. Coordinate `src/rosegold/versions.cr`, exact-version entrypoints, README claims, and `.github/workflows/ci.yml` with slim-build coverage. Do not promote support based on this audit alone.
 5. Run focused offline specs and the affected exact-version slim builds. Then run the live integration version matrix from CI against the corresponding servers. Offline checks, compilation, CI, and live behavior are separate evidence.
 
-The first real comparison for issue [#416](https://github.com/RosegoldMC/rosegold.cr/issues/416) is intended to cover the 26.4 prerelease update. A real run still requires complete extracted input directories; the checked-in fixtures are synthetic and cannot supply that evidence.
+## Check packet mappings
+
+The packet tool loads the same packet classes as the default build. It reads vanilla `packets.json` offline and never edits mappings:
+
+```sh
+crystal run script/packet_ids.cr -- \
+  --from-protocol 777 --from-reports /path/to/26.3/reports \
+  --to-protocol 778 --to-reports /path/to/26.4/reports
+
+crystal run script/packet_ids.cr -- \
+  --check 777 --reports /path/to/26.3/reports \
+  --check 778 --reports /path/to/26.4/reports
+```
+
+Proposals match resource names within the same state and direction. Review the unmatched names, new unimplemented packets, and classes missing a baseline mapping. A failed proposal emits no partial output. The check exits nonzero for absent IDs or unreviewed name changes between supplied protocols. When a class maps one supplied protocol but omits another, the check follows its scoped resource name into the other report: an existing packet fails as `MISSING`; an absent packet gets a version-only note. Its class-specific rename table applies the 26.4 login renames on the correct side of protocol 778, including these coverage checks. It also checks the spectate forwarding table, shared by the raw relay. A single report cannot detect two classes swapped onto valid IDs; supply both versions. These checks do not verify packet bodies, and packet ID changes still need approval.
+
+Check the runtime data component tables against vanilla `registries.json` separately:
+
+```sh
+crystal run script/packet_ids.cr -- --registries \
+  --check 777 --reports /path/to/26.3/reports \
+  --check 778 --reports /path/to/26.4/reports
+```
+
+`--registries` replaces the packet check and requires check mode. It compares every ID and namespaced name in `DataComponentTypes::PROTOCOL_MAP` with `minecraft:data_component_type`, failing on missing, extra or swapped entries. It does not check component payload codecs or menu IDs, and never edits the tables.
+
+`spec/tooling/version_claims_spec.cr` keeps enabled versions, exact-version entrypoints, CI coverage and README claims together, and checks the latest-stable default.
+
+## Promote a prerelease
+
+1. Extract fresh reports for the release and compare them with the supported prerelease. Confirm its protocol number and review changed codecs and gameplay against release source even when reports match.
+2. Promote the minecraft-data directory and regenerate its version metadata. Replace the prerelease protocol key and version label in Rosegold, rename its entrypoint and specs, and update CI, README and the test server default. Keep the generic prerelease fallback logic.
+3. Turn prerelease-only behavior gates into release thresholds where later protocols inherit the format. Recheck exact protocol tables and cryptographic vectors, whose inputs include the protocol number. Remove prerelease-specific support claims.
+4. Run the packet check with both versions' reports, version consistency specs and the normal offline/slim checks. Run the release's live integration matrix separately in CI.
 
 ## Tool verification
 

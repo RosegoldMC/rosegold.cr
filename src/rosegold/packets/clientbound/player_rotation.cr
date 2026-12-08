@@ -6,13 +6,13 @@ class Rosegold::Clientbound::PlayerRotation < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-           772_u32 => 0x42_u32, # MC 1.21.8
-           774_u32 => 0x47_u32, # MC 1.21.11
-           773_u32 => 0x47_u32, # MC 1.21.9
-           775_u32 => 0x49_u32, # MC 26.1
-           776_u32 => 0x49_u32, # MC 26.2
-           777_u32 => 0x4A_u32,
-    1073742175_u32 => 0x4B_u32,
+    772_u32 => 0x42_u32, # MC 1.21.8
+    774_u32 => 0x47_u32, # MC 1.21.11
+    773_u32 => 0x47_u32, # MC 1.21.9
+    775_u32 => 0x49_u32, # MC 26.1
+    776_u32 => 0x49_u32, # MC 26.2
+    777_u32 => 0x4A_u32,
+    778_u32 => 0x4B_u32,
   })
 
   property \

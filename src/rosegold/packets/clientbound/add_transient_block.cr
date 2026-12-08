@@ -5,7 +5,7 @@ class Rosegold::Clientbound::AddTransientBlock < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   class_getter state = ProtocolState::PLAY
-  packet_ids({777_u32 => 0x25_u32, 1073742175_u32 => 0x26_u32})
+  packet_ids({777_u32 => 0x25_u32, 778_u32 => 0x26_u32})
 
   property location : Vec3i
   property block_state : UInt32
