@@ -15,7 +15,7 @@ module Rosegold::Spectate::SneakCamera
   end
 
   private def send_spectator_scale(scale : Float64)
-    pkt_id = Server::UNIMPLEMENTED_FORWARDED["update_attributes"][protocol_version]?
+    pkt_id = Server.raw_packet_id("update_attributes", protocol_version)
     attribute_id = Rosegold::AttributeIds.for(protocol_version).try(&.scale)
     unless pkt_id && attribute_id
       Log.debug { "Sneak camera scale unsupported for protocol #{protocol_version}" }
