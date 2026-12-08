@@ -1,0 +1,10 @@
+{
+  "handshake": {"serverbound": {}},
+  "status": {"clientbound": {}, "serverbound": {}},
+  "login": {"clientbound": {}, "serverbound": {}},
+  "configuration": {"clientbound": {}, "serverbound": {}},
+  "play": {
+    "clientbound": {"minecraft:keep": {"protocol_id": 0}, "minecraft:removed": {"protocol_id": 1}},
+    "serverbound": {"minecraft:keep": {"protocol_id": 0}}
+  }
+}

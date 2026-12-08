@@ -1,8 +1,8 @@
 require "../../support/protocol_selection"
 
-Spectator.describe "26.4-pre-3 gameplay wire changes" do
+Spectator.describe "26.4 gameplay wire changes" do
   it "decodes PLAY Login without a seed or debug flag and sets the local player ID" do
-    SpecSupport::ProtocolSelection.with_protocol(1073742175_u32) do
+    SpecSupport::ProtocolSelection.with_protocol(778_u32) do
       payload = ("0000002a0101136d696e6563726166743a6f766572776f726c64140806000100" +
                  "02136d696e6563726166743a6f766572776f726c6401000100073f0100").hexbytes
       io = Minecraft::IO::Memory.new(payload + Bytes[0x7E])
@@ -31,7 +31,7 @@ Spectator.describe "26.4-pre-3 gameplay wire changes" do
   end
 
   it "decodes the offset previous mode and trailing data flags in Respawn" do
-    SpecSupport::ProtocolSelection.with_protocol(1073742175_u32) do
+    SpecSupport::ProtocolSelection.with_protocol(778_u32) do
       payload = ("01146d696e6563726166743a7468655f6e657468657203020001" +
                  "136d696e6563726166743a6f766572776f726c64000000000000000082013f03").hexbytes
       io = Minecraft::IO::Memory.new(payload + Bytes[0x7E])
@@ -64,8 +64,8 @@ Spectator.describe "26.4-pre-3 gameplay wire changes" do
     end
   end
 
-  it "opens the jukebox, crafting and enchanting menus at their prerelease registry IDs" do
-    SpecSupport::ProtocolSelection.with_protocol(1073742175_u32) do
+  it "opens the jukebox, crafting and enchanting menus at their 26.4 registry IDs" do
+    SpecSupport::ProtocolSelection.with_protocol(778_u32) do
       client = Rosegold::Client.new("localhost")
       title = Rosegold::Chat.new("Test")
       jukebox = Rosegold::MenuFactory.create(client, 1_u8, title, 8_u32)
@@ -84,12 +84,12 @@ Spectator.describe "26.4-pre-3 gameplay wire changes" do
     end
   end
 
-  it "shifts swap hands after cancel use without shifting release use on the prerelease" do
+  it "shifts swap hands after cancel use without shifting release use on 26.4" do
     action = Rosegold::Serverbound::PlayerAction
     {
-             772_u32 => {0x28_u32, 5_u32, 6_u32},
-             777_u32 => {0x29_u32, 6_u32, 7_u32},
-      1073742175_u32 => {0x29_u32, 6_u32, 8_u32},
+      772_u32 => {0x28_u32, 5_u32, 6_u32},
+      777_u32 => {0x29_u32, 6_u32, 7_u32},
+      778_u32 => {0x29_u32, 6_u32, 8_u32},
     }.each do |protocol, (packet_id, release_id, swap_id)|
       SpecSupport::ProtocolSelection.with_protocol(protocol) do
         release = Minecraft::IO::Memory.new(action.new(:finish_using_hand).write)
@@ -103,7 +103,7 @@ Spectator.describe "26.4-pre-3 gameplay wire changes" do
   end
 
   it "preserves the flag before the relative steps and leaves rotation aligned" do
-    SpecSupport::ProtocolSelection.with_protocol(1073742175_u32) do
+    SpecSupport::ProtocolSelection.with_protocol(778_u32) do
       payload = "2a0501021000f800000005000008001000".hexbytes
       with_angles = payload + Bytes[0x40, 0x20]
       io = Minecraft::IO::Memory.new(with_angles + Bytes[0x7E])

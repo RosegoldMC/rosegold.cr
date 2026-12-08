@@ -3,13 +3,13 @@ require "../../../minecraft/entity_movement"
 class Rosegold::Clientbound::EntityPositionAndRotation < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-           772_u32 => 0x2F_u32, # MC 1.21.8
-           774_u32 => 0x34_u32, # MC 1.21.11
-           773_u32 => 0x34_u32, # MC 1.21.9
-           775_u32 => 0x36_u32, # MC 26.1
-           776_u32 => 0x36_u32, # MC 26.2
-           777_u32 => 0x37_u32,
-    1073742175_u32 => 0x38_u32,
+    772_u32 => 0x2F_u32, # MC 1.21.8
+    774_u32 => 0x34_u32, # MC 1.21.11
+    773_u32 => 0x34_u32, # MC 1.21.9
+    775_u32 => 0x36_u32, # MC 26.1
+    776_u32 => 0x36_u32, # MC 26.2
+    777_u32 => 0x37_u32,
+    778_u32 => 0x38_u32,
   })
 
   property \
@@ -39,7 +39,7 @@ class Rosegold::Clientbound::EntityPositionAndRotation < Rosegold::Clientbound::
     entity_id = packet.read_var_int.to_u64
     if Client.protocol_version >= 777_u32
       properties = packet.read_var_int
-      delta = Minecraft::EntityMovement::VecDelta.read(packet, properties >> 1, includes_start_immediately: Client.protocol_version == 1073742175_u32)
+      delta = Minecraft::EntityMovement::VecDelta.read(packet, properties >> 1, includes_start_immediately: Client.protocol_version >= 778_u32)
       yaw = packet.read_angle256_deg
       pitch = packet.read_angle256_deg
       return self.new(entity_id, delta, yaw, pitch, (properties & 1) != 0)
@@ -62,7 +62,7 @@ class Rosegold::Clientbound::EntityPositionAndRotation < Rosegold::Clientbound::
       if Client.protocol_version >= 777_u32
         delta = position_delta || Minecraft::EntityMovement::VecDelta.new(delta_x, delta_y, delta_z)
         buffer.write (delta.step_count << 1) | (on_ground? ? 1_u32 : 0_u32)
-        delta.write(buffer, includes_start_immediately: Client.protocol_version == 1073742175_u32)
+        delta.write(buffer, includes_start_immediately: Client.protocol_version >= 778_u32)
         buffer.write_angle256_deg yaw
         buffer.write_angle256_deg pitch
         next

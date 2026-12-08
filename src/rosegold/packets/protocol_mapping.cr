@@ -6,6 +6,8 @@ require "../versions"
 module Rosegold::Packets::ProtocolMapping
   # Macro to define protocol-specific packet IDs for a packet class
   # Usage: packet_ids({758 => 0x00, 767 => 0x01, 771 => 0x01})
+  # Handshake and status packets, whose IDs never change, may pass one ID for
+  # every enabled protocol: packet_ids(0x00_u32)
   #
   # Only ENABLED protocols (see versions.cr) are kept in PROTOCOL_PACKET_IDS,
   # so disabled versions never get registered.
@@ -16,10 +18,14 @@ module Rosegold::Packets::ProtocolMapping
     {% enabled = Rosegold::ENABLED_PROTOCOLS.keys %}
     {% kept_keys = [] of NumberLiteral %}
     {% kept_values = [] of NumberLiteral %}
-    {% for k, v in mappings %}
-      {% is_enabled = false %}
-      {% for ek in enabled %}{% if !(k > ek) && !(k < ek) %}{% is_enabled = true %}{% end %}{% end %}
-      {% if is_enabled %}{% kept_keys << k %}{% kept_values << v %}{% end %}
+    {% if mappings.is_a?(NumberLiteral) %}
+      {% for ek in enabled %}{% kept_keys << "#{ek}_u32".id %}{% kept_values << mappings %}{% end %}
+    {% else %}
+      {% for k, v in mappings %}
+        {% is_enabled = false %}
+        {% for ek in enabled %}{% if !(k > ek) && !(k < ek) %}{% is_enabled = true %}{% end %}{% end %}
+        {% if is_enabled %}{% kept_keys << k %}{% kept_values << v %}{% end %}
+      {% end %}
     {% end %}
 
     # A slim build may filter out every entry (e.g. a 775-only packet in a

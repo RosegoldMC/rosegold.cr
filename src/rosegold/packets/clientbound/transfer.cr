@@ -3,7 +3,7 @@ require "../packet"
 module Rosegold::Clientbound::TransferProperties
   def self.read(packet) : Hash(String, String)
     properties = {} of String => String
-    if Client.protocol_version == 1073742175_u32
+    if Client.protocol_version >= 778_u32
       packet.read_var_int.times do
         key = packet.read_var_string
         properties[key] = packet.read_var_string
@@ -13,7 +13,7 @@ module Rosegold::Clientbound::TransferProperties
   end
 
   def self.write(packet, properties : Hash(String, String)) : Nil
-    return unless Client.protocol_version == 1073742175_u32
+    return unless Client.protocol_version >= 778_u32
 
     packet.write properties.size
     properties.each do |key, value|
@@ -27,13 +27,13 @@ class Rosegold::Clientbound::Transfer < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-           772_u32 => 0x0B_u32, # MC 1.21.8
-           774_u32 => 0x0B_u32, # MC 1.21.11
-           773_u32 => 0x0B_u32, # MC 1.21.9
-           775_u32 => 0x0B_u32, # MC 26.1
-           776_u32 => 0x0B_u32, # MC 26.2
-           777_u32 => 0x0C_u32,
-    1073742175_u32 => 0x0C_u32,
+    772_u32 => 0x0B_u32, # MC 1.21.8
+    774_u32 => 0x0B_u32, # MC 1.21.11
+    773_u32 => 0x0B_u32, # MC 1.21.9
+    775_u32 => 0x0B_u32, # MC 26.1
+    776_u32 => 0x0B_u32, # MC 26.2
+    777_u32 => 0x0C_u32,
+    778_u32 => 0x0C_u32,
   })
 
   class_getter state = ProtocolState::CONFIGURATION
@@ -78,12 +78,13 @@ class Rosegold::Clientbound::PlayTransfer < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-           772_u32 => 0x7A_u32, # MC 1.21.8
-           774_u32 => 0x7F_u32, # MC 1.21.11
-           773_u32 => 0x7F_u32, # MC 1.21.9
-           775_u32 => 0x81_u32, # MC 26.1
-           776_u32 => 0x81_u32, # MC 26.2,
-    1073742175_u32 => 0x85_u32,
+    772_u32 => 0x7A_u32, # MC 1.21.8
+    774_u32 => 0x7F_u32, # MC 1.21.11
+    773_u32 => 0x7F_u32, # MC 1.21.9
+    775_u32 => 0x81_u32, # MC 26.1
+    776_u32 => 0x81_u32, # MC 26.2,
+    777_u32 => 0x84_u32, # MC 26.3
+    778_u32 => 0x85_u32,
   })
 
   class_getter state = ProtocolState::PLAY

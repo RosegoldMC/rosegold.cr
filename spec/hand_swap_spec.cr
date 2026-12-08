@@ -75,9 +75,9 @@ Spectator.describe "Rosegold::Bot#swap_hands" do
     action = Minecraft::IO::Memory.new(Bytes.new(action_size).tap { |bytes| frame.read_fully(bytes) })
     expect(action.read_var_int).to eq(Rosegold::Serverbound::PlayerAction.packet_id_for_protocol(Rosegold::Client.protocol_version))
     expected_swap_action = case Rosegold::Client.protocol_version
-                           when 1073742175_u32 then 8_u32
-                           when        777_u32 then 7_u32
-                           else                     6_u32
+                           when 778_u32 then 8_u32
+                           when 777_u32 then 7_u32
+                           else              6_u32
                            end
     expect(action.read_var_int).to eq(expected_swap_action)
   end

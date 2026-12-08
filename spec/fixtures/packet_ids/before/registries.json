@@ -1,0 +1,8 @@
+{
+  "minecraft:data_component_type": {
+    "entries": {
+      "minecraft:custom_data": {"protocol_id": 0},
+      "minecraft:max_stack_size": {"protocol_id": 1}
+    }
+  }
+}

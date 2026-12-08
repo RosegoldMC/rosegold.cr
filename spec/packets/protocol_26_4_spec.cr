@@ -1,6 +1,6 @@
 require "../spec_helper"
 
-class PrereleaseMotionSpecClient < Rosegold::Client
+class Protocol264MotionSpecClient < Rosegold::Client
   def initialize
     super("localhost")
     self.current_protocol_state = Rosegold::ProtocolState::PLAY
@@ -20,8 +20,8 @@ class PrereleaseMotionSpecClient < Rosegold::Client
     physics
   end
 
-  def self.detect_prerelease
-    Rosegold::Client.detected_protocol_version = 1073742175_u32
+  def self.detect_release(version : UInt32 = 778_u32)
+    Rosegold::Client.detected_protocol_version = version
   end
 
   def send_packet!(packet : Rosegold::Serverbound::Packet)
@@ -32,7 +32,7 @@ class PrereleaseMotionSpecClient < Rosegold::Client
   end
 end
 
-private class PrereleaseSpectateSpecConnection < Rosegold::Spectate::Connection
+private class Protocol264SpectateSpecConnection < Rosegold::Spectate::Connection
   getter sent = [] of Rosegold::Clientbound::Packet
 
   def start_relay
@@ -57,7 +57,7 @@ end
 
 Spectator.describe "Queued player motion" do
   it "resolves a relative correction after queued absolute motion and clears impulses on world reset" do
-    client = PrereleaseMotionSpecClient.new
+    client = Protocol264MotionSpecClient.new
     client.movement.pending_velocity = Rosegold::Vec3d.new(0.5, 1.0, 3.0)
     Rosegold::Clientbound::AddEntityMotion.new(42_u64, Rosegold::Vec3d.new(0.25, 0.5, 1.0)).callback(client)
     correction = Rosegold::Clientbound::SynchronizePlayerPosition.new(8.0, 5.0, 8.0, 0.0_f32, 0.0_f32, 0x60, 1_u32, 0.25, 0.5, 2.0)
@@ -72,7 +72,7 @@ Spectator.describe "Queued player motion" do
   end
 
   it "rotates a queued X impulse into Z for a west-facing correction without applying it twice" do
-    client = PrereleaseMotionSpecClient.new
+    client = Protocol264MotionSpecClient.new
     client.player.look = Rosegold::Look::SOUTH
     Rosegold::Clientbound::AddEntityMotion.new(42_u64, Rosegold::Vec3d.new(1.0, 0.0, 0.0)).callback(client)
     correction = Rosegold::Clientbound::SynchronizePlayerPosition.new(8.0, 5.0, 8.0, 90.0_f32, 0.0_f32, 0x1e0, 1_u32)
@@ -89,7 +89,7 @@ Spectator.describe "Queued player motion" do
   end
 
   it "rotates by clamped pitch before yaw and adds only the selected components" do
-    client = PrereleaseMotionSpecClient.new
+    client = Protocol264MotionSpecClient.new
     client.player.look = Rosegold::Look::SOUTH
     client.movement.pending_velocity = Rosegold::Vec3d.new(0.0, 1.0, 0.0)
     correction = Rosegold::Clientbound::SynchronizePlayerPosition.new(8.0, 5.0, 8.0, 90.0_f32, 120.0_f32, 0x160, 1_u32, 0.25, 1.0, 2.5)
@@ -102,17 +102,17 @@ Spectator.describe "Queued player motion" do
   end
 end
 
-Spectator.describe "Minecraft 26.4-pre-3 game protocol" do
-  before_each { Rosegold::Client.protocol_version = 1073742175_u32 }
+Spectator.describe "Minecraft 26.4 game protocol" do
+  before_each { Rosegold::Client.protocol_version = 778_u32 }
   after_each { Rosegold::Client.reset_protocol_version! }
 
   it "dispatches commands and motion in the source-defined states" do
     config = Rosegold::ProtocolState::CONFIGURATION
     play = Rosegold::ProtocolState::PLAY
-    expect(config.get_clientbound_packet(0x15_u32, 1073742175_u32)).to eq(Rosegold::Clientbound::ConfigurationCommands)
-    expect(play.get_clientbound_packet(0x02_u32, 1073742175_u32)).to eq(Rosegold::Clientbound::AddEntityMotion)
-    expect(play.get_clientbound_packet(0x24_u32, 1073742175_u32)).to eq(Rosegold::Clientbound::EntityPositionSync)
-    expect(play.get_serverbound_packet(0x42_u32, 1073742175_u32)).to eq(Rosegold::Serverbound::PlayerBlockPlacement)
+    expect(config.get_clientbound_packet(0x15_u32, 778_u32)).to eq(Rosegold::Clientbound::ConfigurationCommands)
+    expect(play.get_clientbound_packet(0x02_u32, 778_u32)).to eq(Rosegold::Clientbound::AddEntityMotion)
+    expect(play.get_clientbound_packet(0x24_u32, 778_u32)).to eq(Rosegold::Clientbound::EntityPositionSync)
+    expect(play.get_serverbound_packet(0x42_u32, 778_u32)).to eq(Rosegold::Serverbound::PlayerBlockPlacement)
     expect(play.get_clientbound_packet(0x23_u32, 777_u32)).to eq(Rosegold::Clientbound::EntityPositionSync)
   end
 
@@ -174,7 +174,7 @@ Spectator.describe "Minecraft 26.4-pre-3 game protocol" do
   end
 
   it "applies the last absolute velocity followed by each later impulse" do
-    client = PrereleaseMotionSpecClient.new
+    client = Protocol264MotionSpecClient.new
     packet = Rosegold::Clientbound::AddEntityMotion
     packet.new(42_u64, Rosegold::Vec3d.new(-4.0, 0.0, 0.0)).callback(client)
     client.movement.pending_velocity = Rosegold::Vec3d.new(0.5, 0.0, 0.0)
@@ -209,7 +209,7 @@ Spectator.describe "Minecraft 26.4-pre-3 game protocol" do
   end
 
   it "relays the shifted game packets, not the configuration Commands ID" do
-    forwarded = Rosegold::Spectate::Server.forwarded_packets(1073742175_u32)
+    forwarded = Rosegold::Spectate::Server.forwarded_packets(778_u32)
     expect(forwarded[0x02_u32]).to eq("AddEntityMotion")
     expect(forwarded[0x11_u32]).to eq("commands")
     expect(forwarded[0x66_u32]).to eq("set_entity_data")
@@ -218,12 +218,12 @@ Spectator.describe "Minecraft 26.4-pre-3 game protocol" do
   end
 
   it "filters CONFIGURATION packets out of PLAY relays and sends command updates separately" do
-    bot = PrereleaseMotionSpecClient.new
+    bot = Protocol264MotionSpecClient.new
     server = Rosegold::Spectate::Server.new
     server.attach_client(bot)
     tcp = TCPServer.new("127.0.0.1", 0)
     socket = TCPSocket.new("127.0.0.1", tcp.local_address.port)
-    connection = PrereleaseSpectateSpecConnection.new(tcp.accept, server)
+    connection = Protocol264SpectateSpecConnection.new(tcp.accept, server)
     connection.start_relay
 
     update = Bytes[0x15, 0x01, 0x00, 0x00]
@@ -243,13 +243,13 @@ Spectator.describe "Minecraft 26.4-pre-3 game protocol" do
     server.try(&.detach_client)
   end
 
-  it "closes a stable lobby connection before sending any prerelease packet" do
-    bot = PrereleaseMotionSpecClient.new
+  it "closes a 26.3 lobby connection before sending any 26.4 packet" do
+    bot = Protocol264MotionSpecClient.new
     server = Rosegold::Spectate::Server.new
     server.attach_client(bot)
     tcp = TCPServer.new("127.0.0.1", 0)
     socket = TCPSocket.new("127.0.0.1", tcp.local_address.port)
-    connection = PrereleaseSpectateSpecConnection.new(tcp.accept, server)
+    connection = Protocol264SpectateSpecConnection.new(tcp.accept, server)
 
     connection.join_from_lobby(777_u32)
 
@@ -262,13 +262,14 @@ Spectator.describe "Minecraft 26.4-pre-3 game protocol" do
     server.try(&.detach_client)
   end
 
-  it "does not use the stable command packet ID after negotiating the prerelease" do
+  it "does not use the 26.3 command packet ID after negotiating 26.4" do
     Rosegold::Client.reset_protocol_version!
+    Protocol264MotionSpecClient.detect_release(777_u32)
     bot = Rosegold::Client.new("localhost")
     server = Rosegold::Spectate::Server.new
     server.attach_client(bot)
 
-    PrereleaseMotionSpecClient.detect_prerelease
+    Protocol264MotionSpecClient.detect_release
     bot.current_protocol_state = Rosegold::ProtocolState::PLAY
     suggestions = Bytes[0x10, 0x01]
     bot.emit_event(Rosegold::Event::RawPacket.new(suggestions))

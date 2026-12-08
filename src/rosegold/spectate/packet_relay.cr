@@ -6,12 +6,8 @@ module Rosegold::Spectate::PacketRelay
   private def self_targeted_packet_ids(protocol : UInt32) : Set(UInt32)
     ids = Set(UInt32).new
     # Raw packets
-    {
-      {772_u32 => 0x5C_u32, 774_u32 => 0x61_u32, 775_u32 => 0x63_u32, 777_u32 => 0x65_u32, 1073742175_u32 => 0x66_u32}, # set_entity_data
-      {772_u32 => 0x5E_u32, 774_u32 => 0x63_u32, 775_u32 => 0x65_u32, 777_u32 => 0x67_u32, 1073742175_u32 => 0x68_u32}, # set_entity_motion
-      {772_u32 => 0x7C_u32, 774_u32 => 0x81_u32, 775_u32 => 0x83_u32, 777_u32 => 0x86_u32, 1073742175_u32 => 0x87_u32}, # update_attributes
-    }.each do |id_map|
-      id_map.merge({773_u32 => id_map[774_u32], 776_u32 => id_map[775_u32]})[protocol]?.try { |id| ids << id }
+    {"set_entity_data", "set_entity_motion", "update_attributes"}.each do |name|
+      Server::UNIMPLEMENTED_FORWARDED[name][protocol]?.try { |id| ids << id }
     end
     # Crystal-class packets also forwarded as raw. EntityEffect/RemoveEntityEffect
     # carry entity_id as a VarInt in every supported protocol, so always remap.

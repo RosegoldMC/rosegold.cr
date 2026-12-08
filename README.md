@@ -192,9 +192,9 @@ require "rosegold"       # all supported versions, auto-detect
 require "rosegold/26.3"  # one protocol, smaller binary, no status ping
 ```
 
-Use a version-specific entrypoint only when the target server is known. Available entrypoints are `1.21.8`, `1.21.9`, `1.21.11`, `26.1`, `26.2`, `26.3`, and `26.4-pre-3`.
+Use a version-specific entrypoint only when the target server is known. Available entrypoints are `1.21.8`, `1.21.9`, `1.21.11`, `26.1`, `26.2`, `26.3`, and `26.4`.
 
-Prerelease support is pinned to `26.4-pre-3` (protocol `1073742175`). Use `require "rosegold/26.4-pre-3"` for that version; there is no `26.4` alias. The default build detects this prerelease, but keeps the latest supported stable protocol as its fallback.
+When the server protocol is unsupported, the default build falls back to the latest enabled stable version.
 
 ## What you can build
 

@@ -49,19 +49,19 @@ Spectator.describe Rosegold::Auth::SessionKeyExchange do
     expect(ciphertext.to_slice.hexstring).to eq("2c39ccae638cd7d59d0817df43372232668818bcebb7dfeef10fdd")
   end
 
-  it "matches the independent 26.4-pre-3 session transcript" do
-    keys = SessionKeyExchangeSpec.client_keys(protocol: 1073742175)
-    expect(keys.inbound_key.hexstring).to eq("4fd61ab98f43ab446d50e23c29b8c1df")
-    expect(keys.outbound_key.hexstring).to eq("1ead3fc9f50da6db8bbbf81702cfa423")
+  it "matches the independent 26.4 session transcript" do
+    keys = SessionKeyExchangeSpec.client_keys(protocol: 778)
+    expect(keys.inbound_key.hexstring).to eq("0b4c18f9ceb4723c4857ed367a4fe2f2")
+    expect(keys.outbound_key.hexstring).to eq("691e8f5f52be3920cbcad413254ae2b3")
     expect(keys.authentication_digest).to eq("UBJ1BHLR298S7KQ073QBHVS1C7AI9D95GM5DP25P")
-    expect(keys.integrity_digest.hexstring).to eq("3786f45e6b1080bb90bda2e504c399372eed7b6ec49e3ec7d2297faca4a11b4a")
-    expect(keys.inbound_iv.hexstring).to eq("7b7da244d2ff1e9e84a8aaa1aac4fbc8")
-    expect(keys.outbound_iv.hexstring).to eq("d14381f4982eb974c0e12c771fd7c359")
+    expect(keys.integrity_digest.hexstring).to eq("7df99b9bff101b2cb68dac6de8d05d2f783dd99919a41a7aca090eb0e21ade1c")
+    expect(keys.inbound_iv.hexstring).to eq("c6d0509c4355f06dee0cfa63c0ce32a0")
+    expect(keys.outbound_iv.hexstring).to eq("4d190ff650507e95206aeda72b6a76f9")
     cipher = OpenSSL::Cipher.new("AES-128-CFB8")
     cipher.encrypt
     cipher.key = keys.inbound_key
     cipher.iv = keys.inbound_iv
-    expect(cipher.update("Minecraft session vector\u0000é").hexstring).to eq("49480782fefd7e7f3d11a0535e27d0f923b70c340be19a987d4767")
+    expect(cipher.update("Minecraft session vector\u0000é").hexstring).to eq("02f3298eb0d3c743f6d5ad2d4b18322dfe2c8b4c0e68ef6c1557f9")
   end
 
   it "sign-extends a negative Java Arrays.hashCode seed when generating IVs" do

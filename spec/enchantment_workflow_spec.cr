@@ -48,6 +48,10 @@ class CancelledOpeningSpecBot < Rosegold::Bot
 end
 
 Spectator.describe Rosegold::EnchantmentWorkflow do
+  def enchantment_type_id
+    Rosegold::Client.protocol_version >= 778_u32 ? 14_u32 : 13_u32
+  end
+
   def opening_client
     client = Rosegold::EnchantmentWorkflowSpecClient.new("localhost", 25565,
       offline: {uuid: "00000000-0000-0000-0000-000000000000", username: "openingtest"})
@@ -93,7 +97,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
     expect { other_bot.enchant("book", option: 0) }
       .to raise_error(Exception, /cancelled enchantment table opening is still pending/)
 
-    Rosegold::Clientbound::OpenWindow.new(4_u32, 13_u32, Rosegold::Chat.new("Enchant")).callback(client)
+    Rosegold::Clientbound::OpenWindow.new(4_u32, enchantment_type_id, Rosegold::Chat.new("Enchant")).callback(client)
 
     expect(client.container_menu).to be(client.inventory_menu)
     expect(client.sent_packets.last.as(Rosegold::Serverbound::CloseWindow).window_id).to eq(4_u16)
@@ -114,7 +118,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
 
     acknowledge(client, client.sequence_counter + 1)
     expect(temporary_opening_handlers(client)).to eq(handlers)
-    Rosegold::Clientbound::OpenWindow.new(8_u32, 13_u32, Rosegold::Chat.new("Later")).callback(client)
+    Rosegold::Clientbound::OpenWindow.new(8_u32, enchantment_type_id, Rosegold::Chat.new("Later")).callback(client)
     expect(client.container_menu.id).to eq(8_u8)
     expect(client.sent_packets.any?(Rosegold::Serverbound::CloseWindow)).to be_false
   end
@@ -128,7 +132,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
     client.container_menu = replacement
     client.emit_event Rosegold::Event::ContainerOpened.new(0_u32, "Other", replacement)
     stale = Rosegold::EnchantmentMenu.new(client, 4_u8, Rosegold::Chat.new("Enchant"))
-    client.emit_event Rosegold::Event::ContainerOpened.new(13_u32, "Enchant", stale)
+    client.emit_event Rosegold::Event::ContainerOpened.new(enchantment_type_id, "Enchant", stale)
 
     expect(client.container_menu).to be(replacement)
     expect(client.sent_packets.any?(Rosegold::Serverbound::CloseWindow)).to be_false
@@ -146,7 +150,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
 
     replacement = Rosegold::EnchantmentMenu.new(client, 8_u8, Rosegold::Chat.new("Later"))
     client.container_menu = replacement
-    client.emit_event Rosegold::Event::ContainerOpened.new(13_u32, "Later", replacement)
+    client.emit_event Rosegold::Event::ContainerOpened.new(enchantment_type_id, "Later", replacement)
     expect(client.container_menu).to be(replacement)
     expect(client.sent_packets.any?(Rosegold::Serverbound::CloseWindow)).to be_false
   end
@@ -161,7 +165,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
     expect(client.sequence_counter).to eq(0)
     expect(client.sent_packets.select(Rosegold::Serverbound::PlayerBlockPlacement)).to be_empty
     expect(temporary_opening_handlers(client)).to eq(handlers)
-    Rosegold::Clientbound::OpenWindow.new(8_u32, 13_u32, Rosegold::Chat.new("Later")).callback(client)
+    Rosegold::Clientbound::OpenWindow.new(8_u32, enchantment_type_id, Rosegold::Chat.new("Later")).callback(client)
     expect(client.container_menu.id).to eq(8_u8)
     expect(client.sent_packets.any?(Rosegold::Serverbound::CloseWindow)).to be_false
   end
@@ -175,7 +179,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
   end
 
   def open_table(client, id : UInt32, title = "Enchant")
-    Rosegold::Clientbound::OpenWindow.new(id, 13_u32, Rosegold::Chat.new(title)).callback(client)
+    Rosegold::Clientbound::OpenWindow.new(id, enchantment_type_id, Rosegold::Chat.new(title)).callback(client)
     client.emit_event Rosegold::Clientbound::SetContainerContent.new(id, 1_u32,
       [] of Rosegold::WindowSlot, Rosegold::WindowSlot.new(-1, Rosegold::Slot.new))
     client.container_menu
@@ -230,7 +234,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
     client = opening_client
     bot = CancelledOpeningSpecBot.new(client)
     done = enchanting(bot)
-    Rosegold::Clientbound::OpenWindow.new(4_u32, 13_u32, Rosegold::Chat.new("Enchant")).callback(client)
+    Rosegold::Clientbound::OpenWindow.new(4_u32, enchantment_type_id, Rosegold::Chat.new("Enchant")).callback(client)
     table = client.container_menu
     client.manual_control.grant || fail("grant refused")
     expect(done.receive.try(&.message)).to match(/interrupted the enchantment/)
@@ -244,7 +248,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
       bot = CancelledOpeningSpecBot.new(client)
       done = enchanting(bot)
       if handed_back
-        Rosegold::Clientbound::OpenWindow.new(4_u32, 13_u32, Rosegold::Chat.new("Enchant")).callback(client)
+        Rosegold::Clientbound::OpenWindow.new(4_u32, enchantment_type_id, Rosegold::Chat.new("Enchant")).callback(client)
         client.manual_control.grant || fail("grant refused")
         hand_back client
         expect(done.receive.try(&.message)).to match(/interrupted the enchantment/)
@@ -367,7 +371,7 @@ Spectator.describe Rosegold::EnchantmentWorkflow do
 
     acknowledge(client, placement.sequence)
     expect(temporary_opening_handlers(client)).to eq(handlers)
-    Rosegold::Clientbound::OpenWindow.new(8_u32, 13_u32, Rosegold::Chat.new("Later")).callback(client)
+    Rosegold::Clientbound::OpenWindow.new(8_u32, enchantment_type_id, Rosegold::Chat.new("Later")).callback(client)
     expect(client.container_menu.id).to eq(8_u8)
     expect(client.sent_packets.any?(Rosegold::Serverbound::CloseWindow)).to be_false
   end

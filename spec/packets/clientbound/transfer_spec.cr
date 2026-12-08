@@ -1,6 +1,9 @@
 require "../../spec_helper"
 
 Spectator.describe Rosegold::Clientbound::Transfer do
+  before_each { Rosegold::Client.protocol_version = 772_u32 }
+  after_each { Rosegold::Client.reset_protocol_version! }
+
   it "uses correct packet ID for protocol 772" do
     expect(Rosegold::Clientbound::Transfer[772_u32]).to eq(0x0B_u8)
   end

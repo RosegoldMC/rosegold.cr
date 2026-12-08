@@ -94,7 +94,7 @@ Spectator.describe Rosegold::Particle do
       expect(list.pos).to eq(expected_list.size)
       expect(list.read_byte).to eq(0xA5_u8)
 
-      expect_prerelease_water_particles(registry) if protocol == 1073742175_u32
+      expect_water_particles_26_4(registry) if protocol >= 778_u32
     end
 
     it "captures every generated vibration source for protocol #{protocol}" do
@@ -130,7 +130,7 @@ Spectator.describe Rosegold::Particle do
     end
   end
 
-  private def expect_prerelease_water_particles(registry) : Nil
+  private def expect_water_particles_26_4(registry) : Nil
     expect(registry.particles[83].name).to eq("minecraft:current_down")
     expect(registry.particles[83].codec).to eq("water_current_down")
     expect_particle_capture(Bytes[0x53, 0xc0, 0x10, 0x00, 0x00], "current_down -2.25")

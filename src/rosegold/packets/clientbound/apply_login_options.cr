@@ -2,7 +2,7 @@ require "../packet"
 
 class Rosegold::Clientbound::ApplyLoginOptions < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
-  packet_ids({1073742175_u32 => 0x06_u32})
+  packet_ids({778_u32 => 0x06_u32})
   class_getter state = ProtocolState::LOGIN
 
   property options : UInt8

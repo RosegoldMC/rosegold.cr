@@ -4,10 +4,10 @@ require "../packet"
 class Rosegold::Clientbound::LowDiskSpaceWarning < Rosegold::Clientbound::Packet
   include Rosegold::Packets::ProtocolMapping
   packet_ids({
-           775_u32 => 0x32_u32, # MC 26.1
-           776_u32 => 0x32_u32, # MC 26.2
-           777_u32 => 0x33_u32,
-    1073742175_u32 => 0x34_u32,
+    775_u32 => 0x32_u32, # MC 26.1
+    776_u32 => 0x32_u32, # MC 26.2
+    777_u32 => 0x33_u32,
+    778_u32 => 0x34_u32,
   })
 
   def initialize; end

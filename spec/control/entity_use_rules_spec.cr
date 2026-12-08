@@ -1,5 +1,6 @@
 require "../spec_helper"
 require "../../src/rosegold/control/entity_use_rules"
+require "../support/protocol_selection"
 
 Spectator.describe Rosegold::EntityUseRules do
   alias Result = Rosegold::BlockUseRules::Result
@@ -105,8 +106,8 @@ Spectator.describe Rosegold::EntityUseRules do
     end
   end
 
-  it "passes both hands through a plain minecart while sneaking on 26.4-pre-3" do
-    Rosegold::Client.protocol_version = 1073742175_u32
+  it "passes both hands through a plain minecart while sneaking on 26.4" do
+    Rosegold::Client.protocol_version = 778_u32
     cart = entity("minecart")
     shield = item("shield")
 
@@ -115,6 +116,30 @@ Spectator.describe Rosegold::EntityUseRules do
     expect(evaluate(cart)).to eq(Result::Pass)
     expect(evaluate(cart, shield)).to eq(Result::Pass)
     expect(evaluate(entity("furnace_minecart"), shield)).to eq(Result::Unknown)
+  end
+
+  it "passes a cooled item on 26.4 without guessing the entity's normal result" do
+    Rosegold::Client.protocol_version = 778_u32
+    target = entity("cow")
+    held = item("shield")
+    expect(evaluate(target, held)).to eq(Result::Unknown)
+    expect(Rosegold::EntityUseRules.evaluate(player, target, held, cooled: true)).to eq(Result::Pass)
+
+    Rosegold::Client.protocol_version = 777_u32
+    expect(Rosegold::EntityUseRules.evaluate(player, target, held, cooled: true)).to eq(Result::Unknown)
+  end
+
+  it "does not claim source-backed results for an unreviewed later protocol" do
+    target = entity("player")
+    cart = entity("minecart")
+    player.sneaking = true
+    SpecSupport::ProtocolSelection.with_protocol(779_u32, explicit: false) do
+      expect(evaluate(target)).to eq(Result::Unknown)
+      expect(evaluate(cart)).to eq(Result::Unknown)
+      expect(Rosegold::EntityUseRules.evaluate(player, target, empty_hand, cooled: true)).to eq(Result::Unknown)
+      player.gamemode = 3_i8
+      expect(evaluate(target)).to eq(Result::Unknown)
+    end
   end
 
   it "succeeds on a furnace minecart even when sneaking, except while holding fuel" do

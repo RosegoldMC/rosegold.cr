@@ -69,7 +69,8 @@ class Rosegold::Interactions
     entity_id = entity.entity_id.to_u64
     player = client.player
     sneaking = player.sneaking?
-    result = EntityUseRules.evaluate(player, entity, hand_slot(hand))
+    slot = hand_slot(hand)
+    result = EntityUseRules.evaluate(player, entity, slot, cooled: client.item_on_cooldown?(slot))
     relative = (reached.intercept - entity.position).to_f32
     send_packet Serverbound::InteractEntity.new(entity_id, :interact_at, relative.x, relative.y, relative.z, hand, sneaking)
     return false unless use_current?(revision)

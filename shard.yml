@@ -1,5 +1,5 @@
 name: rosegold
-version: 0.11.1
+version: 0.12.0
 
 authors:
   - grepsedawk <grepsedawk@users.noreply.github.com>
@@ -13,10 +13,10 @@ dependencies:
     github: luckyframework/habitat
   minecraft-data:
     github: rosegoldmc/minecraft-data.cr
-    commit: 27900cc0ded25f1056d439b3bf5e41676dc0b66f
+    version: ~> 0.3.0
   openssl_ext:
     github: spider-gazelle/openssl_ext
-    version: ~> 2.0
+    version: ~> 2.9
 
 development_dependencies:
   ameba:

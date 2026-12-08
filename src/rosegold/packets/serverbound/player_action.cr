@@ -4,13 +4,13 @@ class Rosegold::Serverbound::PlayerAction < Rosegold::Serverbound::Packet
   include Rosegold::Packets::ProtocolMapping
 
   packet_ids({
-           772_u32 => 0x28_u32, # MC 1.21.8
-           774_u32 => 0x28_u32, # MC 1.21.11
-           773_u32 => 0x28_u32, # MC 1.21.9
-           775_u32 => 0x29_u32, # MC 26.1
-           776_u32 => 0x29_u32, # MC 26.2
-           777_u32 => 0x29_u32,
-    1073742175_u32 => 0x29_u32,
+    772_u32 => 0x28_u32, # MC 1.21.8
+    774_u32 => 0x28_u32, # MC 1.21.11
+    773_u32 => 0x28_u32, # MC 1.21.9
+    775_u32 => 0x29_u32, # MC 26.1
+    776_u32 => 0x29_u32, # MC 26.2
+    777_u32 => 0x29_u32,
+    778_u32 => 0x29_u32,
   })
 
   enum Status
@@ -36,7 +36,7 @@ class Rosegold::Serverbound::PlayerAction < Rosegold::Serverbound::Packet
       wire_status = if status.change_destroy_direction?
                       raise ArgumentError.new("ChangeDestroyDirection requires protocol 777 or later") if Client.protocol_version < 777_u32
                       1
-                    elsif Client.protocol_version == 1073742175_u32 && status.swap_hands?
+                    elsif Client.protocol_version >= 778_u32 && status.swap_hands?
                       8 # CancelUseItem precedes SwapHands on this protocol.
                     elsif Client.protocol_version >= 777_u32 && !status.start?
                       status.value + 1

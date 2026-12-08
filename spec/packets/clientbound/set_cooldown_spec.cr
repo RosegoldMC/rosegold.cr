@@ -19,7 +19,7 @@ Spectator.describe Rosegold::Clientbound::SetCooldown do
 
   it "registers the vanilla PLAY packet ID on each enabled protocol" do
     protocols.each do |protocol|
-      id = protocol == 1073742175_u32 ? 0x17_u32 : 0x16_u32
+      id = protocol >= 778_u32 ? 0x17_u32 : 0x16_u32
       expect(Rosegold::Clientbound::SetCooldown[protocol]).to eq(id)
       expect(Rosegold::ProtocolState::PLAY.get_clientbound_packet(id, protocol)).to eq(Rosegold::Clientbound::SetCooldown)
     end
@@ -70,7 +70,7 @@ Spectator.describe Rosegold::Clientbound::SetCooldown do
 
   it "writes and reads back with the packet ID" do
     bytes = Rosegold::Clientbound::SetCooldown.new("minecraft:wind_charge", 10).write
-    expected_id = Rosegold::Client.protocol_version == 1073742175_u32 ? 0x17_u8 : 0x16_u8
+    expected_id = Rosegold::Client.protocol_version >= 778_u32 ? 0x17_u8 : 0x16_u8
     expect(bytes[0]).to eq(expected_id)
     packet = decode(bytes)
     expect(packet.group).to eq("minecraft:wind_charge")

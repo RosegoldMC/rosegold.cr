@@ -121,10 +121,10 @@ CI matrix, and slim-build coverage as one change. Prereleases use their exact
 version ID, without a speculative release alias. Multi-version builds keep the
 latest enabled stable protocol as their default and unsupported-server fallback;
 a prerelease-only build uses its selected protocol. Compression is enabled during
-LOGIN via SetCompression on stable protocols. On 26.4-pre-3 it stages a threshold;
+LOGIN via SetCompression before 26.4. On 26.4 it stages a threshold;
 LoginSuccess or ApplyLoginOptions activates inbound options, acknowledges with
 the old outbound framing, then activates outbound options. Encryption uses
-X25519 and directional keys on that prerelease; stable protocols retain RSA. `Client.protocol_version` is class-wide state, so one
+X25519 and directional keys on 26.4; earlier protocols retain RSA. `Client.protocol_version` is class-wide state, so one
 process cannot safely connect to different protocol versions concurrently.
 
 `Bot.run` owns a reconnecting session loop, yielding a fresh Bot/Client after
@@ -197,9 +197,11 @@ Crafting supports: recipe lookup, can_craft? check, auto-craft by name, craft_al
 
 ### Interactions
 
-On 26.4-pre-3, entity-use fallback recognizes vanilla spectator use and passing
-player interactions with an empty hand or an unmodified apple. Other prerelease
-entity-use results stay unknown until verified.
+On 26.4, entity-use fallback recognizes vanilla spectator use, item cooldowns,
+sneaking at a plain minecart, and passing player interactions with an empty hand
+or an unmodified apple. Other entity-use results stay unknown until verified.
+These rules apply exactly to 26.4; a later protocol stays unknown until its
+client source is reviewed.
 
 Block breaking follows vanilla's held-attack cadence. A press starts the target;
 each held tick adds `Block#break_damage` to `block_damage_progress`, sending FINISH
@@ -307,7 +309,9 @@ or public interface without an authenticated access boundary.
 1. Create file in `packets/clientbound/` or `packets/serverbound/`
 2. Include `Rosegold::Packets::ProtocolMapping`
 3. Define `packet_ids(...)` for every protocol where the packet exists, using
-   target-version source. Do not add a mapping by pattern alone.
+   target-version source. Do not add a mapping by pattern alone. Only
+   handshake and status packets use the scalar `packet_ids(0x00_u32)` form,
+   which applies one ID to every enabled protocol.
 4. Implement serialization and callbacks required by that packet's direction.
 5. Add focused parsing or serialization coverage and run the affected slim build.
 
