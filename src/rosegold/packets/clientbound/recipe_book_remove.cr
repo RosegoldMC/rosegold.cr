@@ -10,6 +10,7 @@ class Rosegold::Clientbound::RecipeBookRemove < Rosegold::Clientbound::Packet
     776_u32 => 0x4B_u32, # MC 26.2
     777_u32 => 0x4C_u32,
     778_u32 => 0x4D_u32,
+    779_u32 => 0x4D_u32,
   })
 
   property recipes : Array(UInt32)

@@ -11,6 +11,7 @@ class Rosegold::Clientbound::SetBlockDestroyStage < Rosegold::Clientbound::Packe
     776_u32 => 0x05_u32, # MC 26.2
     777_u32 => 0x05_u32,
     778_u32 => 0x06_u32,
+    779_u32 => 0x06_u32,
   })
   class_getter state = ProtocolState::PLAY
 

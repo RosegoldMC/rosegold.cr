@@ -34,6 +34,7 @@ class Rosegold::Clientbound::Transfer < Rosegold::Clientbound::Packet
     776_u32 => 0x0B_u32, # MC 26.2
     777_u32 => 0x0C_u32,
     778_u32 => 0x0C_u32,
+    779_u32 => 0x0C_u32,
   })
 
   class_getter state = ProtocolState::CONFIGURATION
@@ -85,6 +86,7 @@ class Rosegold::Clientbound::PlayTransfer < Rosegold::Clientbound::Packet
     776_u32 => 0x81_u32, # MC 26.2,
     777_u32 => 0x84_u32, # MC 26.3
     778_u32 => 0x85_u32,
+    779_u32 => 0x85_u32,
   })
 
   class_getter state = ProtocolState::PLAY

@@ -12,6 +12,7 @@ class Rosegold::Clientbound::ChunkData < Rosegold::Clientbound::Packet
     776_u32 => 0x2D_u32, # MC 26.2
     777_u32 => 0x2E_u32,
     778_u32 => 0x2F_u32,
+    779_u32 => 0x2F_u32,
   })
 
   property \

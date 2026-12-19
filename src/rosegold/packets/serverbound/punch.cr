@@ -6,6 +6,7 @@ class Rosegold::Serverbound::Punch < Rosegold::Serverbound::Packet
   packet_ids({
     777_u32 => 0x2E_u32,
     778_u32 => 0x2E_u32,
+    779_u32 => 0x2E_u32,
   })
 
   def write : Bytes

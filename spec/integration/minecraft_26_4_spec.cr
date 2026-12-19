@@ -2,7 +2,8 @@ require "../spec_helper"
 
 Spectator.describe "Minecraft 26.4 game data" do
   it "receives a new item and block state without a known-packet fallback" do
-    skip "Requires Minecraft 26.4 (set MC_VERSION)" unless ENV["MC_VERSION"]? == "26.4"
+    protocol = {"26.4" => 778_u32, "26.4.1" => 779_u32}[ENV["MC_VERSION"]? || ""]?
+    skip "Requires Minecraft 26.4 or 26.4.1 (set MC_VERSION)" unless protocol
 
     connection = client
     parse_failures = [] of {String, UInt32}
@@ -14,7 +15,7 @@ Spectator.describe "Minecraft 26.4 game data" do
     end
 
     connection.join_game do |connected|
-      expect(connected.protocol_version).to eq(778_u32)
+      expect(connected.protocol_version).to eq(protocol)
       bot = Rosegold::Bot.new(connected)
       admin.setup_arena
       admin.tp 0, -60, 0

@@ -113,6 +113,10 @@ Spectator.describe "Minecraft 26.4 game protocol" do
     expect(play.get_clientbound_packet(0x02_u32, 778_u32)).to eq(Rosegold::Clientbound::AddEntityMotion)
     expect(play.get_clientbound_packet(0x24_u32, 778_u32)).to eq(Rosegold::Clientbound::EntityPositionSync)
     expect(play.get_serverbound_packet(0x42_u32, 778_u32)).to eq(Rosegold::Serverbound::PlayerBlockPlacement)
+    expect(config.get_clientbound_packet(0x15_u32, 779_u32)).to eq(Rosegold::Clientbound::ConfigurationCommands)
+    expect(play.get_clientbound_packet(0x02_u32, 779_u32)).to eq(Rosegold::Clientbound::AddEntityMotion)
+    expect(play.get_clientbound_packet(0x24_u32, 779_u32)).to eq(Rosegold::Clientbound::EntityPositionSync)
+    expect(play.get_serverbound_packet(0x42_u32, 779_u32)).to eq(Rosegold::Serverbound::PlayerBlockPlacement)
     expect(play.get_clientbound_packet(0x23_u32, 777_u32)).to eq(Rosegold::Clientbound::EntityPositionSync)
   end
 
@@ -210,6 +214,7 @@ Spectator.describe "Minecraft 26.4 game protocol" do
 
   it "relays the shifted game packets, not the configuration Commands ID" do
     forwarded = Rosegold::Spectate::Server.forwarded_packets(778_u32)
+    expect(Rosegold::Spectate::Server.forwarded_packets(779_u32)).to eq(forwarded)
     expect(forwarded[0x02_u32]).to eq("AddEntityMotion")
     expect(forwarded[0x11_u32]).to eq("commands")
     expect(forwarded[0x66_u32]).to eq("set_entity_data")

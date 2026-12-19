@@ -10,6 +10,7 @@ class Rosegold::Serverbound::TeleportConfirm < Rosegold::Serverbound::Packet
     776_u32 => 0x00_u32, # MC 26.2
     777_u32 => 0x00_u32, # MC 26.3,
     778_u32 => 0x00_u32,
+    779_u32 => 0x00_u32,
   })
 
   property \

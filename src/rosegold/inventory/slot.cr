@@ -442,6 +442,8 @@ module Rosegold::DataComponentTypes
 
   # The PROTOCOL_* tables above are pure literals (no read_file) so they stay
   # defined unconditionally; only the map is filtered to enabled protocols.
+  PROTOCOL_779 = PROTOCOL_778
+
   PROTOCOL_MAP = {% begin %}{
     {% for proto in Rosegold::ENABLED_PROTOCOLS.keys.sort %}
       {{proto}}_u32 => PROTOCOL_{{proto}},

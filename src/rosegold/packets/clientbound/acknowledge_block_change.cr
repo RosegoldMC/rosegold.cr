@@ -10,6 +10,7 @@ class Rosegold::Clientbound::AcknowledgeBlockChange < Rosegold::Clientbound::Pac
     776_u32 => 0x04_u32, # MC 26.2
     777_u32 => 0x04_u32,
     778_u32 => 0x05_u32,
+    779_u32 => 0x05_u32,
   })
 
   property sequence : Int32

@@ -4,9 +4,10 @@ module Rosegold::EntityUseRules
   alias Result = BlockUseRules::Result
 
   # Client sources read for 772 (1.21.8), 774 (1.21.11), 775 (26.1), 776 (26.2), 777 (26.3, git HEAD
-  # of the extract), 773 (1.21.9, mapped jar) and 778 (26.4); later protocols stay unknown until reviewed.
-  private SOURCE_BACKED  = {772_u32, 773_u32, 774_u32, 775_u32, 776_u32, 777_u32, 778_u32}
-  private RESTRICTED_USE = 778_u32
+  # of the extract), 773 (1.21.9, mapped jar), 778 (26.4) and 779 (26.4.1, bytecode diff against 26.4);
+  # later protocols stay unknown until reviewed.
+  private SOURCE_BACKED    = {772_u32, 773_u32, 774_u32, 775_u32, 776_u32, 777_u32, 778_u32, 779_u32}
+  private RESTRICTED_SINCE = 778_u32
 
   # Plain Items (or BlockItems) without an interactLivingEntity override or equip-on-interact default.
   private INERT_ITEMS                   = {"stick", "apple", "bread", "shield", "stone", "cobblestone", "oak_planks"}
@@ -17,7 +18,7 @@ module Rosegold::EntityUseRules
   def self.evaluate(player : Player, entity : Entity, held : Slot, *, cooled : Bool = false) : Result
     protocol = Client.protocol_version
     return Result::Unknown unless SOURCE_BACKED.includes?(protocol)
-    restricted = protocol == RESTRICTED_USE
+    restricted = protocol >= RESTRICTED_SINCE
     return Result::Pass if player.gamemode == 3
     return Result::Unknown unless {0, 1, 2}.includes?(player.gamemode)
     return Result::Pass if restricted && cooled

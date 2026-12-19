@@ -10,6 +10,7 @@ class Rosegold::Serverbound::HeldItemChange < Rosegold::Serverbound::Packet
     776_u32 => 0x35_u32, # MC 26.2
     777_u32 => 0x36_u32,
     778_u32 => 0x36_u32,
+    779_u32 => 0x36_u32,
   })
 
   property hotbar_nr : Int16

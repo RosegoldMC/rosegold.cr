@@ -11,6 +11,7 @@ class Rosegold::Serverbound::PlayerInput < Rosegold::Serverbound::Packet
     776_u32 => 0x2B_u32, # MC 26.2
     777_u32 => 0x2B_u32,
     778_u32 => 0x2B_u32,
+    779_u32 => 0x2B_u32,
   })
 
   # Player Input flags from protocol documentation

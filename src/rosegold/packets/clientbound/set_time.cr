@@ -11,6 +11,7 @@ class Rosegold::Clientbound::SetTime < Rosegold::Clientbound::Packet
     776_u32 => 0x71_u32, # MC 26.2
     777_u32 => 0x73_u32,
     778_u32 => 0x74_u32,
+    779_u32 => 0x74_u32,
   })
 
   property world_age : Int64

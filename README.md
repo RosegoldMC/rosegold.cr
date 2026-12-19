@@ -192,7 +192,7 @@ require "rosegold"       # all supported versions, auto-detect
 require "rosegold/26.3"  # one protocol, smaller binary, no status ping
 ```
 
-Use a version-specific entrypoint only when the target server is known. Available entrypoints are `1.21.8`, `1.21.9`, `1.21.11`, `26.1`, `26.2`, `26.3`, and `26.4`.
+Use a version-specific entrypoint only when the target server is known. Available entrypoints are `1.21.8`, `1.21.9`, `1.21.11`, `26.1`, `26.2`, `26.3`, `26.4`, and `26.4.1`.
 
 When the server protocol is unsupported, the default build falls back to the latest enabled stable version.
 

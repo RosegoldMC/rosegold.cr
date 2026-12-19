@@ -11,6 +11,7 @@ class Rosegold::Clientbound::RecipeBookAdd < Rosegold::Clientbound::Packet
     776_u32 => 0x4A_u32, # MC 26.2
     777_u32 => 0x4B_u32,
     778_u32 => 0x4C_u32,
+    779_u32 => 0x4C_u32,
   })
 
   FLAG_SHOW_NOTIFICATION = 0x01_u8

@@ -90,6 +90,7 @@ Spectator.describe "26.4 gameplay wire changes" do
       772_u32 => {0x28_u32, 5_u32, 6_u32},
       777_u32 => {0x29_u32, 6_u32, 7_u32},
       778_u32 => {0x29_u32, 6_u32, 8_u32},
+      779_u32 => {0x29_u32, 6_u32, 8_u32},
     }.each do |protocol, (packet_id, release_id, swap_id)|
       SpecSupport::ProtocolSelection.with_protocol(protocol) do
         release = Minecraft::IO::Memory.new(action.new(:finish_using_hand).write)

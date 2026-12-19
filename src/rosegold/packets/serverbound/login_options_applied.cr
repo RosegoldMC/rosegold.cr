@@ -2,7 +2,7 @@ require "../packet"
 
 class Rosegold::Serverbound::LoginOptionsApplied < Rosegold::Serverbound::Packet
   include Rosegold::Packets::ProtocolMapping
-  packet_ids({778_u32 => 0x05_u32})
+  packet_ids({778_u32 => 0x05_u32, 779_u32 => 0x05_u32})
   class_getter state = ProtocolState::LOGIN
 
   def self.read(packet)

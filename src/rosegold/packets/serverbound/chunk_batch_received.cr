@@ -10,6 +10,7 @@ class Rosegold::Serverbound::ChunkBatchReceived < Rosegold::Serverbound::Packet
     776_u32 => 0x0B_u32, # MC 26.2
     777_u32 => 0x0B_u32,
     778_u32 => 0x0B_u32,
+    779_u32 => 0x0B_u32,
   })
 
   property chunks_per_tick : Float32

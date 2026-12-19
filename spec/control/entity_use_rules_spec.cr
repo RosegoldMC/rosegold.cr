@@ -118,10 +118,14 @@ Spectator.describe Rosegold::EntityUseRules do
     expect(evaluate(entity("furnace_minecart"), shield)).to eq(Result::Unknown)
   end
 
-  it "passes a cooled item on 26.4 without guessing the entity's normal result" do
+  it "passes a cooled item on 26.4 and 26.4.1 without guessing the entity's normal result" do
     Rosegold::Client.protocol_version = 778_u32
     target = entity("cow")
     held = item("shield")
+    expect(evaluate(target, held)).to eq(Result::Unknown)
+    expect(Rosegold::EntityUseRules.evaluate(player, target, held, cooled: true)).to eq(Result::Pass)
+
+    Rosegold::Client.protocol_version = 779_u32
     expect(evaluate(target, held)).to eq(Result::Unknown)
     expect(Rosegold::EntityUseRules.evaluate(player, target, held, cooled: true)).to eq(Result::Pass)
 
@@ -133,7 +137,7 @@ Spectator.describe Rosegold::EntityUseRules do
     target = entity("player")
     cart = entity("minecart")
     player.sneaking = true
-    SpecSupport::ProtocolSelection.with_protocol(779_u32, explicit: false) do
+    SpecSupport::ProtocolSelection.with_protocol(780_u32, explicit: false) do
       expect(evaluate(target)).to eq(Result::Unknown)
       expect(evaluate(cart)).to eq(Result::Unknown)
       expect(Rosegold::EntityUseRules.evaluate(player, target, empty_hand, cooled: true)).to eq(Result::Unknown)

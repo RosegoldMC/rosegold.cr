@@ -8,6 +8,7 @@ class Rosegold::Clientbound::ContainerSetData < Rosegold::Clientbound::Packet
     776_u32 => 0x13_u32, # MC 26.2
     777_u32 => 0x13_u32,
     778_u32 => 0x14_u32,
+    779_u32 => 0x14_u32,
   })
   class_getter state = ProtocolState::PLAY
 

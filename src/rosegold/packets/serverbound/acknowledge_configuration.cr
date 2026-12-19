@@ -11,6 +11,7 @@ class Rosegold::Serverbound::AcknowledgeConfiguration < Rosegold::Serverbound::P
     776_u32 => 0x10_u32, # MC 26.2
     777_u32 => 0x10_u32,
     778_u32 => 0x10_u32,
+    779_u32 => 0x10_u32,
   })
 
   class_getter state = ProtocolState::PLAY

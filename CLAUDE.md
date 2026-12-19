@@ -121,10 +121,10 @@ CI matrix, and slim-build coverage as one change. Prereleases use their exact
 version ID, without a speculative release alias. Multi-version builds keep the
 latest enabled stable protocol as their default and unsupported-server fallback;
 a prerelease-only build uses its selected protocol. Compression is enabled during
-LOGIN via SetCompression before 26.4. On 26.4 it stages a threshold;
+LOGIN via SetCompression before 26.4. From 26.4 it stages a threshold;
 LoginSuccess or ApplyLoginOptions activates inbound options, acknowledges with
 the old outbound framing, then activates outbound options. Encryption uses
-X25519 and directional keys on 26.4; earlier protocols retain RSA. `Client.protocol_version` is class-wide state, so one
+X25519 and directional keys from 26.4; earlier protocols retain RSA. `Client.protocol_version` is class-wide state, so one
 process cannot safely connect to different protocol versions concurrently.
 
 `Bot.run` owns a reconnecting session loop, yielding a fresh Bot/Client after
@@ -197,10 +197,10 @@ Crafting supports: recipe lookup, can_craft? check, auto-craft by name, craft_al
 
 ### Interactions
 
-On 26.4, entity-use fallback recognizes vanilla spectator use, item cooldowns,
+On 26.4 and 26.4.1, entity-use fallback recognizes vanilla spectator use, item cooldowns,
 sneaking at a plain minecart, and passing player interactions with an empty hand
 or an unmodified apple. Other entity-use results stay unknown until verified.
-These rules apply exactly to 26.4; a later protocol stays unknown until its
+These rules apply exactly to 26.4 and 26.4.1; a later protocol stays unknown until its
 client source is reviewed.
 
 Block breaking follows vanilla's held-attack cadence. A press starts the target;

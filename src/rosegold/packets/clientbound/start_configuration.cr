@@ -11,6 +11,7 @@ class Rosegold::Clientbound::StartConfiguration < Rosegold::Clientbound::Packet
     776_u32 => 0x76_u32, # MC 26.2
     777_u32 => 0x78_u32,
     778_u32 => 0x79_u32,
+    779_u32 => 0x79_u32,
   })
 
   class_getter state = ProtocolState::PLAY

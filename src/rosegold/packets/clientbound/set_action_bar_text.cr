@@ -12,6 +12,7 @@ class Rosegold::Clientbound::SetActionBarText < Rosegold::Clientbound::Packet
     776_u32 => 0x57_u32, # MC 26.2
     777_u32 => 0x59_u32,
     778_u32 => 0x5A_u32,
+    779_u32 => 0x5A_u32,
   })
 
   property text : Rosegold::TextComponent
