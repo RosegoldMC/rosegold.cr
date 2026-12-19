@@ -6,7 +6,7 @@ Spectator.describe "Version support claims" do
   let(versions) { Rosegold::ENABLED_PROTOCOLS.values.sort! }
 
   it "keeps exact-version entrypoints in sync with enabled protocols" do
-    paths = Dir.glob(File.join(root, "src/rosegold/[0-9]*.cr"))
+    paths = Dir.glob(Path[root].to_posix.join("src/rosegold/[0-9]*.cr").to_s)
     expect(paths.map { |path| File.basename(path, ".cr") }.sort!).to eq(versions)
     paths.each do |path|
       version = File.basename(path, ".cr")
@@ -16,13 +16,13 @@ Spectator.describe "Version support claims" do
   end
 
   it "runs the integration matrix and slim builds for every enabled version" do
-    workflow = File.read(File.join(root, ".github/workflows/ci.yml"))
+    workflow = File.read(File.join(root, ".github/workflows/ci.yml")).gsub("\r\n", "\n")
     run_specs = workflow.split("  RunSpecs:", 2)[1].split("  SlimBuild:", 2)[0]
     matrix = run_specs.match!(/minecraft_version:\n((?:          - "[^"]+"\n)+)/)[1]
     expect(matrix.scan(/"([^"]+)"/).map(&.[1]).sort!).to eq(versions)
     slim = workflow.split("  SlimBuild:", 2)[1]
     glob = slim.match!(/for f in (src\/rosegold\/\[0-9\]\*\.cr); do/)[1]
-    expect(Dir.glob(File.join(root, glob)).map { |path| File.basename(path, ".cr") }.sort!).to eq(versions)
+    expect(Dir.glob(Path[root].to_posix.join(glob).to_s).map { |path| File.basename(path, ".cr") }.sort!).to eq(versions)
     expect(slim).to contain("crystal build --no-codegen \"$f\"")
   end
 
