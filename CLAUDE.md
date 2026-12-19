@@ -335,6 +335,9 @@ or public interface without an authenticated access boundary.
   the apt package index before Crystal setup to avoid stale runner-image URLs.
 
 ### Code Style
+- Write repo scripts and CI helpers in Crystal (`script/*.cr`, run with
+  `crystal run script/<name>.cr -- ARGS`), not Python or Ruby. Keep shell and
+  PowerShell to short workflow glue. Every CI job already installs Crystal.
 - Document every public Bot/DSL method directly above its definition for Crystal docs.
 - Keep implementation comments minimal: explain hidden constraints, not obvious code.
 - `crystal tool format` before committing

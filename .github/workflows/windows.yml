@@ -1,6 +1,8 @@
 name: CI (windows)
 
-on: pull_request
+on:
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   RunSpecs:
@@ -49,3 +51,145 @@ jobs:
 
       - name: Run tests
         run: crystal spec spec/rosegold_spec.cr spec/models spec/minecraft
+
+  # Docker Linux containers do not run on the Windows runners, so this job
+  # starts a vanilla server with `java -jar` and mirrors spec/docker-compose.yml.
+  Integration:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    continue-on-error: ${{ matrix.experimental }}
+    env:
+      MC_VERSION: ${{ matrix.minecraft_version }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        crystal_version:
+          - 1.19.1
+          - 1.20.3
+          - 1.21.1
+          - latest
+        minecraft_version:
+          - "26.4"
+        experimental:
+          - false
+        include:
+          - crystal_version: nightly
+            minecraft_version: "26.4"
+            experimental: true
+
+    name: Integration (Crystal ${{ matrix.crystal_version }}, MC ${{ matrix.minecraft_version }})
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Start Minecraft ${{ matrix.minecraft_version }} server
+        shell: pwsh
+        run: |
+          $manifest = Invoke-RestMethod https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+          $entry = $manifest.versions | Where-Object { $_.id -eq $env:MC_VERSION }
+          if (-not $entry) { throw "Unknown Minecraft version $env:MC_VERSION" }
+          $meta = Invoke-RestMethod $entry.url
+          New-Item -ItemType Directory -Force mc-server | Out-Null
+          Invoke-WebRequest $meta.downloads.server.url -OutFile mc-server/server.jar
+          Copy-Item spec/fixtures/server/ops.json mc-server/ops.json
+          Set-Content mc-server/eula.txt "eula=true"
+          @(
+            "online-mode=false"
+            "white-list=false"
+            "enforce-whitelist=false"
+            "level-type=minecraft\:flat"
+            "spawn-protection=0"
+            "spawn-monsters=false"
+            "spawn-animals=false"
+            "enable-rcon=true"
+            "rcon.port=25575"
+            "rcon.password=rosegold"
+            "server-port=25565"
+          ) | Set-Content mc-server/server.properties
+          # The runner kills a step's child processes when the step ends, so
+          # launch through WMI to keep the server alive for later steps.
+          $dir = (Resolve-Path mc-server).Path
+          $java = Join-Path $env:JAVA_HOME "bin\java.exe"
+          $cmd = "cmd.exe /c `"`"$java`" -Xms1G -Xmx2G -jar server.jar nogui > stdout.log 2> stderr.log`""
+          $result = Invoke-CimMethod -ClassName Win32_Process -MethodName Create `
+            -Arguments @{ CommandLine = $cmd; CurrentDirectory = $dir }
+          if ($result.ReturnValue -ne 0) { throw "Failed to launch server: $($result.ReturnValue)" }
+          $deadline = (Get-Date).AddSeconds(600)
+          $ready = $false
+          while (-not $ready -and (Get-Date) -lt $deadline) {
+            try {
+              $tcp = [System.Net.Sockets.TcpClient]::new("127.0.0.1", 25565)
+              $tcp.Close()
+              $ready = $true
+            } catch {
+              Start-Sleep -Seconds 3
+            }
+          }
+          if (Test-Path mc-server/logs/latest.log) { Get-Content mc-server/logs/latest.log -Tail 15 }
+          if (-not $ready) {
+            Get-Content mc-server/stdout.log -Tail 30
+            Get-Content mc-server/stderr.log
+            Get-Process java -ErrorAction SilentlyContinue
+            throw "Minecraft server did not open port 25565"
+          }
+
+      - name: Install Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: ${{ matrix.crystal_version }}
+
+      - name: Set up Crystal cache
+        uses: actions/cache@v4
+        id: crystal-cache
+        with:
+          path: |
+            ~/.cache/crystal
+            lib
+          key: ${{ runner.os }}-crystal-${{ matrix.crystal_version }}-${{ hashFiles('**/shard.yml') }}
+
+      - name: Install shards
+        if: steps.crystal-cache.outputs.cache-hit != 'true'
+        run: |
+          shards check
+          if ($LASTEXITCODE -ne 0) {
+            shards install --ignore-crystal-version --skip-postinstall --skip-executables
+          }
+        shell: pwsh
+
+      - name: Create .env
+        run: New-Item -Path . -Name ".env" -ItemType "file"
+
+      - name: Check Minecraft server is still running
+        shell: pwsh
+        run: |
+          Get-Process java
+          $tcp = [System.Net.Sockets.TcpClient]::new("127.0.0.1", 25565)
+          $tcp.Close()
+
+      - name: Disable mob spawning
+        run: crystal run script/rcon.cr -- 25575 rosegold "gamerule spawn_mobs false"
+
+      - name: Run integration tests
+        id: first-run
+        continue-on-error: true
+        run: crystal spec
+
+      - name: Retry failed specs
+        if: steps.first-run.outcome == 'failure'
+        run: crystal spec --only-failures
+
+      - name: Upload server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc-server-log-crystal-${{ matrix.crystal_version }}-mc-${{ matrix.minecraft_version }}
+          path: |
+            mc-server/*.log
+            mc-server/logs/
+          if-no-files-found: ignore

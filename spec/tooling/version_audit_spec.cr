@@ -109,7 +109,7 @@ Spectator.describe VersionAudit do
   end
 
   it "ignores object ordering but preserves file-byte provenance" do
-    Dir.glob(File.join(directory, "**/*.json")).each do |path|
+    Dir.glob(Path[directory].to_posix.join("**/*.json").to_s).each do |path|
       data = JSON.parse(File.read(path))
       File.write(path, JSON::Any.new(data.as_h.to_a.reverse.to_h).to_json)
     end
