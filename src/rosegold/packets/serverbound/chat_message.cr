@@ -11,6 +11,7 @@ class Rosegold::Serverbound::ChatMessage < Rosegold::Serverbound::Packet
     776_u32 => 0x09_u32, # MC 26.2
     777_u32 => 0x09_u32,
     778_u32 => 0x09_u32,
+    779_u32 => 0x09_u32,
   })
 
   property message : String

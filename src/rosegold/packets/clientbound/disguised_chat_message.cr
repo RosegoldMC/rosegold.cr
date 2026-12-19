@@ -12,6 +12,7 @@ class Rosegold::Clientbound::DisguisedChatMessage < Rosegold::Clientbound::Packe
     776_u32 => 0x21_u32, # MC 26.2
     777_u32 => 0x21_u32,
     778_u32 => 0x22_u32,
+    779_u32 => 0x22_u32,
   })
 
   property \

@@ -37,6 +37,7 @@ module Rosegold::AttributeIds
     776_u32 => CURRENT,
     777_u32 => CURRENT,
     778_u32 => CURRENT,
+    779_u32 => CURRENT,
   }
 
   def self.for(protocol : UInt32) : Ids?

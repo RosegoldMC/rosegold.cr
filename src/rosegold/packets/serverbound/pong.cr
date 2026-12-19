@@ -10,6 +10,7 @@ class Rosegold::Serverbound::Pong < Rosegold::Serverbound::Packet
     776_u32 => 0x2D_u32, # MC 26.2
     777_u32 => 0x2D_u32,
     778_u32 => 0x2D_u32,
+    779_u32 => 0x2D_u32,
   })
 
   property ping_id : Int32

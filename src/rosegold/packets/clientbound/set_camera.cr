@@ -10,6 +10,7 @@ class Rosegold::Clientbound::SetCamera < Rosegold::Clientbound::Packet
     776_u32 => 0x5D_u32, # MC 26.2
     777_u32 => 0x5F_u32,
     778_u32 => 0x60_u32,
+    779_u32 => 0x60_u32,
   })
   class_getter state = ProtocolState::PLAY
 

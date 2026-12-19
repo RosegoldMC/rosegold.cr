@@ -11,6 +11,7 @@ class Rosegold::Clientbound::SetCursorItem < Rosegold::Clientbound::Packet
     776_u32 => 0x60_u32,
     777_u32 => 0x62_u32,
     778_u32 => 0x63_u32,
+    779_u32 => 0x63_u32,
   })
 
   property slot : Slot

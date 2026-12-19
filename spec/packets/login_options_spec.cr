@@ -157,9 +157,9 @@ Spectator.describe "Login connection options" do
     expect(connection.read_raw_packet).to eq(Bytes[9, 10])
   end
 
-  it "keeps the all-version default on 26.4" do
+  it "keeps the all-version default on 26.4.1" do
     expect(Rosegold::Client::SUPPORTED_PROTOCOLS).to contain(778_u32)
-    expect(Rosegold::Client::LATEST_PROTOCOL).to eq(778_u32)
+    expect(Rosegold::Client::LATEST_PROTOCOL).to eq(779_u32)
   end
 
   it "negotiates 26.4 keys and compression across coalesced frames" do

@@ -11,6 +11,7 @@ class Rosegold::Clientbound::KeepAlive < Rosegold::Clientbound::Packet
     776_u32 => 0x2C_u32, # MC 26.2
     777_u32 => 0x2D_u32,
     778_u32 => 0x2E_u32,
+    779_u32 => 0x2E_u32,
   })
 
   property keep_alive_id : Int64

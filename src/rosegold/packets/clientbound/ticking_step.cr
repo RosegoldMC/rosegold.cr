@@ -14,6 +14,7 @@ class Rosegold::Clientbound::TickingStep < Rosegold::Clientbound::Packet
     776_u32 => 0x80_u32, # MC 26.2
     777_u32 => 0x83_u32,
     778_u32 => 0x84_u32,
+    779_u32 => 0x84_u32,
   })
 
   property \

@@ -10,6 +10,7 @@ class Rosegold::Serverbound::PlaceRecipe < Rosegold::Serverbound::Packet
     776_u32 => 0x27_u32, # MC 26.2
     777_u32 => 0x27_u32,
     778_u32 => 0x27_u32,
+    779_u32 => 0x27_u32,
   })
 
   property container_id : UInt32

@@ -11,6 +11,7 @@ class Rosegold::Clientbound::SetDefaultSpawnPosition < Rosegold::Clientbound::Pa
     776_u32 => 0x61_u32, # MC 26.2
     777_u32 => 0x63_u32,
     778_u32 => 0x64_u32,
+    779_u32 => 0x64_u32,
   })
 
   property \

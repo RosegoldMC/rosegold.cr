@@ -11,6 +11,7 @@ class Rosegold::Clientbound::PlaceGhostRecipe < Rosegold::Clientbound::Packet
     776_u32 => 0x3F_u32, # MC 26.2
     777_u32 => 0x40_u32,
     778_u32 => 0x41_u32,
+    779_u32 => 0x41_u32,
   })
 
   property container_id : UInt32

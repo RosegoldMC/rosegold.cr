@@ -7,6 +7,7 @@ Spectator.describe "Player spawn wire layouts" do
                                776_u32 => {0x31_u8, 0x52_u8, "000000000000002a", "01"},
                                777_u32 => {0x32_u8, 0x54_u8, "000000000000002a", "01"},
                                778_u32 => {0x33_u8, 0x55_u8, "", ""},
+                               779_u32 => {0x33_u8, 0x55_u8, "", ""},
                              } %}
     {% for previous_mode, encoding in {-1_i8 => {"ff", "00"}, 0_i8 => {"00", "01"}, 1_i8 => {"01", "02"}, 2_i8 => {"02", "03"}, 3_i8 => {"03", "04"}} %}
       {% for has_death_location in [false, true] %}

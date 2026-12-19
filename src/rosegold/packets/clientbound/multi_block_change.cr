@@ -10,6 +10,7 @@ class Rosegold::Clientbound::MultiBlockChange < Rosegold::Clientbound::Packet
     776_u32 => 0x54_u32, # MC 26.2
     777_u32 => 0x56_u32,
     778_u32 => 0x57_u32,
+    779_u32 => 0x57_u32,
   })
 
   property \

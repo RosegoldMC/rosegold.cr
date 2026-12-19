@@ -13,6 +13,7 @@ class Rosegold::Serverbound::PickItemFromBlock < Rosegold::Serverbound::Packet
     776_u32 => 0x24_u32, # MC 26.2
     777_u32 => 0x24_u32,
     778_u32 => 0x24_u32,
+    779_u32 => 0x24_u32,
   })
 
   property pos : Vec3i

@@ -215,7 +215,7 @@ class Rosegold::Spectate::Server
         "update_attributes"           => 0x87_u32,
       },
     }
-    ids.merge({773_u32 => ids[774_u32].dup, 776_u32 => ids[775_u32].dup})
+    ids.merge({773_u32 => ids[774_u32].dup, 776_u32 => ids[775_u32].dup, 779_u32 => ids[778_u32].dup})
   end
 
   def self.raw_packet_id(name : String, protocol : UInt32) : UInt32?

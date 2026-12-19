@@ -10,6 +10,7 @@ class Rosegold::Clientbound::OpenWindow < Rosegold::Clientbound::Packet
     776_u32 => 0x3B_u32, # MC 26.2
     777_u32 => 0x3C_u32,
     778_u32 => 0x3D_u32,
+    779_u32 => 0x3D_u32,
   })
 
   property \

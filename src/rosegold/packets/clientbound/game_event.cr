@@ -10,6 +10,7 @@ class Rosegold::Clientbound::GameEvent < Rosegold::Clientbound::Packet
     776_u32 => 0x26_u32, # MC 26.2
     777_u32 => 0x27_u32,
     778_u32 => 0x28_u32,
+    779_u32 => 0x28_u32,
   })
 
   property \

@@ -10,6 +10,7 @@ class Rosegold::Clientbound::PlayerInfoUpdate < Rosegold::Clientbound::Packet
     776_u32 => 0x46_u32, # MC 26.2
     777_u32 => 0x47_u32,
     778_u32 => 0x48_u32,
+    779_u32 => 0x48_u32,
   })
 
   # Action flags (bitfield)
